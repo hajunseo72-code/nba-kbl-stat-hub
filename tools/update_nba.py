@@ -272,35 +272,158 @@ def fetch_rosters_and_sync_salaries(bundle, at):
         if len(out_lines) >= 400:
             bundle['live/salary'] = {'at': f'{at} (트레이드 소속팀 동기화 {moved}건)', 'rows': out_lines}
     print(f'[OK] rosters updated: {updated_teams}/30 teams, traded players salary-team moved: {moved}')
+TEAM_NAME_TO_ABBR = {
+    'Atlanta Hawks': 'ATL', 'Brooklyn Nets': 'BKN', 'Boston Celtics': 'BOS',
+    'Charlotte Hornets': 'CHA', 'Chicago Bulls': 'CHI', 'Cleveland Cavaliers': 'CLE',
+    'Dallas Mavericks': 'DAL', 'Denver Nuggets': 'DEN', 'Detroit Pistons': 'DET',
+    'Golden State Warriors': 'GSW', 'Houston Rockets': 'HOU', 'Indiana Pacers': 'IND',
+    'LA Clippers': 'LAC', 'Los Angeles Clippers': 'LAC', 'Los Angeles Lakers': 'LAL',
+    'Memphis Grizzlies': 'MEM', 'Miami Heat': 'MIA', 'Milwaukee Bucks': 'MIL',
+    'Minnesota Timberwolves': 'MIN', 'New Orleans Pelicans': 'NOP', 'New York Knicks': 'NYK',
+    'Oklahoma City Thunder': 'OKC', 'Orlando Magic': 'ORL', 'Philadelphia 76ers': 'PHI',
+    'Phoenix Suns': 'PHX', 'Portland Trail Blazers': 'POR', 'Sacramento Kings': 'SAC',
+    'San Antonio Spurs': 'SAS', 'Toronto Raptors': 'TOR', 'Utah Jazz': 'UTA',
+    'Washington Wizards': 'WAS',
+}
+
+def _parse_nba_official_pdf():
+    """NBA 공홈 공식 부상 리포트 PDF (ak-static.cms.nba.com/referee/injury/) 최신본 파싱."""
+    try:
+        import io
+        from pypdf import PdfReader
+    except Exception as e:
+        print(f'[INFO] pypdf unavailable, skipping official NBA PDF: {e}')
+        return [], ''
+
+    now_et = dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=5)
+    candidates = []
+    for h_back in range(0, 36):
+        t = now_et - dt.timedelta(hours=h_back)
+        ds = t.strftime('%Y-%m-%d')
+        hr12 = t.strftime('%I')
+        ampm = t.strftime('%p')
+        for mm in ('30', '00'):
+            candidates.append((f'{ds} {hr12}:{mm}{ampm} ET',
+                               f'https://ak-static.cms.nba.com/referee/injury/Injury-Report_{ds}_{hr12}_{mm}{ampm}.pdf'))
+
+    pdf_bytes = None
+    used_label = ''
+    for label, url in candidates:
+        try:
+            req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 NBA-KBL-StatHub/3.2'})
+            with urllib.request.urlopen(req, timeout=8) as r:
+                if r.status == 200:
+                    data = r.read()
+                    if data.startswith(b'%PDF'):
+                        pdf_bytes = data
+                        used_label = label
+                        break
+        except Exception:
+            continue
+
+    if not pdf_bytes:
+        print('[INFO] No recent official NBA injury PDF found')
+        return [], ''
+
+    reader = PdfReader(io.BytesIO(pdf_bytes))
+    full_text = '\n'.join((p.extract_text() or '') for p in reader.pages)
+
+    team_pat = '|'.join(sorted((re.escape(k) for k in TEAM_NAME_TO_ABBR), key=len, reverse=True))
+    status_map = {'Out': 'O', 'Doubtful': 'D', 'Questionable': 'Q', 'Probable': 'P', 'Available': 'P'}
+    cur_team = ''
+    rows = []
+    seen = set()
+
+    for raw_line in full_text.splitlines():
+        line = re.sub(r'\s+', ' ', raw_line).strip()
+        if not line or line.startswith('Injury Report:') or line.startswith('Game Date') or 'NOT YET SUBMITTED' in line:
+            continue
+        tm_m = re.search(rf'\b({team_pat})\b', line)
+        if tm_m:
+            cur_team = TEAM_NAME_TO_ABBR[tm_m.group(1)]
+            line = line[tm_m.end():].strip()
+        if not cur_team:
+            continue
+        st_m = re.search(r'^([A-Za-z\'\.\-\s]+,\s*[A-Za-z\'\.\-\s]+?)\s+(Out|Doubtful|Questionable|Probable)\b\s*(.*)$', line)
+        if not st_m:
+            continue
+        raw_nm, st_word, reason = st_m.group(1).strip(), st_m.group(2), st_m.group(3).strip()
+        if ',' in raw_nm:
+            last, first = [x.strip() for x in raw_nm.split(',', 1)]
+            nm = f'{first} {last}'.strip()
+        else:
+            nm = raw_nm
+        nm = nm.replace('|', ' ').strip()
+        if not nm or (nm, cur_team) in seen:
+            continue
+        seen.add((nm, cur_team))
+        reason = re.sub(r'^Injury/Illness\s*-\s*', '', reason, flags=re.I)
+        reason = reason.replace('|', ' ').strip()[:70] or '사유 미공개'
+        rows.append(f'{nm}|{cur_team}|{status_map[st_word]}|{reason}|')
+
+    print(f'[OK] Official NBA PDF parsed ({used_label}): {len(rows)} players')
+    return rows, used_label
 
 def fetch_injuries(bundle, at):
+    official_rows, pdf_label = _parse_nba_official_pdf()
+    if len(official_rows) >= 15:
+        bundle['live/injuries'] = {'at': f'{at} (NBA 공식 리포트 {pdf_label})', 'rows': official_rows}
+        print(f'[OK] injuries updated from official NBA PDF: {len(official_rows)} players')
+        return
+
     try:
         data = fetch_json('https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries')
     except Exception as e:
-        print(f'[WARN] injuries: {e}')
+        print(f'[WARN] injuries fallback espn: {e}')
         return
     rows = []
+    seen = set()
     status_map = {
-        'Out': 'O', 'OUT': 'O', 'Injured Reserve': 'O',
+        'Out': 'O', 'OUT': 'O', 'Injured Reserve': 'O', 'Suspension': 'O',
         'Doubtful': 'D', 'DOUBTFUL': 'D',
-        'Questionable': 'Q', 'QUESTIONABLE': 'Q', 'Day-To-Day': 'Q',
+        'Questionable': 'Q', 'QUESTIONABLE': 'Q', 'Day-To-Day': 'Q', 'DAY-TO-DAY': 'Q',
         'Probable': 'P', 'PROBABLE': 'P',
     }
+    def resolve_team(blk, item):
+        t_obj = blk.get('team') or {}
+        for cand in [
+            t_obj.get('abbreviation'),
+            (item.get('athlete') or {}).get('team', {}).get('abbreviation'),
+            TEAM_NAME_TO_ABBR.get(blk.get('displayName') or ''),
+            TEAM_NAME_TO_ABBR.get(t_obj.get('displayName') or ''),
+        ]:
+            if cand:
+                code = ab(cand)
+                if code in VALID:
+                    return code
+        return ''
+
     for team_blk in (data.get('injuries') or []):
-        t_ab = ab((team_blk.get('team') or {}).get('abbreviation', ''))
-        if t_ab not in VALID:
-            continue
         for item in (team_blk.get('injuries') or []):
-            nm = ((item.get('athlete') or {}).get('displayName') or '').replace('|', ' ').strip()
+            t_ab = resolve_team(team_blk, item)
+            if not t_ab:
+                continue
+            ath = item.get('athlete') or {}
+            nm = (ath.get('displayName') or ath.get('fullName') or '').replace('|', ' ').strip()
+            if not nm or (nm, t_ab) in seen:
+                continue
+            seen.add((nm, t_ab))
             st_raw = str(item.get('status') or '')
-            st = status_map.get(st_raw, 'Q' if 'Day' in st_raw else 'O')
-            why = (item.get('shortComment') or item.get('longComment') or '').replace('|', ' ').strip()[:60]
-            ret = str((item.get('details') or {}).get('returnDate') or '')[:10]
-            if nm:
-                rows.append(f'{nm}|{t_ab}|{st}|{why}|{ret}')
+            st_desc = str((item.get('type') or {}).get('description') or '')
+            st = status_map.get(st_raw) or status_map.get(st_desc) or ('Q' if 'day' in (st_raw + st_desc).lower() else 'O')
+            det = item.get('details') or {}
+            why = (det.get('type') or item.get('shortComment') or item.get('longComment') or '사유 미공개')
+            if det.get('side'):
+                why = f"{det.get('side')} {why}"
+            why = str(why).replace('|', ' ').strip()[:70]
+            ret = str(det.get('returnDate') or '')[:10]
+            rows.append(f'{nm}|{t_ab}|{st}|{why}|{ret}')
+
     if rows:
-        bundle['live/injuries'] = {'at': at, 'rows': rows}
-        print(f'[OK] injuries updated: {len(rows)} players')
+        bundle['live/injuries'] = {'at': f'{at} (ESPN 보정)', 'rows': rows}
+        print(f'[OK] injuries updated from ESPN fallback: {len(rows)} players')
+    else:
+        print('[WARN] injuries parsed 0 rows — keeping existing live/injuries')
 
 def fetch_news(bundle, at):
     """국내(Google News KR) + 해외(ESPN API, Google News US) 다중 출처에서
