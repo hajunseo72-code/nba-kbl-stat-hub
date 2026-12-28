@@ -303,28 +303,133 @@ def fetch_injuries(bundle, at):
         print(f'[OK] injuries updated: {len(rows)} players')
 
 def fetch_news(bundle, at):
+    """국내(Google News KR) + 해외(ESPN API, Google News US) 다중 출처에서
+    이적·부상·계약·이슈 4개 카테고리를 균형 있게 최대 40건(카테고리별 최대 10건) 수집."""
+    import email.utils, urllib.parse, xml.etree.ElementTree as ET
+
+    now_kst = dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=9)
+    today_mmdd = now_kst.strftime('%m/%d')
+
+    def pub_mmdd(pub_str):
+        if not pub_str:
+            return today_mmdd
+        try:
+            d = email.utils.parsedate_to_datetime(pub_str)
+            if d.tzinfo is None:
+                d = d.replace(tzinfo=dt.timezone.utc)
+            return (d.astimezone(dt.timezone.utc) + dt.timedelta(hours=9)).strftime('%m/%d')
+        except Exception:
+            return today_mmdd
+
+    def classify_cat(title, fallback='이슈'):
+        if re.search(r'트레이드|이적|영입|방출|웨이브|드래프트|trade|traded|waive|waived|buyout|deal\b|rumor', title, re.I):
+            return '이적'
+        if re.search(r'부상|결장|수술|재활|복귀|인대|아킬레스|발목|무릎|햄스트링|injur|out for|surgery|sprain|tear|concussion|miss\b|sideline|questionable|doubtful', title, re.I):
+            return '부상'
+        if re.search(r'계약|연장|재계약|FA|맥스|샐러리|연봉|옵션|contract|exten|signing|re-sign|free agen|salary|cap\b|deal worth', title, re.I):
+            return '계약'
+        return fallback
+
+    def clean_txt(s):
+        return re.sub(r'\s+', ' ', (s or '').replace('|', ' ')).strip()
+
+    def fetch_rss(query, hl, gl, ceid, region_label, default_cat, limit=8):
+        q = urllib.parse.quote(query)
+        url = f'https://news.google.com/rss/search?q={q}&hl={hl}&gl={gl}&ceid={ceid}'
+        out = []
+        try:
+            req = urllib.request.Request(url, headers={'User-Agent': 'NBA-KBL-StatHub-Updater/3.1'})
+            with urllib.request.urlopen(req, timeout=15) as r:
+                xml_data = r.read()
+            root = ET.fromstring(xml_data)
+            for it in root.findall('.//item')[:limit]:
+                title_raw = clean_txt(it.findtext('title'))
+                link = (it.findtext('link') or '').strip()
+                outlet = clean_txt(it.findtext('source')) or ('국내 언론' if region_label == '국내' else '해외 언론')
+                if ' - ' in title_raw:
+                    t_part, s_part = title_raw.rsplit(' - ', 1)
+                    title_raw = clean_txt(t_part)
+                    if not outlet or outlet in ('국내 언론', '해외 언론'):
+                        outlet = clean_txt(s_part)
+                if not title_raw or not link.startswith('https://'):
+                    continue
+                d_str = pub_mmdd(it.findtext('pubDate'))
+                cat = classify_cat(title_raw, default_cat)
+                out.append((cat, region_label, d_str, title_raw, outlet, link))
+        except Exception as e:
+            print(f'[WARN] news rss ({region_label}/{query}): {e}')
+        return out
+
+    pool = []
+
+    # 1. 해외: ESPN 공개 NBA 뉴스 API (최대 25건)
     try:
-        nf = fetch_json('https://site.api.espn.com/apis/site/v2/sports/basketball/nba/news?limit=15')
-        nrows = []
-        d_str = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=9)).strftime('%m/%d')
-        for a in nf.get('articles', [])[:12]:
-            title = (a.get('headline') or '').replace('|', ' ').strip()
+        nf = fetch_json('https://site.api.espn.com/apis/site/v2/sports/basketball/nba/news?limit=25')
+        for a in (nf.get('articles') or []):
+            title = clean_txt(a.get('headline'))
             link = ((a.get('links') or {}).get('web') or {}).get('href', '')
-            if title and link.startswith('https://'):
-                cat = (
-                    '부상' if re.search(r'injur|out|miss|sprain|tear|surgery', title, re.I)
-                    else '이적' if re.search(r'trade|deal|waiv|sign', title, re.I)
-                    else '계약' if re.search(r'exten|contract|salary|cap', title, re.I)
-                    else '이슈'
-                )
-                nrows.append(f'{d_str}|{cat}|{title}|ESPN|ESPN|{link}')
-        if nrows:
-            bundle['live/news'] = {'at': at, 'rows': nrows}
-            print(f'[OK] news updated: {len(nrows)} items')
+            if not title or not link.startswith('https://'):
+                continue
+            pub_iso = a.get('published') or ''
+            d_str = today_mmdd
+            if len(pub_iso) >= 10:
+                try:
+                    d = dt.datetime.fromisoformat(pub_iso.replace('Z', '+00:00'))
+                    d_str = (d.astimezone(dt.timezone.utc) + dt.timedelta(hours=9)).strftime('%m/%d')
+                except Exception:
+                    pass
+            cat = classify_cat(title, '이슈')
+            pool.append((cat, '해외', d_str, title, 'ESPN', link))
     except Exception as e:
-        print(f'[WARN] news: {e}')
+        print(f'[WARN] news espn: {e}')
 
+    # 2. 국내 언론 (Google News Korea RSS)
+    for q, dcat in [
+        ('NBA 트레이드 OR 이적', '이적'),
+        ('NBA 부상 OR 결장', '부상'),
+        ('NBA 계약 OR 연장 OR FA', '계약'),
+        ('NBA 농구', '이슈'),
+    ]:
+        pool.extend(fetch_rss(q, 'ko', 'KR', 'KR:ko', '국내', dcat, limit=8))
 
+    # 3. 해외 언론 (Google News US RSS)
+    for q, dcat in [
+        ('NBA trade rumor OR deal', '이적'),
+        ('NBA injury report OR surgery', '부상'),
+        ('NBA contract extension OR signing', '계약'),
+        ('NBA news', '이슈'),
+    ]:
+        pool.extend(fetch_rss(q, 'en-US', 'US', 'US:en', '해외', dcat, limit=8))
+
+    seen_url = set()
+    seen_title = set()
+    buckets = {c: {'국내': [], '해외': []} for c in ('이적', '부상', '계약', '이슈')}
+    for cat, reg, d_str, title, outlet, link in pool:
+        tk = re.sub(r'[^a-z0-9가-힣]', '', title.lower())[:40]
+        if link in seen_url or (tk and tk in seen_title):
+            continue
+        seen_url.add(link)
+        if tk:
+            seen_title.add(tk)
+        buckets.setdefault(cat, {'국내': [], '해외': []})[reg].append(f'{d_str}|{cat}|{title}|{reg}|{outlet}|{link}')
+
+    nrows = []
+    for cat in ('이적', '부상', '계약', '이슈'):
+        kr = buckets[cat]['국내']
+        gl = buckets[cat]['해외']
+        picked = []
+        i = 0
+        while len(picked) < 10 and (i < len(kr) or i < len(gl)):
+            if i < len(kr):
+                picked.append(kr[i])
+            if len(picked) < 10 and i < len(gl):
+                picked.append(gl[i])
+            i += 1
+        nrows.extend(picked)
+
+    if nrows:
+        bundle['live/news'] = {'at': at, 'rows': nrows}
+        print(f'[OK] news updated: {len(nrows)} articles (kr={sum(1 for r in nrows if "|국내|" in r)}, global={sum(1 for r in nrows if "|해외|" in r)})')
 PROFILES_PATH = os.path.join(ROOT, 'profiles.csv')
 DRAFT_PATH = os.path.join(ROOT, 'draft.csv')
 SAL_OVERRIDES_PATH = os.path.join(ROOT, 'data', 'salary_overrides.csv')
