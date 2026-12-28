@@ -1,0 +1,454 @@
+#!/usr/bin/env python3
+"""NBA 스탯 허브 GitHub Actions 전체 자동 업데이트 스크립트.
+ESPN 공개 JSON API에서 다음 데이터를 자동으로 갱신합니다 (외부 패키지 불필요, Python 3 표준 라이브러리 전용):
+  1. 경기 일정·최종 점수·라이브 진행 점수 (games.csv, live/games)
+  2. 선수·팀·쿼터 박스스코어 (box/YYYYMM.csv)
+  3. 30개 구단 순위·전적·최근 10경기·연승/연패 (live/standings)
+  4. 시즌 누적 선수/팀 스탯 및 최근 5경기 선발 (stats/players, stats/teams, stats/starters)
+  5. 트레이드·영입·방출 로스터 변경 (rosters/<TEAM> 30개 구단 전체)
+  6. 샐러리캡 소속팀 자동 동기화 (salaries.csv -> live/salary, 트레이드된 선수 연봉이 새 팀 캡에 즉시 이동)
+  7. 부상자 명단 (live/injuries)
+  8. 최신 NBA 뉴스 헤드라인 (live/news)
+"""
+import argparse, collections, datetime as dt, json, os, re, urllib.request
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BUNDLE_PATH = os.path.join(ROOT, 'data', 'live_bundle.json')
+GAMES_PATH = os.path.join(ROOT, 'games.csv')
+SALARIES_PATH = os.path.join(ROOT, 'salaries.csv')
+BOX_DIR = os.path.join(ROOT, 'box')
+
+ABBR = {'GS': 'GSW', 'NO': 'NOP', 'NY': 'NYK', 'SA': 'SAS', 'UTAH': 'UTA', 'WSH': 'WAS'}
+VALID = set('ATL BKN BOS CHA CHI CLE DAL DEN DET GSW HOU IND LAC LAL MEM MIA MIL MIN NOP NYK OKC ORL PHI PHX POR SAC SAS TOR UTA WAS'.split())
+ESPN_SLUG = {
+    'ATL': 'atl', 'BKN': 'bkn', 'BOS': 'bos', 'CHA': 'cha', 'CHI': 'chi',
+    'CLE': 'cle', 'DAL': 'dal', 'DEN': 'den', 'DET': 'det', 'GSW': 'gs',
+    'HOU': 'hou', 'IND': 'ind', 'LAC': 'lac', 'LAL': 'lal', 'MEM': 'mem',
+    'MIA': 'mia', 'MIL': 'mil', 'MIN': 'min', 'NOP': 'no', 'NYK': 'ny',
+    'OKC': 'okc', 'ORL': 'orl', 'PHI': 'phi', 'PHX': 'phx', 'POR': 'por',
+    'SAC': 'sac', 'SAS': 'sa', 'TOR': 'tor', 'UTA': 'utah', 'WAS': 'wsh',
+}
+EAST = {
+    'Atlantic': ['BOS', 'BKN', 'NYK', 'PHI', 'TOR'],
+    'Central': ['CHI', 'CLE', 'DET', 'IND', 'MIL'],
+    'Southeast': ['ATL', 'CHA', 'MIA', 'ORL', 'WAS'],
+}
+WEST = {
+    'Northwest': ['DEN', 'MIN', 'OKC', 'POR', 'UTA'],
+    'Pacific': ['GSW', 'LAC', 'LAL', 'PHX', 'SAC'],
+    'Southwest': ['DAL', 'HOU', 'MEM', 'NOP', 'SAS'],
+}
+CONF = {t: 'E' for ts in EAST.values() for t in ts} | {t: 'W' for ts in WEST.values() for t in ts}
+DIV = {t: d for d, ts in (EAST | WEST).items() for t in ts}
+
+def ab(x):
+    return ABBR.get(str(x or '').upper(), str(x or '').upper())
+
+def norm_name(s):
+    s = (s or '').lower().strip()
+    s = re.sub(r"[.'’]", '', s)
+    s = s.replace('-', ' ')
+    s = re.sub(r'\b(jr|sr|ii|iii|iv)\b', '', s)
+    return re.sub(r'\s+', ' ', s).strip()
+
+def fetch_json(url, timeout=20):
+    req = urllib.request.Request(url, headers={'User-Agent': 'NBA-KBL-StatHub-Updater/2.0'})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return json.loads(r.read().decode('utf-8'))
+
+def kst_now_str():
+    d = dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=9)
+    return f'{d.month}월 {d.day}일 {d.strftime("%H:%M")} KST'
+
+def parse_height(h_str):
+    if not h_str:
+        return ''
+    m = re.search(r'(\d+)\s*[\'’]\s*(\d+)', str(h_str))
+    if m:
+        return f'{m.group(1)}-{m.group(2)}'
+    return ''
+
+def update_scores_and_boxes(days_back=4):
+    lines = open(GAMES_PATH, 'r', encoding='utf-8').read().splitlines()
+    header, rows = lines[0], lines[1:]
+    idx = {}
+    parsed = []
+    for i, l in enumerate(rows):
+        p = l.split('|')
+        while len(p) < 7:
+            p.append('')
+        if len(p) >= 6:
+            key = f"{p[0][:10].replace('-', '')}-{p[1]}-{p[2]}"
+            idx[key] = i
+        parsed.append(p)
+
+    today = dt.datetime.now(dt.timezone.utc).date()
+    updated_games = 0
+    added_boxes = 0
+    live_rows = []
+
+    for d_off in range(days_back, -1, -1):
+        ds = (today - dt.timedelta(days=d_off)).strftime('%Y%m%d')
+        try:
+            sb = fetch_json(f'https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates={ds}')
+        except Exception as e:
+            print(f'[WARN] scoreboard {ds}: {e}')
+            continue
+        for ev in sb.get('events', []):
+            comp = (ev.get('competitions') or [{}])[0]
+            st_type = (comp.get('status') or {}).get('type') or {}
+            st_name = st_type.get('name', '')
+            completed = bool(st_type.get('completed')) and st_name == 'STATUS_FINAL'
+            in_progress = st_name == 'STATUS_IN_PROGRESS' or st_type.get('state') == 'in'
+
+            teams = comp.get('competitors') or []
+            home = next((c for c in teams if c.get('homeAway') == 'home'), None)
+            away = next((c for c in teams if c.get('homeAway') == 'away'), None)
+            if not home or not away:
+                continue
+            ha, aa = ab(home['team']['abbreviation']), ab(away['team']['abbreviation'])
+            if ha not in VALID or aa not in VALID:
+                continue
+            dt_iso = ev.get('date', '')
+            if len(dt_iso) == 17:
+                dt_iso = dt_iso.replace('Z', ':00Z')
+            key = f"{dt_iso[:10].replace('-', '')}-{aa}-{ha}"
+            hs = str(int(float(home.get('score', 0) or 0)))
+            as_ = str(int(float(away.get('score', 0) or 0)))
+
+            if in_progress:
+                clk = (st_type.get('shortDetail') or st_type.get('detail') or 'LIVE').replace('|', ' ')
+                live_rows.append(f'{dt_iso}|{aa}|{ha}|{as_}|{hs}|L|{clk}')
+                continue
+
+            if not completed:
+                continue
+
+            if key in idx:
+                p = parsed[idx[key]]
+                if p[5] != 'F' or p[3] != as_ or p[4] != hs:
+                    p[3], p[4], p[5] = as_, hs, 'F'
+                    updated_games += 1
+            else:
+                # Add newly scheduled/playoff games automatically
+                parsed.append([dt_iso, aa, ha, as_, hs, 'F', ''])
+                idx[key] = len(parsed) - 1
+                updated_games += 1
+
+            # Also keep finished recent games in live/games overlay
+            live_rows.append(f'{dt_iso}|{aa}|{ha}|{as_}|{hs}|F|')
+
+            # Fetch boxscore summary if not already stored in box/YYYYMM.csv
+            ym = key[:6]
+            box_path = os.path.join(BOX_DIR, f'{ym}.csv')
+            existing = open(box_path, 'r', encoding='utf-8').read() if os.path.exists(box_path) else ''
+            if f'{key}|p|' in existing:
+                continue
+            try:
+                summ = fetch_json(f"https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event={ev['id']}")
+                new_lines = []
+                for side, c in (('a', away), ('h', home)):
+                    qs = [str(int(float(q.get('value', 0) or 0))) for q in (c.get('linescores') or [])]
+                    if qs:
+                        new_lines.append(f'{key}|q|{side}|' + '|'.join(qs))
+                for bt in (summ.get('boxscore', {}).get('teams') or []):
+                    t_ab = ab(bt.get('team', {}).get('abbreviation', ''))
+                    side = 'a' if t_ab == aa else 'h' if t_ab == ha else ''
+                    if not side:
+                        continue
+                    smap = {s.get('name'): s.get('displayValue', '0') for s in (bt.get('statistics') or [])}
+                    def pair(k):
+                        v = smap.get(k, '0-0')
+                        a_, b_ = v.split('-') if '-' in v else (v, '0')
+                        return int(float(a_ or 0)), int(float(b_ or 0))
+                    fgm, fga = pair('fieldGoalsMade-fieldGoalsAttempted')
+                    tpm, tpa = pair('threePointFieldGoalsMade-threePointFieldGoalsAttempted')
+                    ftm, fta = pair('freeThrowsMade-freeThrowsAttempted')
+                    gi = lambda k: int(float(smap.get(k, 0) or 0))
+                    pts = int(as_ if side == 'a' else hs)
+                    new_lines.append('|'.join(map(str, [
+                        key, 't', side, fgm, fga, tpm, tpa, ftm, fta,
+                        gi('offensiveRebounds'), gi('defensiveRebounds'),
+                        gi('assists'), gi('steals'), gi('blocks'),
+                        gi('turnovers'), gi('fouls'), pts, 0, 0, 0
+                    ])))
+                for bp in (summ.get('boxscore', {}).get('players') or []):
+                    t_ab = ab(bp.get('team', {}).get('abbreviation', ''))
+                    side = 'a' if t_ab == aa else 'h' if t_ab == ha else ''
+                    if not side:
+                        continue
+                    block = (bp.get('statistics') or [{}])[0]
+                    labels = block.get('labels') or []
+                    for ath in (block.get('athletes') or []):
+                        if ath.get('didNotPlay'):
+                            continue
+                        st_vals = ath.get('stats') or []
+                        if not st_vals or len(st_vals) < len(labels):
+                            continue
+                        d = dict(zip(labels, st_vals))
+                        mn = int(float(str(d.get('MIN', '0')).split(':')[0] or 0))
+                        def sp(k):
+                            v = d.get(k, '0-0')
+                            a_, b_ = v.split('-') if '-' in v else (v, '0')
+                            return int(float(a_ or 0)), int(float(b_ or 0))
+                        fgm, fga = sp('FG')
+                        tpm, tpa = sp('3PT')
+                        ftm, fta = sp('FT')
+                        gi = lambda k: int(float(str(d.get(k, 0)).replace('+', '') or 0))
+                        nm = ath.get('athlete', {}).get('displayName', '').replace('|', ' ')
+                        pos = (ath.get('athlete', {}).get('position') or {}).get('abbreviation', '')
+                        new_lines.append('|'.join(map(str, [
+                            key, 'p', side, nm, pos, mn,
+                            fgm, fga, tpm, tpa, ftm, fta,
+                            gi('OREB'), gi('DREB'), gi('AST'), gi('STL'), gi('BLK'),
+                            gi('TO'), gi('PF'), gi('+/-'), gi('PTS')
+                        ])))
+                if new_lines:
+                    os.makedirs(BOX_DIR, exist_ok=True)
+                    with open(box_path, 'a', encoding='utf-8') as bf:
+                        if existing and not existing.endswith('\n'):
+                            bf.write('\n')
+                        bf.write('\n'.join(new_lines) + '\n')
+                    added_boxes += 1
+            except Exception as e:
+                print(f'[WARN] box {key}: {e}')
+
+    with open(GAMES_PATH, 'w', encoding='utf-8') as f:
+        f.write(header + '\n' + '\n'.join('|'.join(p) for p in parsed) + '\n')
+    print(f'[OK] games updated: {updated_games}, new boxscores: {added_boxes}, live/recent overlay: {len(live_rows)}')
+    return parsed, live_rows
+
+def fetch_rosters_and_sync_salaries(bundle, at):
+    """30개 구단 ESPN 로스터 API로 트레이드·영입·방출 반영 + salaries.csv 소속팀 자동 이동."""
+    player_team = {}
+    updated_teams = 0
+    for tid in sorted(VALID):
+        slug = ESPN_SLUG[tid]
+        try:
+            data = fetch_json(f'https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/{slug}/roster')
+        except Exception as e:
+            print(f'[WARN] roster {tid}: {e}')
+            continue
+        athletes = data.get('athletes') or []
+        if not athletes:
+            continue
+        rows = []
+        for a in athletes:
+            nm = (a.get('fullName') or a.get('displayName') or '').replace('|', ' ').strip()
+            if not nm:
+                continue
+            no = str(a.get('jersey') or '').strip()
+            pos = ((a.get('position') or {}).get('abbreviation') or '').strip()
+            ht = parse_height(a.get('displayHeight'))
+            wt = re.sub(r'[^\d]', '', str(a.get('weight') or ''))
+            sch = ((a.get('college') or {}).get('name') or '').replace('|', ' ').strip()
+            bp = a.get('birthPlace') or {}
+            country = (bp.get('country') or '').replace('|', ' ').strip()
+            rows.append(f'{nm}|{tid}|{no}|{pos}|{ht}|{wt}|{sch}|{country}')
+            player_team[norm_name(nm)] = tid
+        if rows:
+            bundle[f'rosters/{tid}'] = {'at': at, 'players': rows}
+            updated_teams += 1
+
+    # Sync team codes inside salaries.csv for traded players (keeps contract dollars intact)
+    moved = 0
+    if os.path.exists(SALARIES_PATH) and player_team:
+        sal_lines = open(SALARIES_PATH, 'r', encoding='utf-8').read().splitlines()
+        out_lines = []
+        for l in sal_lines:
+            if not l.strip():
+                continue
+            cols = l.split('|')
+            if len(cols) >= 3:
+                nk = norm_name(cols[0])
+                new_t = player_team.get(nk)
+                if new_t and new_t != cols[1]:
+                    cols[1] = new_t
+                    moved += 1
+            out_lines.append('|'.join(cols))
+        if moved > 0:
+            with open(SALARIES_PATH, 'w', encoding='utf-8') as f:
+                f.write('\n'.join(out_lines) + '\n')
+        if len(out_lines) >= 400:
+            bundle['live/salary'] = {'at': f'{at} (트레이드 소속팀 동기화 {moved}건)', 'rows': out_lines}
+    print(f'[OK] rosters updated: {updated_teams}/30 teams, traded players salary-team moved: {moved}')
+
+def fetch_injuries(bundle, at):
+    try:
+        data = fetch_json('https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries')
+    except Exception as e:
+        print(f'[WARN] injuries: {e}')
+        return
+    rows = []
+    status_map = {
+        'Out': 'O', 'OUT': 'O', 'Injured Reserve': 'O',
+        'Doubtful': 'D', 'DOUBTFUL': 'D',
+        'Questionable': 'Q', 'QUESTIONABLE': 'Q', 'Day-To-Day': 'Q',
+        'Probable': 'P', 'PROBABLE': 'P',
+    }
+    for team_blk in (data.get('injuries') or []):
+        t_ab = ab((team_blk.get('team') or {}).get('abbreviation', ''))
+        if t_ab not in VALID:
+            continue
+        for item in (team_blk.get('injuries') or []):
+            nm = ((item.get('athlete') or {}).get('displayName') or '').replace('|', ' ').strip()
+            st_raw = str(item.get('status') or '')
+            st = status_map.get(st_raw, 'Q' if 'Day' in st_raw else 'O')
+            why = (item.get('shortComment') or item.get('longComment') or '').replace('|', ' ').strip()[:60]
+            ret = str((item.get('details') or {}).get('returnDate') or '')[:10]
+            if nm:
+                rows.append(f'{nm}|{t_ab}|{st}|{why}|{ret}')
+    if rows:
+        bundle['live/injuries'] = {'at': at, 'rows': rows}
+        print(f'[OK] injuries updated: {len(rows)} players')
+
+def fetch_news(bundle, at):
+    try:
+        nf = fetch_json('https://site.api.espn.com/apis/site/v2/sports/basketball/nba/news?limit=15')
+        nrows = []
+        d_str = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=9)).strftime('%m/%d')
+        for a in nf.get('articles', [])[:12]:
+            title = (a.get('headline') or '').replace('|', ' ').strip()
+            link = ((a.get('links') or {}).get('web') or {}).get('href', '')
+            if title and link.startswith('https://'):
+                cat = (
+                    '부상' if re.search(r'injur|out|miss|sprain|tear|surgery', title, re.I)
+                    else '이적' if re.search(r'trade|deal|waiv|sign', title, re.I)
+                    else '계약' if re.search(r'exten|contract|salary|cap', title, re.I)
+                    else '이슈'
+                )
+                nrows.append(f'{d_str}|{cat}|{title}|ESPN|ESPN|{link}')
+        if nrows:
+            bundle['live/news'] = {'at': at, 'rows': nrows}
+            print(f'[OK] news updated: {len(nrows)} items')
+    except Exception as e:
+        print(f'[WARN] news: {e}')
+
+def rebuild_bundle(parsed_games, live_rows, full=False):
+    bundle = json.load(open(BUNDLE_PATH, 'r', encoding='utf-8')) if os.path.exists(BUNDLE_PATH) else {}
+    at = kst_now_str()
+
+    # 1. Live / recent scores overlay
+    if live_rows:
+        bundle['live/games'] = {'at': at, 'rows': live_rows}
+
+    # 2. Standings recomputed from ALL completed regular-season games
+    st = {t: {'w':0,'l':0,'cw':0,'cl':0,'dw':0,'dl':0,'hw':0,'hl':0,'rw':0,'rl':0,'res':[]} for t in VALID}
+    done = []
+    games_meta = {}
+    for p in parsed_games:
+        if len(p) < 6:
+            continue
+        t, a, h, asc, hsc, status = p[:6]
+        note = p[6] if len(p) > 6 else ''
+        key = f"{t[:10].replace('-', '')}-{a}-{h}"
+        games_meta[key] = {'t': t, 'a': a, 'h': h, 'reg': (status == 'F' and 'NBA컵 결승' not in note)}
+        if status == 'F' and asc and hsc and a in st and h in st and 'NBA컵 결승' not in note:
+            done.append((t, a, h, int(asc), int(hsc)))
+    done.sort(key=lambda x: x[0])
+    for t, a, h, asc, hsc in done:
+        aw = asc > hsc
+        st[a]['w' if aw else 'l'] += 1
+        st[a]['rw' if aw else 'rl'] += 1
+        st[a]['res'].append(aw)
+        st[h]['w' if not aw else 'l'] += 1
+        st[h]['hw' if not aw else 'hl'] += 1
+        st[h]['res'].append(not aw)
+        if CONF[a] == CONF[h]:
+            st[a]['cw' if aw else 'cl'] += 1
+            st[h]['cw' if not aw else 'cl'] += 1
+        if DIV[a] == DIV[h]:
+            st[a]['dw' if aw else 'dl'] += 1
+            st[h]['dw' if not aw else 'dl'] += 1
+
+    def row(tid):
+        x = st[tid]
+        r = x['res']
+        l10 = r[-10:]
+        w10 = sum(1 for v in l10 if v)
+        stk = 'W0'
+        if r:
+            cur = r[-1]; n = 0
+            for v in reversed(r):
+                if v == cur: n += 1
+                else: break
+            stk = ('W' if cur else 'L') + str(n)
+        return '|'.join([tid, str(x['w']), str(x['l']), f"{x['cw']}-{x['cl']}", f"{x['dw']}-{x['dl']}",
+                         f"{x['hw']}-{x['hl']}", f"{x['rw']}-{x['rl']}", '0-0', '0-0', f"{w10}-{len(l10)-w10}", stk])
+
+    sort_c = lambda c: sorted([t for t in VALID if CONF[t] == c], key=lambda t: (-(st[t]['w']/max(1,st[t]['w']+st[t]['l'])), -st[t]['w'], t))
+    bundle['live/standings'] = {'at': at, 'rows': [row(t) for t in sort_c('E')] + [row(t) for t in sort_c('W')]}
+
+    # 3. Season stats & starters from box/*.csv
+    P, TM, ST = {}, {}, collections.defaultdict(list)
+    max_t = ''
+    for fn in sorted(os.listdir(BOX_DIR)):
+        if not fn.endswith('.csv'):
+            continue
+        per_side = collections.defaultdict(list)
+        per_tm = {}
+        for line in open(os.path.join(BOX_DIR, fn), encoding='utf-8').read().splitlines():
+            if not line.strip():
+                continue
+            x = line.split('|')
+            key, kind, side = x[0], x[1], x[2]
+            gm = games_meta.get(key)
+            if not gm:
+                continue
+            if gm['t'] > max_t:
+                max_t = gm['t']
+            team = gm['a'] if side == 'a' else gm['h']
+            if kind == 'p' and len(x) >= 21:
+                nm = x[3]
+                mn = int(float(x[5] or 0))
+                fgm, fga, tpm, tpa, ftm, fta = [int(float(v or 0)) for v in x[6:12]]
+                orb, drb, ast, stl, blk, tov, pf = [int(float(v or 0)) for v in x[12:19]]
+                pts = int(float(x[20] or 0))
+                per_side[(key, side)].append((nm, mn))
+                if gm['reg']:
+                    pk = nm.strip().lower()
+                    z = P.setdefault(pk, {'n': nm, 't': team, 'd': '', 'v': [0]*18})
+                    if gm['t'] >= z['d']:
+                        z['d'] = gm['t']; z['t'] = team; z['n'] = nm
+                    cat = sum(1 for c in (pts, orb+drb, ast, stl, blk) if c >= 10)
+                    for i, c in enumerate([1, mn, fgm, fga, tpm, tpa, ftm, fta, orb, drb, ast, stl, blk, tov, pf, pts, int(cat>=2), int(cat>=3)]):
+                        z['v'][i] += c
+            elif kind == 't' and len(x) >= 17:
+                per_tm[(key, side)] = [int(float(v or 0)) for v in x[3:17]]
+        for (key, side), vals in per_tm.items():
+            gm = games_meta[key]
+            if not gm['reg']:
+                continue
+            opp = per_tm.get((key, 'h' if side == 'a' else 'a'))
+            team = gm['a'] if side == 'a' else gm['h']
+            z = TM.setdefault(team, [0]*16)
+            z[0] += 1
+            for i in range(14): z[i+1] += vals[i]
+            z[15] += (opp[13] if opp else 0)
+        for (key, side), plist in per_side.items():
+            if len(plist) >= 5:
+                gm = games_meta[key]
+                team = gm['a'] if side == 'a' else gm['h']
+                ST[team].append((key, [n for n, _ in plist[:5]]))
+
+    bundle['stats/players'] = {'at': at, 'cutoff': max_t, 'rows': ['|'.join(map(str, [z['n'], z['t'], *z['v']])) for z in sorted(P.values(), key=lambda z: -z['v'][15])]}
+    bundle['stats/teams'] = {'at': at, 'cutoff': max_t, 'rows': ['|'.join(map(str, [k, *v])) for k, v in sorted(TM.items())]}
+    bundle['stats/starters'] = {'at': at, 'cutoff': max_t, 'rows': ['|'.join([t, k, *n]) for t in sorted(ST) for k, n in sorted(ST[t])[-5:]]}
+
+    # 4. News, Injuries, Rosters & Salary team-sync
+    fetch_news(bundle, at)
+    if full:
+        fetch_injuries(bundle, at)
+        fetch_rosters_and_sync_salaries(bundle, at)
+
+    os.makedirs(os.path.dirname(BUNDLE_PATH), exist_ok=True)
+    json.dump(bundle, open(BUNDLE_PATH, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
+    print(f"[OK] bundle rebuilt at {at} (standings=30, players={len(P)}, teams={len(TM)}, games={len(done)}, full={full})")
+
+if __name__ == '__main__':
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--full', action='store_true', help='Also sync 30 team rosters, injuries, and traded player teams in salaries.csv')
+    ap.add_argument('--days-back', type=int, default=4)
+    args = ap.parse_args()
+    parsed, live_rows = update_scores_and_boxes(days_back=args.days_back)
+    rebuild_bundle(parsed, live_rows, full=args.full)

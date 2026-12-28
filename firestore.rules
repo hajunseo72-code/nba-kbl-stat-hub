@@ -1,0 +1,18 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 다중 사용자 커뮤니티: 누구나 읽을 수 있고, 로그인(익명 포함)한 본인의 문서(comm/{uid})만 수정 가능
+    match /comm/{userId} {
+      allow read: if true;
+      allow create, update: if request.auth != null
+        && request.auth.uid == userId
+        && request.resource.size() <= 230000;
+      allow delete: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // 나머지 경로는 기본 차단 (스탯/순위/로스터/박스스코어는 GitHub Actions data/live_bundle.json 사용)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
