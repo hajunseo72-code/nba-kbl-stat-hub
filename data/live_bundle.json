@@ -1,6 +1,6 @@
 {
   "stats/players": {
-    "at": "12월 28일 19:50 KST",
+    "at": "12월 28일 19:54 KST",
     "cutoff": "2026-12-28T02:00:00Z",
     "rows": [
       "Victor Wembanyama|SAS|30|957|342|655|63|188|211|264|82|298|86|41|109|69|67|958|25|0",
@@ -512,7 +512,7 @@
     ]
   },
   "stats/teams": {
-    "at": "12월 28일 19:50 KST",
+    "at": "12월 28일 19:54 KST",
     "cutoff": "2026-12-28T02:00:00Z",
     "rows": [
       "ATL|31|1286|2874|428|1299|516|654|411|988|894|291|115|445|636|3516|3475",
@@ -548,7 +548,7 @@
     ]
   },
   "stats/starters": {
-    "at": "12월 28일 19:50 KST",
+    "at": "12월 28일 19:54 KST",
     "cutoff": "2026-12-28T02:00:00Z",
     "rows": [
       "ATL|20261220-ORL-ATL|Dyson Daniels|Kingston Flemings|Nickeil Alexander-Walker|Luguentz Dort|Onyeka Okongwu",
@@ -704,42 +704,132 @@
     ]
   },
   "live/injuries": {
-    "at": "12월 28일 기준",
+    "at": "12월 28일 19:54 KST (ESPN 보정)",
     "rows": [
-      "Corey Kispert|ATL|O|개인 사유|",
-      "Andrew Wiggins|ATL|O|아킬레스 부상|",
-      "Jalen Johnson|ATL|O|발목 부상|",
-      "CJ McCollum|ATL|O|종아리 부상|",
-      "Henri Veesaar|ATL|O|오른쪽 십자인대 파열|시즌 아웃",
-      "Mouhamed Gueye|ATL|O|발 부상|",
-      "Nolan Traore|BKN|O|햄스트링 부상|",
-      "Naz Reid|CHA|O|슬개건 부상|",
-      "Moussa Diabate|CHA|O|뇌진탕|",
-      "Kon Knueppel|CHA|O|햄스트링 부상|",
-      "Patrick Williams|CHI|O|햄스트링 부상|",
-      "Jalen Smith|CHI|O|종아리 부상|",
-      "Kyrie Irving|DAL|O|무릎 부상|",
-      "Jalen Duren|DET|O|햄스트링 부상|",
-      "Cade Cunningham|DET|O|무릎 부상|",
-      "De'Anthony Melton|GSW|O|무릎 부상|",
-      "Moses Moody|GSW|O|무릎 부상 (복귀 임박)|",
-      "Aaron Nesmith|IND|O|발목 부상|",
-      "Pascal Siakam|IND|O|개인 사유|",
-      "T.J. McConnell|IND|D|부상 관리|",
-      "Johnny Furphy|IND|D|부상 관리|",
-      "Tyrese Haliburton|IND|O|햄스트링 부상|",
-      "Isaiah Jackson|IND|O|발 부상|",
-      "Brandon Ingram|LAC|O|발 부상|",
-      "Darius Garland|LAC|O|발목 부상|",
-      "Alex Caruso|OKC|O|왼쪽 발목 통증|",
-      "Vit Krejci|POR|O|왼쪽 발목 골절|",
-      "Ben Simmons|FA|O|아킬레스 파열|시즌 아웃",
-      "Ariel Hukporti|NYK|O|아킬레스 파열|시즌 아웃"
+      "Corey Kispert|ATL|O|Personal|2026-12-29",
+      "Aaron Wiggins|ATL|O|Left Achilles|2027-01-10",
+      "Mouhamed Gueye|ATL|O|Left Foot|2027-01-07",
+      "CJ McCollum|ATL|O|Left Calf|2026-12-29",
+      "Jalen Johnson|ATL|O|Left Ankle|2026-12-29",
+      "Asa Newell|ATL|O|Left Toe|2027-03-17",
+      "Henri Veesaar|ATL|O|Right Knee|2027-07-01",
+      "Nolan Traore|BKN|O|Right Hamstring|2027-01-27",
+      "Naz Reid|CHA|O|Right Knee|2026-12-29",
+      "Moussa Diabate|CHA|O|Concussion|2026-12-29",
+      "Coby White|CHA|O|Left Groin|2026-12-29",
+      "Kon Knueppel|CHA|O|Left Hamstring|2026-12-29",
+      "Patrick Williams|CHI|Q|Right Hamstring|2026-12-29",
+      "Jalen Smith|CHI|O|Left Calf|2027-01-04",
+      "Jaylon Tyson|CLE|O|Right Ankle|2026-12-31",
+      "Nae'Qwan Tomlin|CLE|O|Back|2027-01-06",
+      "Dereck Lively II|DAL|O|Right Foot|2026-12-29",
+      "Tobi Lawal|DAL|Q|Right Ankle|2026-12-29",
+      "Kyrie Irving|DAL|O|Left Knee|2026-12-29",
+      "Jett Howard|DAL|O|Right Knee|2026-12-29",
+      "P.J. Washington|DAL|O|Left Finger|2026-12-29",
+      "Rui Hachimura|DEN|O|Illness|2026-12-28",
+      "Spencer Jones|DEN|O|Left Thumb|2026-12-28",
+      "Trevon Brazile|DEN|O|Right Thumb|2026-12-28",
+      "DeMar DeRozan|DEN|O|Personal|2027-01-02",
+      "Tolu Smith|DET|O|Left Knee|2026-12-30",
+      "Taurean Prince|DET|O|Right Knee|2027-01-05",
+      "John Collins|DET|O|Left Ankle|2026-12-30",
+      "Jalen Duren|DET|O|Right Hamstring|2026-12-30",
+      "Cade Cunningham|DET|O|Right Knee|2027-01-10",
+      "Draymond Green|GSW|O|Rest|2026-12-30",
+      "De'Anthony Melton|GSW|O|Left Knee|2026-12-30",
+      "Al Horford|GSW|O|Rest|2026-12-30",
+      "Stephen Curry|GSW|O|Right Knee|2026-12-30",
+      "Moses Moody|GSW|O|Left Knee|2027-01-15",
+      "Jimmy Butler III|GSW|O|Right Knee|2027-01-15",
+      "Kristaps Porzingis|GSW|O|Illness|2027-01-02",
+      "Johnny Furphy|IND|O|Right Knee|2026-12-29",
+      "Aaron Nesmith|IND|O|Right Ankle|2026-12-29",
+      "Pascal Siakam|IND|O|Personal|2026-12-29",
+      "Tyrese Haliburton|IND|O|Left Hamstring|2027-01-09",
+      "Quenton Jackson|IND|O|Foot|2027-03-02",
+      "Ben Sheppard|IND|O|Left Knee|2027-01-02",
+      "Baba Miller|LAC|O|Right Foot|2026-12-29",
+      "Isaiah Jackson|LAC|O|Illness|2026-12-29",
+      "Brandon Ingram|LAC|O|Right Heel|2026-12-29",
+      "Darius Garland|LAC|O|Left Ankle|2026-12-29",
+      "Bradley Beal|LAC|O|Right Knee|2026-12-31",
+      "Jordan Miller|LAC|O|Left Shoulder|2027-03-02",
+      "Cameron Carr|LAL|O|Right Hip|2026-12-29",
+      "Luka Doncic|LAL|O|Right Quadriceps|2026-12-29",
+      "Kris Murray|MEM|O|Back|2026-12-29",
+      "Quinten Post|MEM|O|Left Ankle|2026-12-29",
+      "Karim Lopez|MEM|O|Right Hamstring|2026-12-29",
+      "Lawson Lovering|MEM|Q|Right Toe|2026-12-28",
+      "Ty Jerome|MEM|O|Right Hamstring|2027-01-03",
+      "GG Jackson|MEM|O|Left Foot|2027-01-18",
+      "Richie Saunders|MEM|O|Right Knee|2027-01-18",
+      "Kyle Kuzma|MIL|O|Not Specified Abdomen|2026-12-29",
+      "Ousmane Dieng|MIL|O|Left Finger|2026-12-29",
+      "Jaime Jaquez Jr.|MIL|O|Left Ankle|2026-12-29",
+      "Myles Turner|MIL|O|Right Knee|2027-01-12",
+      "Jonathan Kuminga|MIN|Q|Right Shoulder|2026-12-28",
+      "Terrence Shannon Jr.|MIN|O|Left Wrist|2026-12-28",
+      "Bones Hyland|MIN|O|Right Ankle|2026-12-28",
+      "Donte DiVincenzo|MIN|O|Right Achilles|2026-12-28",
+      "Jaylen Clark|MIN|O|Right Hamstring|2026-12-28",
+      "Joan Beringer|MIN|O|Left Knee|2026-12-28",
+      "Anthony Edwards|MIN|O|Right Knee|2027-01-18",
+      "Mohamed Diawara|NYK|O|Left Calf|2026-12-30",
+      "Miles McBride|NYK|O|Left Groin|2026-12-30",
+      "Isaiah Hartenstein|OKC|Q|Back|2026-12-29",
+      "Shai Gilgeous-Alexander|OKC|Q|Right Ankle|2026-12-29",
+      "Alex Caruso|OKC|Q|Left Ankle|2026-12-29",
+      "Jaylin Williams|OKC|O|Illness|2026-12-29",
+      "Ajay Mitchell|OKC|O|Left Knee|2027-10-01",
+      "Jalen Williams|OKC|O|Left Leg|2027-03-02",
+      "Thomas Sorber|OKC|O|Knee|2027-01-31",
+      "Cason Wallace|OKC|O|Left Shoulder|2027-03-02",
+      "Chet Holmgren|OKC|O|Right Knee|2027-01-02",
+      "Jase Richardson|ORL|O|Concussion|2026-12-29",
+      "Franz Wagner|ORL|O|Left Ankle|2026-12-29",
+      "Paolo Banchero|ORL|O|Right Ankle|2026-12-29",
+      "Goga Bitadze|ORL|O|Left Pectoral|2027-10-01",
+      "Noah Penda|ORL|O|Right Hamstring|2027-01-06",
+      "Jonathan Isaac|ORL|O|Left Knee|2026-12-29",
+      "Izaiyah Nelson|ORL|O|Left Ankle|2027-01-01",
+      "LeBron James|PHI|O|Back|2026-12-29",
+      "Ariel Hukporti|PHI|O|Right Achilles|2027-10-01",
+      "Dillon Brooks|PHX|O|Left Knee|2026-12-30",
+      "Koa Peat|PHX|O|Left Ankle|2026-12-30",
+      "Mark Williams|PHX|O|Left Shoulder|2027-02-03",
+      "Donovan Clingan|POR|Q|Right Ankle|2026-12-29",
+      "Robert Williams III|POR|O|Rest|2026-12-29",
+      "Damian Lillard|POR|O|Right Calf|2027-01-02",
+      "Vit Krejci|POR|O|Left Ankle|2027-01-12",
+      "Shaedon Sharpe|POR|O|Right Knee|2027-03-02",
+      "Leaky Black|SAC|O|Left Ankle|2026-12-29",
+      "Keegan Murray|SAC|O|Left Ankle|2026-12-31",
+      "Ben Simmons|SAC|O|Right Achilles|2027-10-01",
+      "Jordan McLaughlin|SAS|O|Illness|2026-12-29",
+      "Victor Wembanyama|SAS|O|Left Ankle|2026-12-29",
+      "Maliq Brown|SAS|Q|Left Lower Leg|2026-12-29",
+      "Jayden Quaintance|SAS|O|Right Knee|2027-01-01",
+      "De'Aaron Fox|SAS|O|Right Hamstring|2027-01-06",
+      "Keldon Johnson|SAS|O|Right Hamstring|2027-01-01",
+      "Jamison Battle|TOR|Q|Left Ankle|2026-12-28",
+      "Trayce Jackson-Davis|TOR|O|Left Ankle|2026-12-30",
+      "Scottie Barnes|TOR|O|Right Knee|2026-12-30",
+      "Kawhi Leonard|TOR|O|Left Knee|2027-02-26",
+      "Josh Okogie|UTA|Q|Back|2026-12-30",
+      "Jusuf Nurkic|UTA|O|Right Foot|2026-12-30",
+      "Josh Green|UTA|O|Right Ankle|2026-12-30",
+      "Darryn Peterson|UTA|O|Right Groin|2027-01-04",
+      "Will Riley|WAS|Q|Head|2026-12-30",
+      "Tristan Vukcevic|WAS|O|Left Hip|2027-01-05",
+      "Kyshawn George|WAS|O|Right Groin|2026-12-30",
+      "Justin Champagnie|WAS|O|Right Foot|2027-02-25",
+      "Jamir Watkins|WAS|O|Left Knee|2027-04-02"
     ]
   },
   "live/ladders": {
     "mvp": {
-      "at": "12월 28일 19:50 KST (시즌 스탯·승률 자동 집계)",
+      "at": "12월 28일 19:54 KST (시즌 스탯·승률 자동 집계)",
       "rows": [
         "Victor Wembanyama|SAS|1",
         "Luka Doncic|LAL|2",
@@ -754,7 +844,7 @@
       ]
     },
     "roy": {
-      "at": "12월 28일 19:50 KST (신인 스탯 자동 집계)",
+      "at": "12월 28일 19:54 KST (신인 스탯 자동 집계)",
       "rows": [
         "Darius Acuff Jr.|SAC|1",
         "Yaxel Lendeborg|GSW|2",
@@ -770,27 +860,27 @@
     }
   },
   "live/news": {
-    "at": "12월 28일 19:50 KST",
+    "at": "12월 28일 19:54 KST",
     "rows": [
       "12/27|이적|[NBA] 더마 드로잔, 덴버와 결별 수순 밟나…경기 중 교체 요청에 트레이드·방출 가능성까지|국내|한국연예스포츠신문|https://news.google.com/rss/articles/CBMiakFVX3lxTE1TTnl3WU5kMEJYcTJvYXF6Q1VkUjNRTFphTmdTQU1yYVlyel9laHJNTDlqbkotRmh5Y0ZzcmNzYWh2RjFkQU9Fb0dyVnlFbDQzaWZNUUtwN0g0d0htWUFlWm94cVNNN0lEaVE?oc=5",
       "12/28|이적|Spurs Projected to Trade De’Aaron Fox for All-Star Gurard, NBA Champion|해외|Yahoo Sports|https://news.google.com/rss/articles/CBMijAFBVV95cUxQZjdQVHM1V1RrLU1hQ0lWNk43eW5ZdFpfLU1OSV82TzlSdzVTcFFPU3hxeExDOUVjdTFhbE9mMnRnRzBPanV3YkpDbzdELUZIaHltUFRTMVRJN29zNHQ3dl84VS1yb3pKc3J5NTIxdzJqWHhQbkhjbmt4ZENkQjBkYnhWOEpETWUzX2o5WA?oc=5",
       "12/27|이적|‘트레이드 후 3승 1패’ 우리 덴버가 달라졌어요! 조커가 밝힌 반등 요인 “뭔가 다른 에너지가 느껴진다”|국내|루키|https://news.google.com/rss/articles/CBMia0FVX3lxTE5IcHdsWUZEWl9OTDRZbjFPME9EVXZvbmVxMVVmaUkzMXhJMGxQUmtIRXNsb1VMaGxmc3B5Y18yWDBiTUdrZzZoN292cFZfbmJVcXNvWWlWT29tc29FRDlJSDctLWM3cjRpd2xv?oc=5",
-      "12/28|이적|NBA Trade Rumors: Top Trade Target for All 30 Teams|해외|Heavy.com|https://news.google.com/rss/articles/CBMipgFBVV95cUxQd3VkWHRuX0dUN3dXa3RUZExCUk01Z0tvZjV3TUg0R0FRQ05sOVlpbWJzcXpkZWsyR3ZGNnplVFZDNkNyM1VxcGtyMDlBZ2JGZTY3c05RalVhRHdLUDlhQjlBVWFDU0wwRS1PRjJGa0xKMlZCSHNUTlJZaTNYajJBTUlMT21iSWo2T1prbG9sbThBQkNONGV2NXZ4NzRWVERLbzRydHVn?oc=5",
-      "12/18|이적|NBA 트레이드 시장 열리자마자 초대형 트레이드 단행한 덴버→'2023년 우승 주역' 애런 고든 클리퍼스로 보냈다…하치무라 포함 3명 영입, 사치세 부담까지 줄여|국내|인터풋볼|https://news.google.com/rss/articles/CBMidEFVX3lxTE9EZnZfWHEzYXB3X1RXSUR1RUF2NjNOb20tYnRFOEo1LWgtQzlsN1QzZmFibkJ5RHVDOGE2eUxyTkt1U1FCTHROYThtWS12T2RGRGlKd3NQRmEtZkxCQ0IzTVE2SWRTU0RWR1NpbXYwbGY4a0xJ?oc=5",
       "12/18|이적|NBA trade intel: Execs dissect Nuggets-Clippers deal, struggling Cavs' options|해외|ESPN|https://news.google.com/rss/articles/CBMimAFBVV95cUxQZkNBVVlLV196eGEzU0ZxTGNFaVNkV2Z5eDUzd0RHa2FHeC1DRGtTUmtZZ25sQUlGaWpOdmVHYkZZQTc2ck5QaFNzVlRYUDlnMjNfWG9mOEt0QjlSZ3h3amNoZWoxaVRQQ0phT0xSNmJjVWpXV1hOdGVDTGRUelhISmU0eU5OeDZSX3BnSUt2TDFyRkd5a0ZrZQ?oc=5",
+      "12/18|이적|NBA 트레이드 시장 열리자마자 초대형 트레이드 단행한 덴버→'2023년 우승 주역' 애런 고든 클리퍼스로 보냈다…하치무라 포함 3명 영입, 사치세 부담까지 줄여|국내|인터풋볼|https://news.google.com/rss/articles/CBMidEFVX3lxTE9EZnZfWHEzYXB3X1RXSUR1RUF2NjNOb20tYnRFOEo1LWgtQzlsN1QzZmFibkJ5RHVDOGE2eUxyTkt1U1FCTHROYThtWS12T2RGRGlKd3NQRmEtZkxCQ0IzTVE2SWRTU0RWR1NpbXYwbGY4a0xJ?oc=5",
+      "12/28|이적|NBA Trade Rumors: Top Trade Target for All 30 Teams|해외|Heavy.com|https://news.google.com/rss/articles/CBMipgFBVV95cUxQd3VkWHRuX0dUN3dXa3RUZExCUk01Z0tvZjV3TUg0R0FRQ05sOVlpbWJzcXpkZWsyR3ZGNnplVFZDNkNyM1VxcGtyMDlBZ2JGZTY3c05RalVhRHdLUDlhQjlBVWFDU0wwRS1PRjJGa0xKMlZCSHNUTlJZaTNYajJBTUlMT21iSWo2T1prbG9sbThBQkNONGV2NXZ4NzRWVERLbzRydHVn?oc=5",
       "12/06|이적|이현중 또 다시 더블더블. NBA 진출 확률은? G리그 쇼케이스, 트레이드 마감시한이 양대 변수|국내|조선일보|https://news.google.com/rss/articles/CBMihgFBVV95cUxOTktBdlh3TVJNQjNuVm5XeWhYZzV0cGE5cXJ0TG1QajhqYUxIb2JSQXJROU5UU25YVGtpb2dCU3B6U3Q3REt3Rk5sMTM5c0J6dm9JSl92RmxuMGh0eFVZWDRFc1FubURjaW9VcDFlUEJ5VkFLWjk4aHRoNWlGS1lIX1kybHZYUQ?oc=5",
       "12/28|이적|Kyrie Irving Lands No. 4 On HoopsHype Trade Rumor Rankings|해외|Dallas Hoops Journal|https://news.google.com/rss/articles/CBMimgFBVV95cUxQN3c2VzV5cWxEUWttV3E1NDRzZkZxTWRhamZSSXp0R2ctOF8xMWdOcEk4VE9aNm5KeHg3cUxRVTVSZkFXWEpHb29EMUZ0Zlloa3J6bXV0S2NKVmxMV1IxMnNELW41bWdLSzI4cnUwdXItSjduTnAxajItcEpQZUMtTmlJa2o3WTRpWnc4UkFrRzJGWmFZeVVZNVNR?oc=5",
       "12/27|이적|사보니스↔배럿+포엘틀. 토론토와 새크라멘토 초대형 트레이드 실체 드러났다.|국내|스포츠조선|https://news.google.com/rss/articles/CBMigAFBVV95cUxPMnFGRlNDYV9mSEdYR2hNNTJSN2dWTVM2dTRDWG1QOW83U1Z4VGNDd1djNzQ1WU9yRUk3eEVfNlJuUm1RcW04NUE2ZFpsTmM0Vnk3WEtOZFBBZkllV0tkeXF5N2lELUpwQzVkbnBQbnhzQU0yalFRVFk2T2xHM1BkRg?oc=5",
-      "12/27|이적|NBA trade proposal sends Nets’ Julius Randle to Suns in six-player deal|해외|Hoops Wire|https://news.google.com/rss/articles/CBMimAFBVV95cUxPdDNWeGoxdllKX3BJa1haZ1YtdC1tcVR6dHhwRWxzWnhnRTFrOHBiaHl6NFpQaGhGeTFxZHhhN3ZyQUJSOVRSRVZ5VUswaURCVFFoOEVhamk2dnlEX3FENGFodndzN2kxNjFsa1JQeUxWMVNGOUdBRTEzbkdlMnBHaVAyT3NOQ3N4V2o3MmJ6M1N4OWJqeGdicg?oc=5",
+      "12/28|이적|Trade rumor rankings: Anthony Davis, Joel Embiid and more|해외|HoopsHype|https://news.google.com/rss/articles/CBMi0gFBVV95cUxNeHhTbWNHbEctQmkyeXYzWWVrS2x4aDQ4aXJiRzJ1OFR4WHhBMkRzb3dTNWkzSThXUU5KTG9oVDNYMnFmZzEyMmFOeE13Y2x3Y1k1NmlNMGtXMHB5WkpmMEpJaXc3RWNJU202NDZMMmU1TFh4N2ViTXNMcHhSLVBFb0pjak1hNlNKcUgwMUY3OWRWdE1LbzlEWjNHcVdxZHpiQkNqcDJhUXFpekJ3ZHRKandNaHd4MW1XMER0cUZseDVIY1FtaEZVQWhfZkpzWmZqMkE?oc=5",
       "12/28|부상|NBA 슈퍼스타 커리, 또 부상 악재…무릎 다쳐 29일 경기 결장|국내|KBS 뉴스|https://news.google.com/rss/articles/CBMiZkFVX3lxTE1oaVNUSXE4bUVnT0IyT28zMERSMURpeGRfTXNSRngwWnNtRHM4ODhXQ2JZOHU3Rmp0aDJBRWZnbllrZU1saVRoNW8zNi1TbnVXM1BMbkNiN3hyMHlvREgxNGRmTWRsdw?oc=5",
-      "12/28|부상|Is Luka Doncic playing tonight? Lakers vs. Grizzlies injury report|해외|Yahoo Sports|https://news.google.com/rss/articles/CBMikAFBVV95cUxNdXR2b3RQSWstdTlDamwwemF2aHNHQVBRNGljX1hLNkIxQXBmS1NzX2VoUnpFR0swM0ZONjFWSzBqbm1RNlcyMGNWOFlvX1NZLUJiYWVmVVR5WkZaSk5LaXdwYUZOazNpTUJhWmZOdjFEZ0lqYUxJQUdfYWJxMkFNazBhczI4STNBRmw0TG04aHI?oc=5",
-      "12/28|부상|[NBA] 골든스테이트 커리, 부상 복귀 20일 만에 또…\"우측 무릎 과신전으로 MRI 촬영 예정\"|국내|뉴스핌|https://news.google.com/rss/articles/CBMiXEFVX3lxTE9IdEVia0dQZHI4cFE3bmptZ3V6M0ZFX2FsR1R5aGJSd2VuYmtGek1zb0VyWDZzbU9lbFYtZzNfcThReVdaOUE4bVpwNW9QSWRhcjRsZDVEZWQ5cXd0?oc=5",
       "12/28|부상|Wembanyama ruled out vs. Hawks with ankle injury|해외|NBA.com|https://news.google.com/rss/articles/CBMidEFVX3lxTFAxTjFzLUQ0LWpBYWRoSWpmV1dfcTBLUTBPTXBJMjJBMVlBejRZWTRkaHNGZ3F5cEdDem1Pd0l0TlVNX3FlZFVJbXByM0pEMklhV2ZrZ2h1NVpwNlFFQTZjNG1XX0gycHBPaDl0TS1zazcwUktn?oc=5",
+      "12/28|부상|[NBA] 골든스테이트 커리, 부상 복귀 20일 만에 또…\"우측 무릎 과신전으로 MRI 촬영 예정\"|국내|뉴스핌|https://news.google.com/rss/articles/CBMiXEFVX3lxTE9IdEVia0dQZHI4cFE3bmptZ3V6M0ZFX2FsR1R5aGJSd2VuYmtGek1zb0VyWDZzbU9lbFYtZzNfcThReVdaOUE4bVpwNW9QSWRhcjRsZDVEZWQ5cXd0?oc=5",
+      "12/28|부상|Is Luka Doncic playing tonight? Lakers vs. Grizzlies injury report|해외|Yahoo Sports|https://news.google.com/rss/articles/CBMikAFBVV95cUxNdXR2b3RQSWstdTlDamwwemF2aHNHQVBRNGljX1hLNkIxQXBmS1NzX2VoUnpFR0swM0ZONjFWSzBqbm1RNlcyMGNWOFlvX1NZLUJiYWVmVVR5WkZaSk5LaXdwYUZOazNpTUJhWmZOdjFEZ0lqYUxJQUdfYWJxMkFNazBhczI4STNBRmw0TG04aHI?oc=5",
       "12/28|부상|NBA 커리, 이번엔 무릎 부상…29일 경기 결장|국내|SBS 뉴스|https://news.google.com/rss/articles/CBMiakFVX3lxTE5nQXFqQk03RFBnZE1YM0o1UzcyTF9wWHF2bjNoa3EyNHUtLV9RMVc1U3ZUS2JzOGNjYlM3cFpFVXN2TUNsMUlWQVROT3YxVFlPSmFfSldIS3FYbDhNcE9DMURkaHh5aUItcVE?oc=5",
       "12/28|부상|Nate Ament (back) removed from injury report|해외|NBC Sports|https://news.google.com/rss/articles/CBMirwFBVV95cUxNeGg4aDk3a3MwMGd4ekdhTjZVSnBYVUdNWS1BdFA2QTlRcHoySWVvUjBtaUtsaVlLNGROT0ZkWkQzRjNFc1dzOVV6Zl9sbHVjWVY0a2hCelh0c3Bnbkd6RExKeXQ2aUIwTVlsTEpJWl9PTWVTaVhvUDNMR29idUNiQ3o4REdycEtMQi1KN0FfblotNmEwY3FtVGVETVE3WGIzX0twQ1N2dmVJdVd6MWh3?oc=5",
-      "12/28|부상|NBA 슈퍼스타 커리, 또 부상 암초 만났다…무릎 다쳐 29일 경기 결장|국내|뉴시스|https://news.google.com/rss/articles/CBMieEFVX3lxTFBXOTg4amFGZjVUOUpKUVVzQ2ZlZUx3NjdUZE9ncnZpSWtfQk5Hc2dwVVJjU2NodlljUE8xcGtCUlhMM3dJYUdYZkhBb2VLWlZzbGxfcFZKRFhidEJtNWxiRTdPVmxLZEtfRllTSmNEdWZJU0oxMU4zcNIBeEFVX3lxTFBXOTg4amFGZjVUOUpKUVVzQ2ZlZUx3NjdUZE9ncnZpSWtfQk5Hc2dwVVJjU2NodlljUE8xcGtCUlhMM3dJYUdYZkhBb2VLWlZzbGxfcFZKRFhidEJtNWxiRTdPVmxLZEtfRllTSmNEdWZJU0oxMU4zcA?oc=5",
-      "12/28|부상|Wizards vs. Cavs injury report: Is Anthony Davis back in lineup?|해외|ClutchPoints|https://news.google.com/rss/articles/CBMinAFBVV95cUxPcGh2a0VteXlzUENfLURMeFY5dlFDQ2NvWHA0bUVuZC1WNkxMaXNGcGFUN1ZQQlMxemxua21ZZm51QU1RWldjQk1mZFBwbWNlcUFMODhnc09QYjlLX1ZlbEUxNjZTNG9wWl90MkZHS3pIUFhRcVl6UzNwWUhtY3JGYXRtREQ0dnpRUGFjYnd4dWg3Y0VKb2hwek9Bclg?oc=5",
       "12/28|부상|‘크리스마스 악몽’…NBA 웸반야마, 발목 부상에 결국 애틀랜타전 휴식|국내|서울경제|https://news.google.com/rss/articles/CBMiUkFVX3lxTFBsUG9CTTIxTURLN0c5WHJINnFmb2U2aFFOTzI5aFRRbVdSc1lmaFZyN1lpYmRhUjVPcXM1QjhIdGFITTI3LWVlSWdwclFMQlYyeWfSAVNBVV95cUxQQmdyY3d4UXlNMzhwTXQybHk1TW43Ukt3RTJBcHFtb0tyckJRREZIOHY2TG03U3pDVmd4bDN0eldpemdBdkZsWW1zN3NWaFhBUllSNA?oc=5",
+      "12/28|부상|Wizards vs. Cavs injury report: Is Anthony Davis back in lineup?|해외|ClutchPoints|https://news.google.com/rss/articles/CBMinAFBVV95cUxPcGh2a0VteXlzUENfLURMeFY5dlFDQ2NvWHA0bUVuZC1WNkxMaXNGcGFUN1ZQQlMxemxua21ZZm51QU1RWldjQk1mZFBwbWNlcUFMODhnc09QYjlLX1ZlbEUxNjZTNG9wWl90MkZHS3pIUFhRcVl6UzNwWUhtY3JGYXRtREQ0dnpRUGFjYnd4dWg3Y0VKb2hwek9Bclg?oc=5",
+      "12/27|부상|‘올-NBA 퍼스트팀’ 커닝햄, 무릎 부상에 발목…개인상 수상도 물거품 위기, 그 이유는?|국내|문화일보|https://news.google.com/rss/articles/CBMiUEFVX3lxTE5vLWRMY1UyVzctaVozaFRCdGk5al9vZnFmLXNHZ1JqclI4ZVBmY3NfcmtIVnAwTkZQY3BuSVJwY0Rjc2s0dzRiQ0RiTVUtaldn?oc=5",
       "12/27|부상|NBA injury report: Wembanyama, SGA listed on Sunday, December 27|해외|TalkBasket.net|https://news.google.com/rss/articles/CBMimwFBVV95cUxQd04yUzJ2QTVwdXJkX0dFenBBb3B0ZFE3RFJKQjN1VUpJMXZBZEtpcklUcTQzYzVuNlVUdG5ZcFRISENPdUdHUE5odzVQbHVzMHd1TUswNkkwOUlDSjlTRG1iVDdzSjE1d3RwSzVoOHZFMUkyUVZaU1NIWFd0OHlDOWVnWHVkVVVGNUxHMkRCbUxlTWxMdlJMeVhqUQ?oc=5",
       "12/25|계약|NBA 뉴욕, 타운스와 4년 2천934억원에 계약 연장 합의|국내|연합뉴스|https://news.google.com/rss/articles/CBMiW0FVX3lxTE9qQ1daMHhpUUhaUXFyWHkyRUtJR2pFQTcyN3AzbFZkdU5nNVZCRW9HS1RDREFlZkd1WDFOMDVQSjlnWTMtaENlTHNKdDV1NnMyaEtZV2pJSUt5V1nSAWBBVV95cUxNTE5sd2h0V2g3eTA5Ymp0RFI1WWVMZDEtNmhFSkJwZ1RwbGpNc25jRDVpMjZZTlVKMjNSNjE4aGhPbV9jTlh2OVFjdWpEeTNmTUJRVTZlSTNLbnJaM1h2RlU?oc=5",
       "12/28|계약|Warriors' Stephen Curry to have MRI on hyperextended knee|해외|ESPN|https://www.espn.com/nba/story/_/id/50898164/warriors-stephen-curry-mri-hyperextended-knee",
@@ -815,7 +905,7 @@
     ]
   },
   "live/standings": {
-    "at": "12월 28일 19:50 KST",
+    "at": "12월 28일 19:54 KST",
     "rows": [
       "BOS|23|8|19-3|5-0|13-2|10-6|0-0|0-0|10-0|W11",
       "PHI|21|11|16-8|4-1|11-6|10-5|0-0|0-0|4-6|W2",
@@ -850,8 +940,8 @@
     ]
   },
   "live/allstar": {
-    "at": "12월 28일 19:50 KST",
-    "date": "12월 28일 19:50 KST (스탯 기반 자동 집계)",
+    "at": "12월 28일 19:54 KST",
+    "date": "12월 28일 19:54 KST (스탯 기반 자동 집계)",
     "url": "",
     "east": [
       [
@@ -959,7 +1049,7 @@
     ]
   },
   "live/draft": {
-    "at": "12월 28일 19:50 KST",
+    "at": "12월 28일 19:54 KST",
     "rows": [
       "Quentin Coleman|SG/PG|Illinois|6-4|180|1|18.9|24.9|8.5|5.5|0.0|3.4",
       "Tyran Stokes|SF|Kansas|6-8|230|1|19.7|21.5|11.1|3.1|0.8|1.6",
@@ -1019,7 +1109,7 @@
     "rows": []
   },
   "live/games": {
-    "at": "12월 28일 19:50 KST",
+    "at": "12월 28일 19:54 KST",
     "rows": [
       "2026-12-25T17:00:00Z|SAS|NYK|93|91|F|",
       "2026-12-25T19:30:00Z|MIA|BOS|85|131|F|",
@@ -1049,7 +1139,7 @@
     ]
   },
   "rosters/ATL": {
-    "at": "12월 28일 19:50 KST",
+    "at": "12월 28일 19:54 KST",
     "players": [
       "Nickeil Alexander-Walker|ATL|7|G|6-5|2050|Virginia Tech|Canada",
       "Rafael Castro|ATL|30|F|6-9|2240|George Washington|USA",
@@ -1072,7 +1162,7 @@
     ]
   },
   "rosters/BKN": {
-    "at": "12월 28일 19:50 KST",
+    "at": "12월 28일 19:54 KST",
     "players": [
       "Tyler Bilodeau|BKN|34|F|6-8|2280|UCLA|USA",
       "Mikel Brown Jr.|BKN|0|G|6-5|1800|Louisville|USA",
@@ -1095,7 +1185,7 @@
     ]
   },
   "rosters/BOS": {
-    "at": "12월 28일 19:50 KST",
+    "at": "12월 28일 19:54 KST",
     "players": [
       "Devin Carter|BOS|99|G|6-2|1880|Providence|USA",
       "Chris Cenac Jr.|BOS|12|F|6-11|2400|Houston|USA",
@@ -1117,7 +1207,7 @@
     ]
   },
   "rosters/CHA": {
-    "at": "12월 28일 19:50 KST",
+    "at": "12월 28일 19:54 KST",
     "players": [
       "Michael Ajayi|CHA|10|F|6-7|2280|Butler|USA",
       "Grayson Allen|CHA|8|G|6-3|1980|Duke|USA",
@@ -1140,7 +1230,7 @@
     ]
   },
   "rosters/CHI": {
-    "at": "12월 28일 19:50 KST",
+    "at": "12월 28일 19:54 KST",
     "players": [
       "Tobe Awaka|CHI|19|F|6-8|2550|Arizona|USA",
       "Matas Buzelis|CHI|14|F|6-8|2090||",
@@ -1163,7 +1253,7 @@
     ]
   },
   "rosters/CLE": {
-    "at": "12월 28일 19:50 KST",
+    "at": "12월 28일 19:54 KST",
     "players": [
       "Jarrett Allen|CLE|31|C|6-9|2430|Texas|USA",
       "Zack Austin|CLE|55|G|6-5|2160|Pittsburgh|USA",
@@ -1185,7 +1275,7 @@
     ]
   },
   "rosters/DAL": {
-    "at": "12월 28일 19:50 KST",
+    "at": "12월 28일 19:54 KST",
     "players": [
       "Santi Aldama|DAL|34|F|7-0|2150|Loyola Maryland|Spain",
       "Tarik Biberovic|DAL|13|F|6-7|2180||Bosnia & Herzegovina",
@@ -1208,7 +1298,7 @@
     ]
   },
   "rosters/DEN": {
-    "at": "12월 28일 19:50 KST",
+    "at": "12월 28일 19:54 KST",
     "players": [
       "Marvin Bagley III|DEN|3|F|6-10|2350|Duke|USA",
       "Christian Braun|DEN|0|G|6-6|2200|Kansas|USA",
@@ -1231,7 +1321,7 @@
     ]
   },
   "rosters/DET": {
-    "at": "12월 28일 19:50 KST",
+    "at": "12월 28일 19:54 KST",
     "players": [
       "John Collins|DET|20|F|6-9|2260|Wake Forest|USA",
       "Cade Cunningham|DET|2|G|6-6|2200|Oklahoma State|USA",
@@ -1254,7 +1344,7 @@
     ]
   },
   "rosters/GSW": {
-    "at": "12월 28일 19:50 KST",
+    "at": "12월 28일 19:54 KST",
     "players": [
       "Charles Bassey|GSW|28|C|6-10|2300|Western Kentucky|Nigeria",
       "Jimmy Butler III|GSW|10|F|6-6|2300|Marquette|USA",
@@ -1277,7 +1367,7 @@
     ]
   },
   "rosters/HOU": {
-    "at": "12월 28일 19:50 KST",
+    "at": "12월 28일 19:54 KST",
     "players": [
       "Steven Adams|HOU|12|C|6-11|2650|Pittsburgh|New Zealand",
       "Bogdan Bogdanovic|HOU|31|G|6-5|2250||Serbia",
@@ -1299,7 +1389,7 @@
     ]
   },
   "rosters/IND": {
-    "at": "12월 28일 19:50 KST",
+    "at": "12월 28일 19:54 KST",
     "players": [
       "Kobe Brown|IND|24|G|6-7|2500|Missouri|USA",
       "Johnny Furphy|IND|12|G|6-8|2000|Kansas|Australia",
@@ -1322,7 +1412,7 @@
     ]
   },
   "rosters/LAC": {
-    "at": "12월 28일 19:50 KST",
+    "at": "12월 28일 19:54 KST",
     "players": [
       "Bradley Beal|LAC|3|G|6-4|2070|Florida|USA",
       "Cam Christie|LAC|24|G|6-5|1900|Minnesota|USA",
@@ -1344,7 +1434,7 @@
     ]
   },
   "rosters/LAL": {
-    "at": "12월 28일 19:50 KST",
+    "at": "12월 28일 19:54 KST",
     "players": [
       "Cameron Carr|LAL|43|G|6-5|1840|Baylor|USA",
       "Carson Cooper|LAL|20|C|6-11|2450|Michigan State|USA",
@@ -1368,7 +1458,7 @@
     ]
   },
   "rosters/MEM": {
-    "at": "12월 28일 19:50 KST",
+    "at": "12월 28일 19:54 KST",
     "players": [
       "Cameron Boozer|MEM|27|F|6-8|2530|Duke|USA",
       "Cedric Coward|MEM|23|F|6-5|2060|Washington State|USA",
@@ -1392,7 +1482,7 @@
     ]
   },
   "rosters/MIA": {
-    "at": "12월 28일 19:50 KST",
+    "at": "12월 28일 19:54 KST",
     "players": [
       "Bam Adebayo|MIA|13|C|6-9|2600|Kentucky|USA",
       "Giannis Antetokounmpo|MIA|7|F|6-11|2430||Greece",
@@ -1414,7 +1504,7 @@
     ]
   },
   "rosters/MIL": {
-    "at": "12월 28일 19:50 KST",
+    "at": "12월 28일 19:54 KST",
     "players": [
       "Nate Ament|MIL|15|F|6-10|2110|Tennessee|USA",
       "Brayden Burries|MIL|0|G|6-4|2150|Arizona|USA",
@@ -1436,7 +1526,7 @@
     ]
   },
   "rosters/MIN": {
-    "at": "12월 28일 19:50 KST",
+    "at": "12월 28일 19:54 KST",
     "players": [
       "LaMelo Ball|MIN|1|G|6-7|1800||USA",
       "Joan Beringer|MIN|19|F|6-11|2300||France",
@@ -1458,7 +1548,7 @@
     ]
   },
   "rosters/NOP": {
-    "at": "12월 28일 19:50 KST",
+    "at": "12월 28일 19:54 KST",
     "players": [
       "Saddiq Bey|NOP|41|F|6-8|2150|Villanova|USA",
       "Malik Dia|NOP|8|F|6-9|2500|Ole Miss|USA",
@@ -1481,7 +1571,7 @@
     ]
   },
   "rosters/NYK": {
-    "at": "12월 28일 19:50 KST",
+    "at": "12월 28일 19:54 KST",
     "players": [
       "Jaden Akins|NYK|14|G|6-4|1950|Michigan State|USA",
       "Jose Alvarado|NYK|5|G|6-0|1790|Georgia Tech|USA",
@@ -1503,7 +1593,7 @@
     ]
   },
   "rosters/OKC": {
-    "at": "12월 28일 19:50 KST",
+    "at": "12월 28일 19:54 KST",
     "players": [
       "Brooks Barnhizer|OKC|23|F|6-6|2260|Northwestern|USA",
       "Alex Caruso|OKC|9|G|6-5|1860|Texas A&M|USA",
@@ -1526,7 +1616,7 @@
     ]
   },
   "rosters/ORL": {
-    "at": "12월 28일 19:50 KST",
+    "at": "12월 28일 19:54 KST",
     "players": [
       "Paolo Banchero|ORL|5|F|6-10|2500|Duke|USA",
       "Desmond Bane|ORL|3|G|6-6|2150|TCU|USA",
@@ -1549,7 +1639,7 @@
     ]
   },
   "rosters/PHI": {
-    "at": "12월 28일 19:50 KST",
+    "at": "12월 28일 19:54 KST",
     "players": [
       "Dominick Barlow|PHI|25|F|6-9|2380||",
       "Adem Bona|PHI|30|C|6-10|2390|UCLA|Nigeria",
@@ -1571,7 +1661,7 @@
     ]
   },
   "rosters/PHX": {
-    "at": "12월 28일 19:50 KST",
+    "at": "12월 28일 19:54 KST",
     "players": [
       "Devin Booker|PHX|15|G|6-5|2060|Kentucky|USA",
       "Jamaree Bouyea|PHX|17|G|6-2|1800|San Francisco|USA",
@@ -1593,7 +1683,7 @@
     ]
   },
   "rosters/POR": {
-    "at": "12월 28일 19:50 KST",
+    "at": "12월 28일 19:54 KST",
     "players": [
       "Deni Avdija|POR|8|F|6-8|2280||Israel",
       "Toumani Camara|POR|33|F|6-7|2300|Dayton|Belgium",
@@ -1616,7 +1706,7 @@
     ]
   },
   "rosters/SAC": {
-    "at": "12월 28일 19:50 KST",
+    "at": "12월 28일 19:54 KST",
     "players": [
       "Precious Achiuwa|SAC|9|F|6-8|2430|Memphis|USA",
       "Darius Acuff Jr.|SAC|5|G|6-2|1860|Arkansas|USA",
@@ -1638,7 +1728,7 @@
     ]
   },
   "rosters/SAS": {
-    "at": "12월 28일 19:50 KST",
+    "at": "12월 28일 19:54 KST",
     "players": [
       "Harrison Barnes|SAS|40|F|6-8|2250|North Carolina|USA",
       "Maliq Brown|SAS|15|F|6-9|2350|Duke|USA",
@@ -1660,7 +1750,7 @@
     ]
   },
   "rosters/TOR": {
-    "at": "12월 28일 19:50 KST",
+    "at": "12월 28일 19:54 KST",
     "players": [
       "Kyle Anderson|TOR|12|F|6-8|2300|UCLA|USA",
       "Scottie Barnes|TOR|4|F|6-8|2370|Florida State|USA",
@@ -1683,7 +1773,7 @@
     ]
   },
   "rosters/UTA": {
-    "at": "12월 28일 19:50 KST",
+    "at": "12월 28일 19:54 KST",
     "players": [
       "Jonas Aidoo|UTA|13|C|6-11|2400|Arkansas|USA",
       "Ace Bailey|UTA|19|G|6-9|2000|Rutgers|USA",
@@ -1706,7 +1796,7 @@
     ]
   },
   "rosters/WAS": {
-    "at": "12월 28일 19:50 KST",
+    "at": "12월 28일 19:54 KST",
     "players": [
       "Deandre Ayton|WAS|8|C|7-0|2520|Arizona|Bahamas",
       "Bub Carrington|WAS|7|G|6-4|1900|Pittsburgh|USA",
@@ -1729,7 +1819,7 @@
     ]
   },
   "live/salary": {
-    "at": "12월 28일 19:50 KST (트레이드 소속팀 동기화 0건)",
+    "at": "12월 28일 19:54 KST (트레이드 소속팀 동기화 0건)",
     "rows": [
       "Jalen Johnson|ATL|30000000|A|30000000|30000000|30000000",
       "Dyson Daniels|ATL|25000000|A|25000000|25000000|25000000",
