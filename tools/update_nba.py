@@ -324,6 +324,113 @@ def fetch_news(bundle, at):
     except Exception as e:
         print(f'[WARN] news: {e}')
 
+
+PROFILES_PATH = os.path.join(ROOT, 'profiles.csv')
+DRAFT_PATH = os.path.join(ROOT, 'draft.csv')
+SAL_OVERRIDES_PATH = os.path.join(ROOT, 'data', 'salary_overrides.csv')
+
+def apply_salary_overrides(bundle, at):
+    """data/salary_overrides.csv에 수동 입력한 신규 계약·연장 금액을 salaries.csv와 live/salary에 자동 병합."""
+    if not os.path.exists(SAL_OVERRIDES_PATH) or not os.path.exists(SALARIES_PATH):
+        return
+    ov = {}
+    for line in open(SAL_OVERRIDES_PATH, 'r', encoding='utf-8').read().splitlines():
+        s = line.strip()
+        if not s or s.startswith('#'):
+            continue
+        cols = s.split('|')
+        if len(cols) >= 3:
+            ov[norm_name(cols[0])] = '|'.join(cols)
+    if not ov:
+        return
+    sal_lines = [l for l in open(SALARIES_PATH, 'r', encoding='utf-8').read().splitlines() if l.strip()]
+    seen = set()
+    out = []
+    for l in sal_lines:
+        nk = norm_name(l.split('|')[0])
+        if nk in ov:
+            out.append(ov[nk])
+            seen.add(nk)
+        else:
+            out.append(l)
+    for nk, row in ov.items():
+        if nk not in seen:
+            out.append(row)
+    with open(SALARIES_PATH, 'w', encoding='utf-8') as f:
+        f.write('\n'.join(out) + '\n')
+    if len(out) >= 400:
+        bundle['live/salary'] = {'at': f'{at} (수동 계약 오버라이드 {len(ov)}건 반영)', 'rows': out}
+    print(f'[OK] salary overrides applied: {len(ov)} rows')
+
+def load_rookie_names():
+    rookies = set()
+    if not os.path.exists(PROFILES_PATH):
+        return rookies
+    for l in open(PROFILES_PATH, 'r', encoding='utf-8').read().splitlines():
+        parts = l.split('|')
+        if len(parts) < 5:
+            continue
+        nm, draft_info, career = parts[0], parts[2], parts[4]
+        if draft_info.startswith('2026,') or (not career.strip() and '2026' in draft_info):
+            rookies.add(norm_name(nm))
+    return rookies
+
+def rebuild_ladders_allstar_draft_awards(bundle, P, st, at):
+    # Win% lookup from recomputed standings
+    wp = {t: (st[t]['w'] / max(1, st[t]['w'] + st[t]['l'])) for t in VALID}
+    rookies = load_rookie_names()
+
+    def score_player(z):
+        gp, mn, fgm, fga, tpm, tpa, ftm, fta, orb, drb, ast, stl, blk, tov, pf, pts = z['v'][:16]
+        if gp < 5:
+            return -1e9
+        eff = (pts + 1.2 * (orb + drb) + 1.5 * ast + 2.0 * stl + 2.0 * blk - 1.5 * tov) / gp
+        return eff * (0.72 + 0.45 * wp.get(z['t'], 0.5))
+
+    def score_rookie(z):
+        gp, mn, fgm, fga, tpm, tpa, ftm, fta, orb, drb, ast, stl, blk, tov, pf, pts = z['v'][:16]
+        if gp < 3:
+            return -1e9
+        return (pts + 1.15 * (orb + drb) + 1.4 * ast + 1.8 * stl + 1.8 * blk - 1.2 * tov) / gp
+
+    ranked_mvp = sorted(P.values(), key=score_player, reverse=True)
+    mvp_rows = [f"{z['n']}|{z['t']}|{i+1}" for i, z in enumerate(ranked_mvp[:10]) if score_player(z) > -1e8]
+
+    ranked_roy = sorted([z for z in P.values() if norm_name(z['n']) in rookies], key=score_rookie, reverse=True)
+    roy_rows = [f"{z['n']}|{z['t']}|{i+1}" for i, z in enumerate(ranked_roy[:10]) if score_rookie(z) > -1e8]
+    if mvp_rows:
+        bundle['live/ladders'] = {
+            'mvp': {'at': f'{at} (시즌 스탯·승률 자동 집계)', 'rows': mvp_rows},
+            'roy': {'at': f'{at} (신인 스탯 자동 집계)', 'rows': roy_rows or (bundle.get('live/ladders', {}).get('roy', {}).get('rows', []))},
+        }
+
+    # All-Star top 10 East / West (fan-style composite index from live stats)
+    def as_entry(z):
+        gp = max(1, z['v'][0])
+        pts = z['v'][15] / gp
+        return [z['n'], z['t'], f'평균 {pts:.1f}점']
+
+    east_top = [as_entry(z) for z in ranked_mvp if CONF.get(z['t']) == 'E' and z['v'][0] >= 5][:10]
+    west_top = [as_entry(z) for z in ranked_mvp if CONF.get(z['t']) == 'W' and z['v'][0] >= 5][:10]
+    if east_top and west_top:
+        bundle['live/allstar'] = {
+            'at': at,
+            'date': f'{at} (스탯 기반 자동 집계)',
+            'url': '',
+            'east': east_top,
+            'west': west_top,
+        }
+
+    # Draft board sync from draft.csv
+    if os.path.exists(DRAFT_PATH):
+        drows = [l.strip() for l in open(DRAFT_PATH, 'r', encoding='utf-8').read().splitlines() if l.strip()]
+        if len(drows) >= 35:
+            bundle['live/draft'] = {'at': at, 'rows': drows}
+
+    # Awards bundle initialization (preserves existing manual/external award entries)
+    if 'live/awards' not in bundle:
+        bundle['live/awards'] = {'at': at, 'rows': []}
+
 def rebuild_bundle(parsed_games, live_rows, full=False):
     bundle = json.load(open(BUNDLE_PATH, 'r', encoding='utf-8')) if os.path.exists(BUNDLE_PATH) else {}
     at = kst_now_str()
@@ -435,7 +542,9 @@ def rebuild_bundle(parsed_games, live_rows, full=False):
     bundle['stats/teams'] = {'at': at, 'cutoff': max_t, 'rows': ['|'.join(map(str, [k, *v])) for k, v in sorted(TM.items())]}
     bundle['stats/starters'] = {'at': at, 'cutoff': max_t, 'rows': ['|'.join([t, k, *n]) for t in sorted(ST) for k, n in sorted(ST[t])[-5:]]}
 
-    # 4. News, Injuries, Rosters & Salary team-sync
+    # 4. Ladders, All-Star, Draft, Awards, News, Injuries, Rosters & Salary sync
+    rebuild_ladders_allstar_draft_awards(bundle, P, st, at)
+    apply_salary_overrides(bundle, at)
     fetch_news(bundle, at)
     if full:
         fetch_injuries(bundle, at)

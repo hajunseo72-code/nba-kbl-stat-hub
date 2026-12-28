@@ -190,7 +190,7 @@
 
   const dbApi = {
     doc(p) {
-      if (p.startsWith('comm/') && window.HUB_FIREBASE_CONFIG && window.HUB_FIREBASE_CONFIG.projectId) {
+      if ((p.startsWith('comm/') || p.startsWith('data/users/')) && window.HUB_FIREBASE_CONFIG && window.HUB_FIREBASE_CONFIG.projectId) {
         return {
           get: async () => {
             const fb = await ensureFirebase();
