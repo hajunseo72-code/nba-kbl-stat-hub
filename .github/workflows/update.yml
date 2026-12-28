@@ -31,7 +31,8 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-
+      - name: Install PDF parser for official NBA injury report
+        run: pip install -q pypdf
       - name: Run NBA auto-updater
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.full }}" = "true" ]; then
