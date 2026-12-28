@@ -2,14 +2,14 @@ name: NBA · KBL Stat Hub Auto Update
 
 on:
   schedule:
-    # NBA 경기 시간대 (한국시간 08:00~17:59): 15분마다 라이브 점수·박스스코어·순위·스탯·뉴스 자동 갱신
+    # NBA 경기 시간대 (한국시간 08:00~17:59): 15분마다 라이브 점수·박스스코어·순위·스탯·래더·올스타·뉴스 자동 갱신
     - cron: '*/15 23,0-8 * * *'
-    # 비경기 시간대 (한국시간 19:00~07:00): 2시간마다 로스터(트레이드)·부상·연봉 소속팀 전체 동기화 (--full)
+    # 비경기 시간대 (한국시간 19:00~07:00): 2시간마다 로스터(트레이드)·부상·연봉 동기화(--full) + KBL 뉴스 갱신
     - cron: '0 10,12,14,16,18,20,22 * * *'
   workflow_dispatch:
     inputs:
       full:
-        description: '30개 구단 로스터(트레이드)·부상·연봉 소속팀까지 전체 동기화'
+        description: '30개 구단 로스터(트레이드)·부상·연봉 소속팀 + KBL까지 전체 동기화'
         type: boolean
         default: true
 
@@ -42,9 +42,12 @@ jobs:
             python3 tools/update_nba.py
           fi
 
+      - name: Run KBL news updater
+        run: python3 tools/update_kbl.py || true
+
       - name: Commit & push updated data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add games.csv salaries.csv box/ data/live_bundle.json
-          git diff --cached --quiet && echo "변경된 데이터 없음" || (git commit -m "chore: auto-update NBA data ($(date -u '+%Y-%m-%d %H:%M UTC'))" && git push)
+          git add games.csv salaries.csv kbl.json box/ data/live_bundle.json
+          git diff --cached --quiet && echo "변경된 데이터 없음" || (git commit -m "chore: auto-update NBA & KBL data ($(date -u '+%Y-%m-%d %H:%M UTC'))" && git push)
