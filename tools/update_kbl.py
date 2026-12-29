@@ -113,11 +113,13 @@ def sync_kbl_official_api(data, now, max_new_boxes=6):
     end_d = (now + dt.timedelta(days=7)).strftime('%Y%m%d')
     all_tcodes = ','.join(sorted(TEAM_CODE_MAP.keys()))
     urls = [
-        f'{KBL_API}/match/list?fromDate={start_d}&toDate={end_d}&tcodeList={all_tcodes}&seasonGrade=1',
-        f'{KBL_API}/match/list?fromDate={start_d}&toDate={end_d}&tcodeList={all_tcodes}',
-        f'{KBL_API}/match/list?fromDate={start_d}&toDate={end_d}&seasonGrade=1',
-        f'{KBL_API}/match/list?fromDate={start_d}&toDate={end_d}',
-     ]
+        f'{KBL_API}/players',
+        f'{KBL_API}/league/rank/player',
+        f'{KBL_API}/league/rank/player?seasonCode=47&gameCode=01',
+        f'{KBL_API}/league/rank/player?seasonCode=49&gameCode=01',
+        f'{KBL_API}/record/player?seasonCode=47&gameCode=01',
+        f'{KBL_API}/match/list?fromDate=20261001&toDate=20261229&tcodeList=06,10,16,30,35,50,55,60,66,70&seasonGrade=1',
+    ]
     raw = None
     last_err = ''
     for url in urls:
