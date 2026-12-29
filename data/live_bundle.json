@@ -1,6 +1,6 @@
 {
   "stats/players": {
-    "at": "12월 30일 07:31 KST",
+    "at": "12월 30일 08:28 KST",
     "cutoff": "2026-12-29T03:30:00Z",
     "rows": [
       "Victor Wembanyama|SAS|30|957|342|655|63|188|211|264|82|298|86|41|109|69|67|958|25|0",
@@ -512,7 +512,7 @@
     ]
   },
   "stats/teams": {
-    "at": "12월 30일 07:31 KST",
+    "at": "12월 30일 08:28 KST",
     "cutoff": "2026-12-29T03:30:00Z",
     "rows": [
       "ATL|31|1286|2874|428|1299|516|654|411|988|894|291|115|445|636|3516|3475",
@@ -548,7 +548,7 @@
     ]
   },
   "stats/starters": {
-    "at": "12월 30일 07:31 KST",
+    "at": "12월 30일 08:28 KST",
     "cutoff": "2026-12-29T03:30:00Z",
     "rows": [
       "ATL|20261220-ORL-ATL|Dyson Daniels|Kingston Flemings|Nickeil Alexander-Walker|Luguentz Dort|Onyeka Okongwu",
@@ -824,7 +824,7 @@
   },
   "live/ladders": {
     "mvp": {
-      "at": "12월 30일 07:31 KST (시즌 스탯·승률 자동 집계)",
+      "at": "12월 30일 08:28 KST (시즌 스탯·승률 자동 집계)",
       "rows": [
         "Victor Wembanyama|SAS|1",
         "Luka Doncic|LAL|2",
@@ -839,7 +839,7 @@
       ]
     },
     "roy": {
-      "at": "12월 30일 07:31 KST (신인 스탯 자동 집계)",
+      "at": "12월 30일 08:28 KST (신인 스탯 자동 집계)",
       "rows": [
         "Darius Acuff Jr.|SAC|1",
         "Yaxel Lendeborg|GSW|2",
@@ -855,25 +855,25 @@
     }
   },
   "live/news": {
-    "at": "12월 30일 07:31 KST",
+    "at": "12월 30일 08:28 KST",
     "rows": [
-      "12/26|이적|[NBA] '샐러리캡 이면 계약' 밀워키 방출 트렌트, 포틀랜드 복귀 시 이현중에 악재되나|국내|뉴스핌|https://news.google.com/rss/articles/CBMiXEFVX3lxTE1SUGdweW0wZ0phZHUxYXEyRmZ4WEI0SndXaDFqdEEzRGdnZ0Jod2RmRE52VE51UVhDWDFkRmVCckdJYTlNVU5hQndncUU3enl0QThBZlBMQ0RMeDBa?oc=5",
+      "12/30|이적|Golden State Warriors, Draymond Green을 워싱턴 Wizards로 보내는 초대형 트레이드로 Anthony Davis 영입|국내|Hypebeast.KR|https://news.google.com/rss/articles/CBMi0gFBVV95cUxPb29yZW1fYkJqS0w4S25pRjRlYnczLW5SUU5KSy1aQ3JYd214cUo0NFpIeWltSEhXRDlveHNDX2htMFBFLThwRVo1YUhjdlFRdXZ3UUxURWdLNVdpc2FBMHVIMHhMODZ5WjlIMm5LWEk3aDRpUXE4TF9qMzlaWFpOdTVyNkYwS0ZSNkNoWDRmMTJ1TmRWclN0NzBicHl6Yjg2TXA5TjRycGR6OFNVTVF0YmZTYk40VUpqWkRPU3FEM0dsaWFBeUZ3Nlo3aGxUTFNGOFE?oc=5",
       "12/30|이적|Fantasy basketball: Who is impacted most by the Anthony Davis trade to Warriors?|해외|ESPN|https://www.espn.com/fantasy/basketball/story/_/id/50912385/fantasy-basketball-anthony-davis-trade-reaction",
-      "12/26|이적|선수는 떠나도 샐러리캡엔 654억원…NBA 밀워키, ‘이면계약’ 트렌트 방출|국내|스포츠경향|https://news.google.com/rss/articles/CBMiXkFVX3lxTFBPd0VIXzlMSENQcnRLZzUxUi10UmtJYnMySjAtOGpEbEVDeHZLVk9Dem1uSTlMQTUxOTJNVlU0LUVZRWZfT1BaVVlBRkxoRlQwT2ZEWDV0aDQtUzBuSlHSAWNBVV95cUxQc0lPRHExWDU1aFF3R1ozUkNBdDlrdWxXUGVMQ1BhWEVmcXFyNjBaRFBxWDdVcFd3eGg3SWNuVWFHU3pncDFRamprTVA1WjF5Q2R5OHNDeVZKaS1DTWw4SGRELTQ?oc=5",
+      "12/30|이적|NBA 초대형 트레이드 터졌다! '커리·AD'가 우승 위해 힘 합친다→그린은 15년 만에 골스 떠나|국내|머니투데이|https://news.google.com/rss/articles/CBMiakFVX3lxTE9xYXVucU5SeGVpcEFDeTBhU1FpTXo0ZFJVbWVIZE9QNzRxZ2Z3Vks1bXdMaVZnRlgxaGxnNzE3WmlVT003U0kwWHVGWTBxbVpjMHJ3Ul9IOVJaSk81M2hDWjI4VFcwQkdMZWfSAW9BVV95cUxPTW9xODMwM3VmTHB2Nm5qOVBlS1RIRE5ZYmkxbGJTMW9jcTVwM2l0dXROVHlYaFRVRThNOEtnY2ZDMW5IN0dLUFNpLWtyX0xUNmJTNlBMN1VWMnZTM0x4YTdMMnhyMHU5MkZhSEV4eEk?oc=5",
       "12/30|이적|NBA buzz: Latest on trades, news, roster moves and intel for the 2026-27 season|해외|ESPN|https://www.espn.com/nba/story/_/id/50028196/2026-27-nba-buzz-latest-live-updates-news-intel-trades-deals",
-      "12/29|이적|NBA 덴버 너기츠, 베테랑 더마 더로전 전격 방출… 출전 시간 불만 끝 반시즌 만에 결별|국내|데일리스포츠한국|https://news.google.com/rss/articles/CBMie0FVX3lxTE1nMWcxRUJ5RFlLSEsxM0VoZUJkeF9hU3dpWUkwZDJUOTlMeV9ZMmptaXVFUnl2eGhzeFVqdDM0alZiQ1lkWk9Nd0xnblQtcVFmTTlFX2lyVzJxekFLTUxzcmlubjVESUpuR2FRZTM1V01nSkg3aV8wX2VyUdIBf0FVX3lxTE1DbGtMSW9mT0FSa1M5Ym5GRTBNazE4eExybFhBLXRGN0xxLUk0SWt1cF9XbFl0dGxMWUt2RS01dktnX1VOVFgyajh0dU1MdExLc3laM2RNc1dOTkJFelZsSXBmVkFQQ085WjFTRlBRY2lVSFJPT2wxRlVJYjF4LVE?oc=5",
+      "12/30|이적|블록버스터 트레이드 터졌다! 워싱턴, GSW에 AD 내주고 그린 영입|국내|매일경제|https://news.google.com/rss/articles/CBMiRkFVX3lxTE5uTWp6V1RqNWVVZlVwcnljZHFQc2E0UkdTQjVjSFVWNEdGLUNzbUVpM3lQd3FjeTJjcGcwX0lqai03dTdoRmc?oc=5",
       "12/30|이적|Anthony Davis traded from Wizards to Warriors: Answering the biggest questions|해외|ESPN|https://www.espn.com/nba/story/_/id/50911589/warriors-wizards-trade-questions-anthony-davis-draymond",
-      "12/29|이적|NBA 덴버, 베테랑 드로잔 방출 결정…26경기 만에 결별|국내|뉴시스|https://news.google.com/rss/articles/CBMiYEFVX3lxTFBXX2pqc0owbW9qeXc1MDY5bGcxSFZLOVZHaXlpdUxPMEJNZjVhVzBYM3hhV3pVbHFSUUQ0MzBodlhORXU3eEhieDVYdFIwWktTYl83cEtPV0tzbDlrX29xRNIBeEFVX3lxTE5SekpFeXNIRGMtTkhKQXl6aFgwOTFPc2hMTmhyb2FkbkhPYzJQTi1HX0ZveUM1X3pLc1pPM3ZDQzR2a0hZWTU2ckZrcGljOE5ncU1selNlTVZvOU12Mlppa1dXakFjVjY0YlpFcGFNSl9tU1ZMZlJ6bQ?oc=5",
+      "12/29|이적|NBA 더로전, 트레이드 여파로 입지 축소…덴버와 동행 마침표|국내|중앙이코노미뉴스|https://news.google.com/rss/articles/CBMickFVX3lxTE5OdVBDMVpLbjRBcTRSMzlINC1QOHNzbFBiUDlBR05OQ0dPdTRRSjdNd3pGVnBSOUVqOV9rLTBYeDN4MXdveTJGMzJDTUJLajJnRjRGVWpkeVVGSHdVWmsxRzZNSnRjdEVZZ2RiNE5SYkp6Zw?oc=5",
       "12/30|이적|Anthony Davis, Draymond Green blockbuster trade shocks the sports world|해외|ESPN|https://www.espn.com/nba/story/_/id/50911857/anthony-davis-draymond-green-warriors-wizards-reaction",
+      "12/29|이적|🔥NBA 판을 뒤집을 준비가 됐다? 뉴올리언스 트레이드에 주목! Nena Brockhaus|국내|Fathom Journal|https://news.google.com/rss/articles/CBMiXEFVX3lxTE5sSmthY3pDanBFSGhQbE9TbURTbE8yN2V2TUJJYnYxOUpYZ2VjTHlxQ2JSZURKSTlpUFQ1aHJGRmxvcjJuT05OcDlBaWd4bVVJV2o5dWkwSVU0QnZB?oc=5",
       "12/30|이적|2026-27 NBA trade grades: Anthony Davis, Aaron Gordon and more|해외|ESPN|https://www.espn.com/nba/story/_/id/50423627/2026-27-nba-trade-grades-contracts-new-deals-rosters-teams",
-      "12/30|이적|NBA trade grades: Davis to Warriors, Green to Wizards|해외|ESPN|https://www.espn.com/nba/story/_/id/50911348/nba-trade-grades-warriors-wizards-davis-green-porzingis",
-      "12/29|부상|[NBA] 커리, 오른쪽 무릎 골타박상 진단...\"결장 기간 길지 않을 것\"|국내|뉴스핌|https://news.google.com/rss/articles/CBMiXEFVX3lxTE9jLVEtRVk3LUJjRFVzcGZsTWVkUERBbDNXc1FIbXZCdDZCU04zZ0NiZDRPZm41Uy11ODY1cEZ5M1R5VGx3SGhMQURkOHhaUTMyQk9ZdlBEOVJaV3Np?oc=5",
-      "12/30|부상|Hornets PG White to miss at least 2 weeks with groin strain|해외|ESPN|https://www.espn.com/nba/story/_/id/50912452/hornets-pg-white-miss-least-2-weeks-groin-strain",
       "12/28|부상|NBA 슈퍼스타 커리, 또 부상 악재…무릎 다쳐 29일 경기 결장|국내|KBS 뉴스|https://news.google.com/rss/articles/CBMiZkFVX3lxTE1oaVNUSXE4bUVnT0IyT28zMERSMURpeGRfTXNSRngwWnNtRHM4ODhXQ2JZOHU3Rmp0aDJBRWZnbllrZU1saVRoNW8zNi1TbnVXM1BMbkNiN3hyMHlvREgxNGRmTWRsdw?oc=5",
-      "12/29|부상|Warriors' Stephen Curry day-to-day after MRI shows bone bruise on right knee|해외|NBA.com|https://news.google.com/rss/articles/CBMimwFBVV95cUxOc1FjNlJqemluQzZWVVpMRm1VREtldEdTTjF1X1FXZVJxSzlPeDhyVS1zcm5PaS1LQTlzMVZQTzJlUDJrcDdiQ21WamFfaHVuYVFIS2pmZzRVZ2xmNE9MVkRiNk1yTlFROHNSbjFNOVFLbmdRbkNBU0tvazk1MjlsYngtR1RVQmlYRTZaS1hGSURSTGRGRkU4ak9Gbw?oc=5",
-      "12/29|부상|NBA '커리 시대' 저무나… 최근에만 두 번째 부상|국내|매일일보|https://news.google.com/rss/articles/CBMiZEFVX3lxTFAyczREQ0tLV2lhNjJNZkFRSnBxTWJfWmNRNEl5UXJvR3c4ZFljT2p0RG1rcjZoWTlpTmxJNWxWRzBNZVJlVE9sN1lSU3hVOWM4TFQ3V0U2aXpjSFBlbHdWVWxXSmc?oc=5",
+      "12/30|부상|Hornets PG White to miss at least 2 weeks with groin strain|해외|ESPN|https://www.espn.com/nba/story/_/id/50912452/hornets-pg-white-miss-least-2-weeks-groin-strain",
+      "12/29|부상|[NBA] 커리, 오른쪽 무릎 골타박상 진단...\"결장 기간 길지 않을 것\"|국내|뉴스핌|https://news.google.com/rss/articles/CBMiXEFVX3lxTE9jLVEtRVk3LUJjRFVzcGZsTWVkUERBbDNXc1FIbXZCdDZCU04zZ0NiZDRPZm41Uy11ODY1cEZ5M1R5VGx3SGhMQURkOHhaUTMyQk9ZdlBEOVJaV3Np?oc=5",
       "12/30|부상|Detroit Pistons Injury Report: Jalen Duren's Status Upgraded Vs. Pelicans|해외|Sports Illustrated|https://news.google.com/rss/articles/CBMivAFBVV95cUxNaEEzSlgyR3lRaldmeTRPUFFYVHRWTW9VdWZaNGxkc3pkYXZfemxuRlpjc0FDbkxRa1FmRzlUXzRRX2xmZFZKRk1TUTJVT0EwQlRXQWEzcTBfUlhZNmVIMTZ2ZFZVTnFVbmgxa3dkMExmZWZqaTYwcFR5V0VNQXYzSkVQcldCbjJsWWVQQi1fcGxTS3RSbVVmRENzMlBjV2pUcjhOaGxCcFVPb0s0ckRkQ3BMVFZTUGJvRGl4RA?oc=5",
       "12/29|부상|NBA 슈퍼스타 커리, 큰 부상 피했다…무릎 타박상 진단|국내|뉴시스|https://news.google.com/rss/articles/CBMieEFVX3lxTFB4dnJ0Tm93dERndl9xRUd0aUJCUHpHUDBSNWs1LTY0eWJ6Q2l3YU1Cek5BTmw4SUM0eUdVdzc4SzZxZWF3QjdsVDhEcGswLXF4VXBvWmRLY2xDR2k1Tmd0LUZvLUY0VnlqdGtuNU1ZR2c3cjdMczJid9IBeEFVX3lxTFB4dnJ0Tm93dERndl9xRUd0aUJCUHpHUDBSNWs1LTY0eWJ6Q2l3YU1Cek5BTmw4SUM0eUdVdzc4SzZxZWF3QjdsVDhEcGswLXF4VXBvWmRLY2xDR2k1Tmd0LUZvLUY0VnlqdGtuNU1ZR2c3cjdMczJidw?oc=5",
+      "12/29|부상|Warriors' Stephen Curry day-to-day after MRI shows bone bruise on right knee|해외|NBA.com|https://news.google.com/rss/articles/CBMimwFBVV95cUxOc1FjNlJqemluQzZWVVpMRm1VREtldEdTTjF1X1FXZVJxSzlPeDhyVS1zcm5PaS1LQTlzMVZQTzJlUDJrcDdiQ21WamFfaHVuYVFIS2pmZzRVZ2xmNE9MVkRiNk1yTlFROHNSbjFNOVFLbmdRbkNBU0tvazk1MjlsYngtR1RVQmlYRTZaS1hGSURSTGRGRkU4ak9Gbw?oc=5",
+      "12/29|부상|NBA '커리 시대' 저무나… 최근에만 두 번째 부상|국내|매일일보|https://news.google.com/rss/articles/CBMiZEFVX3lxTFAyczREQ0tLV2lhNjJNZkFRSnBxTWJfWmNRNEl5UXJvR3c4ZFljT2p0RG1rcjZoWTlpTmxJNWxWRzBNZVJlVE9sN1lSU3hVOWM4TFQ3V0U2aXpjSFBlbHdWVWxXSmc?oc=5",
       "12/30|부상|Is CJ McCollum playing tonight? Hawks vs. Bulls injury report|해외|Yahoo Sports|https://news.google.com/rss/articles/CBMijwFBVV95cUxORFRyOXVSTEp4c1BRNGJLeG84YW43Tzh2OGRLYk9DYUVteExqTXRmY1U1aFFQMVZzb2RFWXRqWnhlQ0taNzhoWm5FcnNza2xhUTFIVTlxVkJpYkM1MGxuSDBrMndxQi0wOFFjRmZ4RjBxRnd1TVkzNWtQQnNBNkdmeWs0QTFlbDRpdURNWmlJWQ?oc=5",
       "12/29|부상|'휴~' NBA 커리, 장기 부상 피했다…무릎 타박상 진단|국내|뉴스1|https://news.google.com/rss/articles/CBMiWkFVX3lxTE9IQzVWa3dtc1BETFgzRWpFUENPc2s2bU1PZFk3cW5pQXA2azdtdXYxbnJYNVM3ZzVRMUo4LXpvREhwRVNfQzJUN0l4LWRNSjVEUmUxSmxncFZmdw?oc=5",
       "12/30|부상|Is Victor Wembanyama playing tonight? Spurs vs. Grizzlies injury report|해외|ClutchPoints|https://news.google.com/rss/articles/CBMitwFBVV95cUxPY09hUVRVMUVxVzlULVNLUEtlUjJVREJCMjFLVjdJa3JSSkVvRllZQXB0MGEtcm5kQ0hfNjE5WVZ5SlZBY3hUSG11SDlGMk9HSEZycXZvVXpvdW5ZTU1PUUFYZ1hrenpnX3BteUtCc09OemFVdmhlNXp1SWk3QU9DeWwzNUNzbkJBb0VjZU5Xa0xidzRDbjVicUxfWktZWTQyaDFqRkJ3MWZTcENDWEJyNld4NGs1cUk?oc=5",
@@ -886,21 +886,21 @@
       "12/24|계약|NBA 듀랜트, 후원 계약 해지된 나이키 농구화 신고 펄펄(종합)|국내|미주한국일보|https://news.google.com/rss/articles/CBMiVkFVX3lxTE0wRXptMUVCbG41bVJzb0d0TkN5WmFLRVp3WjAxTHRsT3dIRF9LSlo0LUV1dExwSzlHaHhhXy1xXzQyM1FaMkhyLUhWQmw1di1UcDA0VndR?oc=5",
       "12/27|계약|Knicks sign Karl-Anthony Towns to 4-year contract extension|해외|NBA.com|https://news.google.com/rss/articles/CBMiaEFVX3lxTFBMWjhydTlrX01ZbGdYTDl4eG9RSldiM1pLdzhTSEdUdTZSYkNwMXU0T3RzcC1fSWVYSEtkUm5IZTRsQ2kyV1VDWU0tNzc3RzNqdWpHWUt0d0JJN0tyaEE2N2hmX05LbzFo?oc=5",
       "12/25|계약|NBA 뉴욕, 타운스와 4년 2,934억 원에 계약 연장 합의|국내|SBS 뉴스|https://news.google.com/rss/articles/CBMiakFVX3lxTFBBY19yZGdCNFRQazBWbWZTRmdmU2R1czlsMFhfSERXVFVESWxRSm91b29RSU4zYkl5Z0xWbl9odmhuaW13cnZDV3cxQWpsNEFUT3FNSHNYWk5aMnBlb05nY2I3MFk0NXpQeGc?oc=5",
-      "12/27|계약|Karl-Anthony Towns’ contract extension details and how Knicks can benefit from the structure - The Athletic|해외|The New York Times|https://news.google.com/rss/articles/CBMirgFBVV95cUxOVE9tajVFMGRWRUcwOWNDdHUtbzRZcm9HTlVkM0Z1aDktZEh3QVp5TVlUWHBFMy1GdC1OemRURjB4TWJTVkJZWWp0OGhUa3hkc1dKQ3c0TzR4WnRFRUdVSWFvRUUzT01BMEhBQ1hNbVpneEpSY3pmVjVFdWE2ekhyWkxKUUxudlg0clBYVWpQVGFaT0FyV0c2MW43cUtxeHNBNzZvZWFfRThRRjFEM1E?oc=5",
+      "12/30|계약|Report: Warriors acquire Anthony Davis with ‘expectation’ of an extension|해외|Golden State Of Mind|https://news.google.com/rss/articles/CBMixgFBVV95cUxONUlvN1NJd1dwNklfcnB0RGZGeFdhdzY3YUZhcG81NGY3MnNBNjl4WjlkY3dzLTJuQUExM1Vja2k0ZDNCRFRVYzZIczJHUEhWQ1N4RWl3ZHBkT1IyM0d1YlBEY0R4NWlZS3JVbm9jRl8wbWZGTHRQNmxXSHhJWmpOX0dScHpjZHlFSWduemE0WDZKVmdJTV9TWlp1ZW5EbldnZzNlejJtajM0ekZQRVFTSmRlZ1FZYkttYWxYaVpERGdZTGl6TEE?oc=5",
       "12/29|이슈|'한 곡만 보여주고 나머지는 따로' NBA 중계 끝나자 록밴드 등장…KBO 5년 더 품은 '티빙'도 주목? '아마존의 실험'|국내|네이트|https://news.google.com/rss/articles/CBMiVkFVX3lxTE1GYjhLbi1mVXJ5bWxCekNZZVdZQ2FRMGNjLWtTRzI3a1VVVUFfX0JLME01X2RVVkRwdmFISDZsVTZMV2dIU1dtU1RvNUZwUWlkQ2Z6czdR?oc=5",
       "12/30|이슈|Sixers rule out Jaylen Brown (hamstring management) vs. Kings|해외|ESPN|https://www.espn.com/nba/story/_/id/50913274/sixers-jaylen-brown-hamstring-management-vs-kings",
-      "12/29|이슈|'NBA 통산 득점 16위' 드로잔, 줄어든 입지에 덴버와 결별|국내|뉴스1|https://news.google.com/rss/articles/CBMiWkFVX3lxTE5yTEpGazcxQ2ZIaTRZbHY3Y2VLWXJoQWZZRGk1dE9IenVQd09jbHp2MGRzRWxRTWs0UU4xUHVaYmtlb0RyN01YVDYyQjFDbHZ1akRpSEVWRloyQQ?oc=5",
-      "12/30|이슈|Victor Wembanyama, Giannis Antetokounmpo lead All-Star vote|해외|ESPN|https://www.espn.com/nba/story/_/id/50913113/victor-wembanyama-giannis-antetokounmpo-lead-all-star-vote",
       "12/29|이슈|NBA 보스턴, 클리블랜드 꺾고 12연승…프리처드, 3점슛 7개 맹활약|국내|뉴시스|https://news.google.com/rss/articles/CBMiYEFVX3lxTFBXd1h2SXk1TC1aQ0tyd1ZpNl9GSW95aUIyMFNQUUZsTktCTENpM3FXZ3Zra283SjhYeFJaSV8zM0hkemVQYkM0TTlSY1ZBYldGTU9valF2NGZqUW52ZERPa9IBeEFVX3lxTE45NU5IMVVIMkRTQV92akF2MDdtZ2NUUEQ5bEJQaUJqeDYzOEhiZXp4cVFWYmVnTjgybDdidFc4dlRzZ0pQTUY4M2xYanpjaGNzVHpDTktEekJKUUo0Y28wcWJFTmp2ZURpNFJXZUhucjg5SjQ0LTZZNA?oc=5",
-      "12/30|이슈|Shams breaks down massive blockbuster that sends AD to Warriors|해외|ESPN|https://www.espn.com/video/clip/_/id/50911526/shams-breaks-massive-blockbuster-sends-ad-warriors",
+      "12/30|이슈|Victor Wembanyama, Giannis Antetokounmpo lead All-Star vote|해외|ESPN|https://www.espn.com/nba/story/_/id/50913113/victor-wembanyama-giannis-antetokounmpo-lead-all-star-vote",
       "12/29|이슈|'3점 슛 21개' NBA 보스턴, 클리블랜드 꺾고 12연승 질주|국내|연합뉴스|https://news.google.com/rss/articles/CBMiW0FVX3lxTE5jT2JnZ1A3QllhQjFuRDZ0bjFhc0ZrdUFQb2g2eVQzY3pPWUdmeHpIcE0yM1VVNkhUNjRxang5MDJrYW13OXYxM3V0dGN2M09kUXJ5czhnOWRIQzjSAWBBVV95cUxNMlhmeFFqSXBPU1h4MkIxZEd6SnQxQlV4eUpCemwzNk90QVp4MWFzLW9sZlpVbVVYU3d6MnlFeTFGa1RILUl0OGFrazF0SW1KdEc1eWNKWE95UTkxS2JOM28?oc=5",
-      "12/30|이슈|Sources: Warriors land Anthony Davis, ship Draymond Green to Wizards|해외|ESPN|https://www.espn.com/nba/story/_/id/50911368/sources-anthony-davis-warriors-wiz-get-draymond-green",
+      "12/30|이슈|Shams breaks down massive blockbuster that sends AD to Warriors|해외|ESPN|https://www.espn.com/video/clip/_/id/50911526/shams-breaks-massive-blockbuster-sends-ad-warriors",
       "12/29|이슈|13연승 고공비행! 'NBA컵 우승' 보스턴, 클리블랜드 꺾고 동부 1위 질주…폴 조지, 20득점 8R 6AS 5ST '맹활약'|국내|마이데일리|https://news.google.com/rss/articles/CBMiYEFVX3lxTE9ZYVZKUkVROHo2S19nYXJQSFl2Q1k0NnNKOWhhN1dncXlxNjVYZjdoX0JzZTJQVWpGZl8ydGpYWFhEZ3MyQ29WUVZtelR0WDdYczRZeEpBb2hOTjVUd3I5QQ?oc=5",
-      "12/30|이슈|Blazers' Damian Lillard to return after missing time due to blood clot concern|해외|ESPN|https://www.espn.com/nba/story/_/id/50911182/blazers-damian-lillard-blood-clot-concern-cleared-play"
+      "12/30|이슈|Sources: Warriors land Anthony Davis, ship Draymond Green to Wizards|해외|ESPN|https://www.espn.com/nba/story/_/id/50911368/sources-anthony-davis-warriors-wiz-get-draymond-green",
+      "12/30|이슈|Blazers' Damian Lillard to return after missing time due to blood clot concern|해외|ESPN|https://www.espn.com/nba/story/_/id/50911182/blazers-damian-lillard-blood-clot-concern-cleared-play",
+      "12/29|이슈|2027 NBA draft lottery: Projections, odds for top picks, plus relegation chances|해외|ESPN|https://www.espn.com/nba/story/_/id/50685952/2027-draft-lottery-projections-odds-picks"
     ]
   },
   "live/standings": {
-    "at": "12월 30일 07:31 KST",
+    "at": "12월 30일 08:28 KST",
     "rows": [
       "BOS|24|8|20-3|5-0|14-2|10-6|0-0|0-0|10-0|W12",
       "PHI|21|11|16-8|4-1|11-6|10-5|0-0|0-0|4-6|W2",
@@ -935,8 +935,8 @@
     ]
   },
   "live/allstar": {
-    "at": "12월 30일 07:31 KST",
-    "date": "12월 30일 07:31 KST (스탯 기반 자동 집계)",
+    "at": "12월 30일 08:28 KST",
+    "date": "12월 30일 08:28 KST (스탯 기반 자동 집계)",
     "url": "",
     "east": [
       [
@@ -1044,7 +1044,7 @@
     ]
   },
   "live/draft": {
-    "at": "12월 30일 07:31 KST",
+    "at": "12월 30일 08:28 KST",
     "rows": [
       "Quentin Coleman|SG/PG|Illinois|6-4|180|1|18.9|24.9|8.5|5.5|0.0|3.4",
       "Tyran Stokes|SF|Kansas|6-8|230|1|19.7|21.5|11.1|3.1|0.8|1.6",
@@ -1104,7 +1104,7 @@
     "rows": []
   },
   "live/games": {
-    "at": "12월 30일 07:31 KST",
+    "at": "12월 30일 08:28 KST",
     "rows": [
       "2026-12-25T17:00:00Z|SAS|NYK|93|91|F|",
       "2026-12-25T19:30:00Z|MIA|BOS|85|131|F|",
