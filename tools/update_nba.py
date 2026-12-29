@@ -250,19 +250,28 @@ def fetch_rosters_and_sync_salaries(bundle, at):
             bundle[f'rosters/{tid}'] = {'at': at, 'players': rows}
             updated_teams += 1
 
-    # Sync team codes inside salaries.csv for traded players (keeps contract dollars intact)
+   # Sync team codes inside salaries.csv for traded ACTIVE ('A') players ONLY.
+    # NEVER move 'D' (dead cap / waived / buyout / stretched) rows to a player's new team!
     moved = 0
+    active_counts = {}
     if os.path.exists(SALARIES_PATH) and player_team:
         sal_lines = open(SALARIES_PATH, 'r', encoding='utf-8').read().splitlines()
+        for l in sal_lines:
+            if not l.strip():
+                continue
+            c = l.split('|')
+            if len(c) >= 4 and c[3].strip().upper() == 'A':
+                nk = norm_name(c[0])
+                active_counts[nk] = active_counts.get(nk, 0) + 1
         out_lines = []
         for l in sal_lines:
             if not l.strip():
                 continue
             cols = l.split('|')
-            if len(cols) >= 3:
+            if len(cols) >= 4 and cols[3].strip().upper() == 'A':
                 nk = norm_name(cols[0])
                 new_t = player_team.get(nk)
-                if new_t and new_t != cols[1]:
+                if new_t and new_t != cols[1] and active_counts.get(nk, 0) == 1:
                     cols[1] = new_t
                     moved += 1
             out_lines.append('|'.join(cols))
@@ -270,8 +279,8 @@ def fetch_rosters_and_sync_salaries(bundle, at):
             with open(SALARIES_PATH, 'w', encoding='utf-8') as f:
                 f.write('\n'.join(out_lines) + '\n')
         if len(out_lines) >= 400:
-            bundle['live/salary'] = {'at': f'{at} (트레이드 소속팀 동기화 {moved}건)', 'rows': out_lines}
-    print(f'[OK] rosters updated: {updated_teams}/30 teams, traded players salary-team moved: {moved}')
+            bundle['live/salary'] = {'at': f'{at} (액티브 계약 동기화 {moved}건 · 데드캡 보존)', 'rows': out_lines}
+    print(f'[OK] rosters updated: {updated_teams}/30 teams, traded ACTIVE salary-team moved: {moved}')
 TEAM_NAME_TO_ABBR = {
     'Atlanta Hawks': 'ATL', 'Brooklyn Nets': 'BKN', 'Boston Celtics': 'BOS',
     'Charlotte Hornets': 'CHA', 'Chicago Bulls': 'CHI', 'Cleveland Cavaliers': 'CLE',
@@ -558,7 +567,7 @@ DRAFT_PATH = os.path.join(ROOT, 'draft.csv')
 SAL_OVERRIDES_PATH = os.path.join(ROOT, 'data', 'salary_overrides.csv')
 
 def apply_salary_overrides(bundle, at):
-    """data/salary_overrides.csv에 수동 입력한 신규 계약·연장 금액을 salaries.csv와 live/salary에 자동 병합."""
+    """data/salary_overrides.csv의 신규 계약(A)·바이아웃/데드캡(D)을 (선수명, 팀, 상태) 기준으로 병합."""
     if not os.path.exists(SAL_OVERRIDES_PATH) or not os.path.exists(SALARIES_PATH):
         return
     ov = {}
@@ -566,28 +575,37 @@ def apply_salary_overrides(bundle, at):
         s = line.strip()
         if not s or s.startswith('#'):
             continue
-        cols = s.split('|')
+        cols = [c.strip() for c in s.split('|')]
         if len(cols) >= 3:
-            ov[norm_name(cols[0])] = '|'.join(cols)
+            st = cols[3].upper() if len(cols) >= 4 and cols[3] else 'A'
+            if len(cols) < 4:
+                cols.append(st)
+            else:
+                cols[3] = st
+            key = (norm_name(cols[0]), cols[1].upper(), st)
+            ov[key] = '|'.join(cols)
     if not ov:
         return
     sal_lines = [l for l in open(SALARIES_PATH, 'r', encoding='utf-8').read().splitlines() if l.strip()]
     seen = set()
     out = []
     for l in sal_lines:
-        nk = norm_name(l.split('|')[0])
-        if nk in ov:
-            out.append(ov[nk])
-            seen.add(nk)
-        else:
-            out.append(l)
-    for nk, row in ov.items():
-        if nk not in seen:
+        cols = [c.strip() for c in l.split('|')]
+        if len(cols) >= 3:
+            st = cols[3].upper() if len(cols) >= 4 and cols[3] else 'A'
+            key = (norm_name(cols[0]), cols[1].upper(), st)
+            if key in ov:
+                out.append(ov[key])
+                seen.add(key)
+                continue
+        out.append(l)
+    for key, row in ov.items():
+        if key not in seen:
             out.append(row)
     with open(SALARIES_PATH, 'w', encoding='utf-8') as f:
         f.write('\n'.join(out) + '\n')
     if len(out) >= 400:
-        bundle['live/salary'] = {'at': f'{at} (수동 계약 오버라이드 {len(ov)}건 반영)', 'rows': out}
+        bundle['live/salary'] = {'at': f'{at} (신규계약·바이아웃 {len(ov)}건 반영)', 'rows': out}
     print(f'[OK] salary overrides applied: {len(ov)} rows')
 
 def load_rookie_names():
