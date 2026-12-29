@@ -48,9 +48,11 @@ def map_kbl_team(code=None, name=None):
     return ''
 
 def fetch_json(url, timeout=15):
-    req = urllib.request.Request(url, headers={
-        'User-Agent': 'Mozilla/5.0 (compatible; NBA-KBL-StatHub-Updater/3.3)',
+   req = urllib.request.Request(url, headers={
+        'User-Agent': 'Mozilla/5.0 (compatible; NBA-KBL-StatHub-Updater/3.4)',
         'Accept': 'application/json, text/plain, */*',
+        'Channel': 'WEB',
+        'TeamCode': 'XX',
         'Referer': 'https://www.kbl.or.kr/',
         'Origin': 'https://www.kbl.or.kr',
     })
