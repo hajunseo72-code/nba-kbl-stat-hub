@@ -2552,7 +2552,7 @@ function kTeam(i){const S=kStand(),x=S.find(s=>s.id==i),t=KT[i],my=KG.filter(g=>
  <div class="bar" style="margin-top:36px"><h2>상대 전적</h2></div><div class="kgs" style="gap:4px 34px">${S.filter(s=>s.id!=i).map(s=>{const v=x.v[s.id]||[0,0];return`<div class="kr" style="grid-template-columns:minmax(0,1fr) auto">${ktm(s.id,'r')}<b>${v[0]}승 ${v[1]}패</b></div>`}).join('')}</div></div>`}
 const kP1={standings:'s',games:'g',stats:'p','stats-team':'ts','stats-3':'p3',issue:'is',players:'find',myteam:'mt',myplayers:'mp',playoffs:'po',allstar:'as',draft:'do','draft-odds':'do','draft-mock':'dm','draft-2026':'dr'};
 function kbl(){
- let h=location.hash.slice(1);const m=h.match(/^kbl-team-(\w+)$/),pl=h.match(/^kbl-player-(.+)$/),gm=h.match(/^kbl-game-(\d{8})-(\w+)-(\w+)$/),cm=h.match(/^kbl-compare(?:-(.+))?$/),dec=x=>{try{return decodeURIComponent(x)}catch{return x}},tm=m?.[1].toUpperCase();
+ let h=_curH().slice(1);const m=h.match(/^kbl-team-(\w+)$/),pl=h.match(/^kbl-player-(.+)$/),gm=h.match(/^kbl-game-(\d{8})-(\w+)-(\w+)$/),cm=h.match(/^kbl-compare(?:-(.+))?$/),dec=x=>{try{return decodeURIComponent(x)}catch{return x}},tm=m?.[1].toUpperCase();
  let v=m&&KT[tm]?'t':pl?'pl':gm?'box':cm?'cmp':kP1[h.slice(4)]||'h',B=$('xb');if(KT[tm])D.kt1=tm;
  if(cm?.[1]&&B.dataset.v!=h)D.kcp=[...new Set([...cm[1].split(',').map(dec),...D.kcp])].slice(0,4);
  kV=v;kNav();
@@ -2964,6 +2964,7 @@ document.addEventListener('click',function(e){
   e.preventDefault();
   if(/^#game-\d{8}-\w{3}-\w{3}$/i.test(h)){window.__openGame(h);return;}
   __vHash=h;
+  try{if(location.hash!==h)history.pushState(null,"",h);}catch(_){}
   try{route(true,h);}catch(err){}
 },true);
 live().catch(()=>{});
