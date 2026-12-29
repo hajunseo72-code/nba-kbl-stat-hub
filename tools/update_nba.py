@@ -373,20 +373,22 @@ def _parse_nba_official_pdf():
     print(f'[OK] Official NBA PDF parsed ({used_label}): {len(rows)} players')
     return rows, used_label
 
-def fetch_injuries(bundle, at):
-    official_rows, pdf_label = _parse_nba_official_pdf()
-    if len(official_rows) >= 15:
-        bundle['live/injuries'] = {'at': f'{at} (NBA 공식 리포트 {pdf_label})', 'rows': official_rows}
-        print(f'[OK] injuries updated from official NBA PDF: {len(official_rows)} players')
-        return
+def _fmt_ret_md(raw):
+    """ESPN returnDate(YYYY-MM-DD) -> 앱 '곧 돌아오는 선수' 정규식(/^M\/D$/) 형식으로 변환."""
+    s = str(raw or '').strip()
+    if not s:
+        return ''
+    if '시즌 아웃' in s or 'out for season' in s.lower():
+        return '시즌 아웃'
+    m = re.match(r'^(\d{4})-(\d{1,2})-(\d{1,2})', s)
+    if m:
+        return f'{int(m.group(2))}/{int(m.group(3))}'
+    m2 = re.match(r'^(\d{1,2})/(\d{1,2})$', s)
+    if m2:
+        return f'{int(m2.group(1))}/{int(m2.group(2))}'
+    return ''
 
-    try:
-        data = fetch_json('https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries')
-    except Exception as e:
-        print(f'[WARN] injuries fallback espn: {e}')
-        return
-    rows = []
-    seen = set()
+def fetch_injuries(bundle, at):
     status_map = {
         'Out': 'O', 'OUT': 'O', 'Injured Reserve': 'O', 'Suspension': 'O',
         'Doubtful': 'D', 'DOUBTFUL': 'D',
@@ -407,30 +409,70 @@ def fetch_injuries(bundle, at):
                     return code
         return ''
 
-    for team_blk in (data.get('injuries') or []):
-        for item in (team_blk.get('injuries') or []):
-            t_ab = resolve_team(team_blk, item)
-            if not t_ab:
-                continue
-            ath = item.get('athlete') or {}
-            nm = (ath.get('displayName') or ath.get('fullName') or '').replace('|', ' ').strip()
-            if not nm or (nm, t_ab) in seen:
-                continue
-            seen.add((nm, t_ab))
-            st_raw = str(item.get('status') or '')
-            st_desc = str((item.get('type') or {}).get('description') or '')
-            st = status_map.get(st_raw) or status_map.get(st_desc) or ('Q' if 'day' in (st_raw + st_desc).lower() else 'O')
-            det = item.get('details') or {}
-            why = (det.get('type') or item.get('shortComment') or item.get('longComment') or '사유 미공개')
-            if det.get('side'):
-                why = f"{det.get('side')} {why}"
-            why = str(why).replace('|', ' ').strip()[:70]
-            ret = str(det.get('returnDate') or '')[:10]
-            rows.append(f'{nm}|{t_ab}|{st}|{why}|{ret}')
+    # ESPN 부상 API에서 예상 복귀일(M/D) + 오늘 경기 없는 구단 부상 정보 확보
+    espn_rows = []
+    espn_ret_by_key = {}
+    espn_ret_by_name = {}
+    try:
+        data = fetch_json('https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries')
+        seen_e = set()
+        for team_blk in (data.get('injuries') or []):
+            for item in (team_blk.get('injuries') or []):
+                t_ab = resolve_team(team_blk, item)
+                if not t_ab:
+                    continue
+                ath = item.get('athlete') or {}
+                nm = (ath.get('displayName') or ath.get('fullName') or '').replace('|', ' ').strip()
+                if not nm or (norm_name(nm), t_ab) in seen_e:
+                    continue
+                seen_e.add((norm_name(nm), t_ab))
+                st_raw = str(item.get('status') or '')
+                st_desc = str((item.get('type') or {}).get('description') or '')
+                st = status_map.get(st_raw) or status_map.get(st_desc) or ('Q' if 'day' in (st_raw + st_desc).lower() else 'O')
+                det = item.get('details') or {}
+                why = (det.get('type') or item.get('shortComment') or item.get('longComment') or '사유 미공개')
+                if det.get('side'):
+                    why = f"{det.get('side')} {why}"
+                why = str(why).replace('|', ' ').strip()[:70]
+                ret = _fmt_ret_md(det.get('returnDate'))
+                if ret:
+                    espn_ret_by_key[(norm_name(nm), t_ab)] = ret
+                    espn_ret_by_name.setdefault(norm_name(nm), ret)
+                espn_rows.append((nm, t_ab, st, why, ret))
+    except Exception as e:
+        print(f'[WARN] injuries espn enrich: {e}')
 
-    if rows:
+    # 1순위: NBA 공홈 공식 부상 리포트 PDF + ESPN 예상 복귀일(M/D) 결합
+    official_rows, pdf_label = _parse_nba_official_pdf()
+    if len(official_rows) >= 15:
+        merged = []
+        seen_m = set()
+        for row in official_rows:
+            parts = row.split('|')
+            if len(parts) < 4:
+                continue
+            nm, t_ab, st, why = parts[0], parts[1], parts[2], parts[3]
+            ret = parts[4].strip() if len(parts) >= 5 else ''
+            if not ret:
+                ret = espn_ret_by_key.get((norm_name(nm), t_ab)) or espn_ret_by_name.get(norm_name(nm)) or ''
+            merged.append(f'{nm}|{t_ab}|{st}|{why}|{ret}')
+            seen_m.add((norm_name(nm), t_ab))
+        # 오늘 경기 일정에 없어 PDF에 빠진 구단 선수 중 복귀 예상일이 있는 선수는 추가 보완
+        for nm, t_ab, st, why, ret in espn_rows:
+            if (norm_name(nm), t_ab) not in seen_m and (ret or st in ('O', 'D')):
+                merged.append(f'{nm}|{t_ab}|{st}|{why}|{ret}')
+                seen_m.add((norm_name(nm), t_ab))
+        bundle['live/injuries'] = {'at': f'{at} (NBA 공식 리포트 {pdf_label} + 예상 복귀일)', 'rows': merged}
+        ret_cnt = sum(1 for r in merged if r.split('|')[4].strip())
+        print(f'[OK] injuries updated from official NBA PDF + ESPN ret: {len(merged)} players (with returnDate={ret_cnt})')
+        return
+
+    # 2순위 폴백: ESPN 공개 부상 API (M/D 복귀일 형식 적용)
+    if espn_rows:
+        rows = [f'{nm}|{t_ab}|{st}|{why}|{ret}' for nm, t_ab, st, why, ret in espn_rows]
         bundle['live/injuries'] = {'at': f'{at} (ESPN 보정)', 'rows': rows}
-        print(f'[OK] injuries updated from ESPN fallback: {len(rows)} players')
+        ret_cnt = sum(1 for _, _, _, _, ret in espn_rows if ret)
+        print(f'[OK] injuries updated from ESPN fallback: {len(rows)} players (with returnDate={ret_cnt})')
     else:
         print('[WARN] injuries parsed 0 rows — keeping existing live/injuries')
 
