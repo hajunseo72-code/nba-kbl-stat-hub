@@ -609,9 +609,10 @@ DRAFT_PATH = os.path.join(ROOT, 'draft.csv')
 SAL_OVERRIDES_PATH = os.path.join(ROOT, 'data', 'salary_overrides.csv')
 
 def sync_salaries_from_bref(bundle, at):
-    """Basketball-Reference 공개 계약표에서 액티브(A) 연봉 자동 수집 시도.
-    - 차단(403/429 등) 또는 파싱 실패 시 기존 salaries.csv를 그대로 유지합니다.
-    - 기존 데드캡(D) 행은 BBRef 개인 계약표에 없으므로 원 소속팀 그대로 보존합니다.
+    """Basketball-Reference 계약표에서 신규 계약(A)만 안전하게 병합.
+    - 기존 salaries.csv의 정상 A/D 행과 옵션 표기(P/T)는 절대 삭제·덮어쓰지 않습니다.
+    - 같은 선수가 2개 이상 팀에 있으면 ESPN 현 로스터 팀만 A, 나머지는 D(데드캡)로 분류합니다.
+    - 현 소속팀 A 행과 충돌하는 잘못된 중복 D 행(예: POR 릴라드 중복)은 자동 정리합니다.
     """
     import html as _html
     url = 'https://www.basketball-reference.com/contracts/players.html'
@@ -637,7 +638,17 @@ def sync_salaries_from_bref(bundle, at):
         s = _html.unescape(s).replace('$', '').replace(',', '').strip()
         return s if s.isdigit() and int(s) > 0 else ''
 
-    bref_rows = []
+    # 현재 ESPN 로스터에서 선수별 현 소속팀 파악
+    roster_team = {}
+    for k, v in bundle.items():
+        if not k.startswith('rosters/') or not isinstance(v, dict):
+            continue
+        for rl in (v.get('players') or []):
+            rc = rl.split('|')
+            if len(rc) >= 2:
+                roster_team[norm_name(rc[0])] = rc[1].strip().upper()
+
+    bref_raw = []
     seen = set()
     for tr in re.findall(r'<tr[^>]*>(.*?)</tr>', m_tbl.group(1), re.S):
         if 'class="thead"' in tr:
@@ -655,40 +666,75 @@ def sync_salaries_from_bref(bundle, at):
         s1 = _money(y1.group(1)) if y1 else ''
         if not s1:
             continue
-        key = (norm_name(nm), tm)
+        nk = norm_name(nm)
+        key = (nk, tm)
         if key in seen:
             continue
         seen.add(key)
-        cols = [nm.replace('|', ' '), tm, s1, 'A']
+        extras = []
         for yi in ('y2', 'y3', 'y4', 'y5'):
             ym = re.search(rf'data-stat="{yi}"[^>]*>(.*?)</td>', tr, re.S)
             sv = _money(ym.group(1)) if ym else ''
             if sv:
-                cols.append(sv)
+                extras.append(sv)
             else:
                 break
-        bref_rows.append('|'.join(cols))
+        bref_raw.append((nk, nm.replace('|', ' '), tm, s1, extras))
 
-    if len(bref_rows) < 350:
-        print(f'[WARN] BBRef parsed too few rows ({len(bref_rows)}) — keeping existing salaries.csv')
+    if len(bref_raw) < 350:
+        print(f'[WARN] BBRef parsed too few rows ({len(bref_raw)}) — keeping existing salaries.csv')
         return False
 
-    # 기존 salaries.csv의 데드캡(D) 행은 그대로 보존
-    dead_rows = []
+    # 기존 salaries.csv를 (선수, 팀) 기준 A/D 딕셔너리로 로드 (옵션 P/T 보존)
+    exist_a, exist_d = {}, {}
     if os.path.exists(SALARIES_PATH):
         for l in open(SALARIES_PATH, 'r', encoding='utf-8').read().splitlines():
             s = l.strip()
             if not s:
                 continue
             c = s.split('|')
-            if len(c) >= 4 and c[3].strip().upper() == 'D':
-                dead_rows.append(s)
+            if len(c) < 4:
+                continue
+            nk, tm, st = norm_name(c[0]), c[1].strip().upper(), c[3].strip().upper()
+            if tm not in VALID:
+                continue
+            if st == 'D':
+                exist_d[(nk, tm)] = s
+            else:
+                exist_a[(nk, tm)] = s
 
-    out_lines = bref_rows + dead_rows
+    # BBRef 행 중 기존에 없는 신규 계약/누락 데드캡만 추가
+    by_name = {}
+    for row in bref_raw:
+        by_name.setdefault(row[0], []).append(row)
+
+    added_a = 0
+    added_d = 0
+    for nk, rows in by_name.items():
+        cur_tm = roster_team.get(nk)
+        for _, nm, tm, s1, extras in rows:
+            if (nk, tm) in exist_a or (nk, tm) in exist_d:
+                continue
+            is_dead = (len(rows) > 1 and cur_tm and tm != cur_tm)
+            if is_dead:
+                exist_d[(nk, tm)] = '|'.join([nm, tm, s1, 'D'] + extras)
+                added_d += 1
+            elif not any(k[0] == nk for k in exist_a):
+                exist_a[(nk, tm)] = '|'.join([nm, tm, s1, 'A'] + extras)
+                added_a += 1
+
+    # 현 소속팀 액티브(A) 행과 충돌하는 잘못된 중복 데드캡(D) 자동 제거
+    cleaned_d = 0
+    for key in list(exist_d.keys()):
+        if key in exist_a:
+            del exist_d[key]
+            cleaned_d += 1
+
+    out_lines = list(exist_a.values()) + list(exist_d.values())
     with open(SALARIES_PATH, 'w', encoding='utf-8') as f:
         f.write('\n'.join(out_lines) + '\n')
-    bundle['live/salary'] = {'at': f'{at} (BBRef 액티브 {len(bref_rows)}건 · 데드캡 {len(dead_rows)}건 보존)', 'rows': out_lines}
-    print(f'[OK] BBRef salaries synced: active={len(bref_rows)}, dead_preserved={len(dead_rows)}, total={len(out_lines)}')
+    bundle['live/salary'] = {'at': f'{at} (액티브 {len(exist_a)}건 · 데드캡 {len(exist_d)}건)', 'rows': out_lines}
+    print(f'[OK] BBRef salaries merged: active={len(exist_a)} (+{added_a}), dead={len(exist_d)} (+{added_d}, cleaned={cleaned_d}), total={len(out_lines)}')
     return True
   
 def apply_salary_overrides(bundle, at):
