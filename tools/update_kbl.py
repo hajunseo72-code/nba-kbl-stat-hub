@@ -412,7 +412,8 @@ def update_inj_and_back(kbl_data, pool, roster_idx, now, max_days=30):
     return added_inj, added_back
    
 def sync_kbl_players(data):
-    """KBL 공식 API(/match/list + /match/{gmkey}/player-stat)에서 시즌 종료 경기 전체를 합산해 전 선수 평균 기록 생성."""
+    """KBL 공식 API(/match/list + /match/{gmkey}/player-stat) 전 경기 합산으로 전 선수 평균 기록 생성."""
+    import time
     from datetime import datetime, timedelta
     now_d = datetime.now()
     start_d = '20261001'
@@ -464,10 +465,14 @@ def sync_kbl_players(data):
         print(f'[INFO] KBL players: no finished gmkeys found (matches={len(matches)})')
         return 0
 
+    # 이미 합산한 경기 캐시 (매번 130경기 다시 안 받고 새 경기만 추가)
+    done_keys = set(data.get('_pbox_done') or [])
+    agg = data.get('_pbox_agg') or {}
+    new_keys = [gk for gk in gmkeys if gk not in done_keys]
+
     valid_t = {'DB','KCC','KGC','KOGAS','KT','LG','MOB','SAM','SK','SONO'}
-    agg = {}
-    ok_games = 0
-    for gk in gmkeys:
+    ok_new = 0
+    for gk in new_keys:
         try:
             braw = fetch_json(f'{KBL_API}/match/{gk}/player-stat', timeout=15)
             prows = _elist(braw)
@@ -475,56 +480,71 @@ def sync_kbl_players(data):
             continue
         if not prows:
             continue
-        if ok_games == 0:
-            print('[SAMPLE_PROW]', str(prows[0])[:300])
-            break
-        for p in prows:
-            if not isinstance(p, dict):
+        parsed_any = False
+        for item in prows:
+            if not isinstance(item, dict):
                 continue
-            nm = str(p.get('playerName') or p.get('pname') or '').replace('|', ' ').strip()
-            tc_raw = str(p.get('teamCode') or p.get('tcode') or '').strip().upper()
+            pl = item.get('player') if isinstance(item.get('player'), dict) else item
+            rc = item.get('records') if isinstance(item.get('records'), dict) else item
+            nm = str(pl.get('pname') or pl.get('playerName') or '').replace('|', ' ').strip()
+            tc_raw = str(pl.get('tcode') or pl.get('teamCode') or '').strip().upper()
             tc = TEAM_CODE_MAP.get(tc_raw.zfill(2), TEAM_CODE_MAP.get(tc_raw, tc_raw))
             if not nm or tc not in valid_t:
                 continue
-            pmin = _f(p, 'playMin', 'play_min', 'min')
-            psec = _f(p, 'playSec', 'play_sec')
+            pmin = _f(rc, 'playMin', 'play_min', 'min')
+            psec = _f(rc, 'playSec', 'play_sec')
             sec = pmin * 60 + psec
             if sec <= 0:
                 continue
-            rec = agg.setdefault(nm, {'t': tc, 'gp': 0, 'sec': 0.0, 'pts': 0.0, 'ast': 0.0, 'reb': 0.0, 'stl': 0.0, 'blk': 0.0, 'fgm': 0.0, 'fga': 0.0, 'tpm': 0.0, 'tpa': 0.0, 'ftm': 0.0, 'fta': 0.0, 'to': 0.0})
-            rec['t'] = tc
-            rec['gp'] += 1
-            rec['sec'] += sec
-            rec['pts'] += _f(p, 'score', 'pts')
-            rec['ast'] += _f(p, 'ast', 'as')
-            rec['reb'] += _f(p, 'rb', 'reb') or (_f(p, 'offr', 'or') + _f(p, 'defr', 'dr'))
-            rec['stl'] += _f(p, 'stl', 'st')
-            rec['blk'] += _f(p, 'bs', 'blk', 'bl')
-            rec['fgm'] += _f(p, 'fgt', 'fgm', 'fg')
-            rec['fga'] += _f(p, 'fgtA', 'fgt_a', 'fgta', 'fga')
-            rec['tpm'] += _f(p, 'threep', 'tp', 'fg3m')
-            rec['tpa'] += _f(p, 'threepA', 'threep_a', 'tpa', 'fg3a')
-            rec['ftm'] += _f(p, 'ft', 'ftm')
-            rec['fta'] += _f(p, 'ftA', 'ft_a', 'fta')
-            rec['to'] += _f(p, 'to', 'tov')
+            parsed_any = True
+            rec = agg.setdefault(nm, [tc, 0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0])
+            rec[0] = tc
+            rec[1] += 1
+            rec[2] += sec
+            rec[3] += _f(rc, 'score', 'pts')
+            rec[4] += _f(rc, 'ast', 'as')
+            rec[5] += _f(rc, 'rb', 'reb') or (_f(rc, 'offr', 'or') + _f(rc, 'defr', 'dr'))
+            rec[6] += _f(rc, 'stl', 'st')
+            rec[7] += _f(rc, 'bs', 'blk', 'bl')
+            fgm = _f(rc, 'fgt', 'fgm')
+            if fgm == 0:
+                fgm = _f(rc, 'fg') + _f(rc, 'threep', 'tp')
+            fga = _f(rc, 'fgtA', 'fgt_a', 'fgta')
+            if fga == 0:
+                fga = _f(rc, 'fgA', 'fga') + _f(rc, 'threepA', 'tpa')
+            rec[8] += fgm
+            rec[9] += fga
+            rec[10] += _f(rc, 'threep', 'tp', 'fg3m')
+            rec[11] += _f(rc, 'threepA', 'threep_a', 'tpa', 'fg3a')
+            rec[12] += _f(rc, 'ft', 'ftm')
+            rec[13] += _f(rc, 'ftA', 'ft_a', 'fta')
+            rec[14] += _f(rc, 'to', 'tov')
+        if parsed_any:
+            done_keys.add(gk)
+            ok_new += 1
+        time.sleep(0.05)
+
+    data['_pbox_done'] = sorted(done_keys)
+    data['_pbox_agg'] = agg
 
     if len(agg) < 60:
-        print(f'[WARN] KBL players agg too few ({len(agg)}) from {ok_games}/{len(gmkeys)} games')
+        print(f'[WARN] KBL players agg too few ({len(agg)}) (new={ok_new}/{len(new_keys)}, total_done={len(done_keys)})')
         return 0
 
     rows = []
     for nm, r in agg.items():
-        gp = max(1, r['gp'])
-        asec = r['sec'] / gp
+        tc, gp, sec, pts, ast, reb, stl, blk, fgm, fga, tpm, tpa, ftm, fta, tov = r
+        gp = max(1, gp)
+        asec = sec / gp
         mn_s = f'{int(asec // 60)}:{int(asec % 60):02d}'
-        fgp = (r['fgm'] / r['fga'] * 100) if r['fga'] > 0 else 0.0
-        tpp = (r['tpm'] / r['tpa'] * 100) if r['tpa'] > 0 else 0.0
-        ftp = (r['ftm'] / r['fta'] * 100) if r['fta'] > 0 else 0.0
-        rows.append((r['pts'] / gp, f"{nm}|{r['t']}|{mn_s}|{r['pts']/gp:.1f}|{r['ast']/gp:.1f}|{r['reb']/gp:.1f}|{r['stl']/gp:.1f}|{r['blk']/gp:.1f}|{r['fgm']/gp:.1f}|{r['tpm']/gp:.1f}|{r['ftm']/gp:.1f}|{fgp:.1f}|{tpp:.1f}|{ftp:.1f}|{r['to']/gp:.1f}"))
+        fgp = (fgm / fga * 100) if fga > 0 else 0.0
+        tpp = (tpm / tpa * 100) if tpa > 0 else 0.0
+        ftp = (ftm / fta * 100) if fta > 0 else 0.0
+        rows.append((pts / gp, f"{nm}|{tc}|{mn_s}|{pts/gp:.1f}|{ast/gp:.1f}|{reb/gp:.1f}|{stl/gp:.1f}|{blk/gp:.1f}|{fgm/gp:.1f}|{tpm/gp:.1f}|{ftm/gp:.1f}|{fgp:.1f}|{tpp:.1f}|{ftp:.1f}|{tov/gp:.1f}"))
 
     rows.sort(key=lambda x: x[0], reverse=True)
     data['players'] = [x[1] for x in rows]
-    print(f'[OK] KBL players synced from {ok_games} games: {len(rows)} players')
+    print(f'[OK] KBL players synced: {len(rows)} players (new_games={ok_new}, total_games={len(done_keys)})')
     return len(rows)
 
 def main():
