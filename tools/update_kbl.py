@@ -410,6 +410,93 @@ def update_inj_and_back(kbl_data, pool, roster_idx, now, max_days=30):
     if pruned_back:
         print(f'[INFO] Pruned {pruned_back} stale KBL return rows (> {max_days}d)')
     return added_inj, added_back
+def sync_kbl_players(data):
+    """KBL 공식 API(/leagues/{season}/stats/players)에서 1경기 이상 뛴 전 선수 시즌 평균 기록 수집."""
+    urls = [
+        f'{KBL_API}/leagues/47/stats/players?division=kbl&gameCode=01',
+        f'{KBL_API}/leagues/46/stats/players?division=kbl&gameCode=01',
+        f'{KBL_API}/leagues/2026/stats/players?division=kbl&gameCode=01',
+    ]
+    raw = None
+    used_url = ''
+    for url in urls:
+        try:
+            res = fetch_json(url, timeout=15)
+            items = _extract_list(res)
+            if items:
+                raw = items
+                used_url = url
+                break
+        except Exception as e:
+            print(f'[INFO] KBL players url skip ({url}): {e}')
+    if not raw:
+        print('[INFO] KBL players API returned 0 items — keeping existing players')
+        return 0
+
+    def _f(d, *keys):
+        for k in keys:
+            if k in d and d[k] not in (None, ''):
+                try:
+                    return float(str(d[k]).replace(',', ''))
+                except Exception:
+                    pass
+        return 0.0
+
+    rows = []
+    seen = set()
+    for p in raw:
+        if not isinstance(p, dict):
+            continue
+        nm = str(_pick(p, 'playerName', 'pname', 'pName', 'name', 'korName', default='') or '').replace('|', ' ').strip()
+        tc_raw = str(_pick(p, 'teamCode', 'tcode', 'tCode', 'team', default='') or '').strip().upper()
+        tc = TEAM_CODE_MAP.get(tc_raw.zfill(2), TEAM_CODE_MAP.get(tc_raw, tc_raw))
+        if not nm or tc not in ('DB','KCC','KGC','KOGAS','KT','LG','MOB','SAM','SK','SONO'):
+            continue
+        key = (nm, tc)
+        if key in seen:
+            continue
+        seen.add(key)
+
+        gp = _f(p, 'gp', 'gameCount', 'g', 'games', 'played')
+        if gp <= 0:
+            gp = 1.0
+        pts_t = _f(p, 'pts', 'score', 'point', 'totPts')
+        ast_t = _f(p, 'ast', 'assist', 'as', 'totAst')
+        reb_t = _f(p, 'reb', 'totReb', 'rebound') or (_f(p, 'oReb', 'offReb', 'or') + _f(p, 'dReb', 'defReb', 'dr'))
+        stl_t = _f(p, 'stl', 'steal', 'st')
+        blk_t = _f(p, 'blk', 'block', 'bs', 'bl')
+        fgm_t = _f(p, 'fgt', 'fgm', 'fg')
+        fga_t = _f(p, 'fgta', 'fga')
+        tpm_t = _f(p, 'tp', 'fg3m', 'p3m', 'threep', 'threePm')
+        tpa_t = _f(p, 'tpa', 'fg3a', 'p3a', 'threepa', 'threePa')
+        ftm_t = _f(p, 'ft', 'ftm', 'freeThrow')
+        fta_t = _f(p, 'fta', 'freeThrowA')
+        to_t = _f(p, 'to', 'tov', 'turnover', 'turnOver')
+        min_sec = _f(p, 'playSec', 'minSec')
+        min_v = _f(p, 'min', 'playMin', 'minutes')
+        if min_sec > 0:
+            avg_sec = min_sec / gp
+            mn_str = f'{int(avg_sec // 60)}:{int(avg_sec % 60):02d}'
+        elif min_v > gp * 5:
+            avg_sec = (min_v / gp) * 60
+            mn_str = f'{int(avg_sec // 60)}:{int(avg_sec % 60):02d}'
+        else:
+            mn_str = f'{int(min_v)}:{int((min_v % 1) * 60):02d}'
+
+        fgp = (fgm_t / fga_t * 100) if fga_t > 0 else _f(p, 'fgPct', 'fgtp', 'fgp')
+        tpp = (tpm_t / tpa_t * 100) if tpa_t > 0 else _f(p, 'tpPct', 'fg3Pct', 'tpp')
+        ftp = (ftm_t / fta_t * 100) if fta_t > 0 else _f(p, 'ftPct', 'ftp')
+
+        rows.append((pts_t / gp, f'{nm}|{tc}|{mn_str}|{pts_t/gp:.1f}|{ast_t/gp:.1f}|{reb_t/gp:.1f}|{stl_t/gp:.1f}|{blk_t/gp:.1f}|{fgm_t/gp:.1f}|{tpm_t/gp:.1f}|{ftm_t/gp:.1f}|{fgp:.1f}|{tpp:.1f}|{ftp:.1f}|{to_t/gp:.1f}'))
+
+    if len(rows) < 60:
+        print(f'[WARN] KBL players parsed too few ({len(rows)}) from {used_url} — sample keys={list(raw[0].keys())[:15] if isinstance(raw[0], dict) else type(raw[0])}')
+        return 0
+
+    rows.sort(key=lambda x: x[0], reverse=True)
+    data['players'] = [r[1] for r in rows]
+    print(f'[OK] KBL players synced: {len(rows)} players from {used_url}')
+    return len(rows)
 
 def main():
     if not os.path.exists(KBL_PATH):
@@ -421,6 +508,7 @@ def main():
 
     # 1. KBL 공홈 공식 JSON API (일정·점수·종료 경기 개인 박스스코어)
     sync_kbl_official_api(data, now, max_new_boxes=6)
+    sync_kbl_players(data)
 
     # 2. Google News KR RSS (카테고리별 최대 8건, 총 32건) + 부상·복귀 매칭
     pool = []
