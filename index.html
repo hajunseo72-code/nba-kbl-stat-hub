@@ -82,10 +82,43 @@
         }
       })
       .catch(() => {});
+}
+  function pullEspnLive() {
+    if (!isHttp || !origFetch || document.hidden) return;
+    const AM = {GS:"GSW",NO:"NOP",NY:"NYK",SA:"SAS",UTAH:"UTA",WSH:"WAS"};
+    const ab = c => AM[c] || c;
+    origFetch("https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard", { cache: "no-store" })
+      .then(r => r.ok ? r.json() : null)
+      .then(d => {
+        const evs = d && d.events;
+        if (!Array.isArray(evs) || !evs.length) return;
+        const rows = [];
+        for (const ev of evs) {
+          const comp = ev.competitions && ev.competitions[0];
+          if (!comp) continue;
+          const cs = comp.competitors || [];
+          const h = cs.find(c => c.homeAway === "home");
+          const a = cs.find(c => c.homeAway === "away");
+          if (!h || !a) continue;
+          const st = (comp.status && comp.status.type) || {};
+          const f = st.completed ? "F" : st.state === "in" ? "L" : st.name === "STATUS_POSTPONED" ? "P" : "";
+          const note = f === "L" ? (st.shortDetail || "") : "";
+          rows.push([ev.date || "", ab(a.team.abbreviation), ab(h.team.abbreviation), +(a.score || 0), +(h.score || 0), f, note].join("|"));
+        }
+        if (rows.length) {
+          const prev = mem.get("live/games") || {};
+          mem.set("live/games", { at: prev.at || "실시간", rows });
+          try { notify("live/games"); } catch (e) {}
+        }
+      })
+      .catch(() => {});
   }
   if (isHttp && origFetch) {
     pullLiveBundle();
-    setInterval(pullLiveBundle, 120000);
+    pullEspnLive();
+    setInterval(() => { if (!document.hidden) pullLiveBundle(); }, 300000);
+    setInterval(pullEspnLive, 60000);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) pullEspnLive(); });
   }
 
   function saveKey(p, v) {
