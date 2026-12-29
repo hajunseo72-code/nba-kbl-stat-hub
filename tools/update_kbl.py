@@ -113,12 +113,10 @@ def sync_kbl_official_api(data, now, max_new_boxes=6):
     end_d = (now + dt.timedelta(days=7)).strftime('%Y%m%d')
     all_tcodes = ','.join(sorted(TEAM_CODE_MAP.keys()))
     urls = [
-        f'{KBL_API}/players',
-        f'{KBL_API}/league/rank/player',
-        f'{KBL_API}/league/rank/player?seasonCode=47&gameCode=01',
-        f'{KBL_API}/league/rank/player?seasonCode=49&gameCode=01',
-        f'{KBL_API}/record/player?seasonCode=47&gameCode=01',
-        f'{KBL_API}/match/list?fromDate=20261001&toDate=20261229&tcodeList=06,10,16,30,35,50,55,60,66,70&seasonGrade=1',
+        f'{KBL_API}/match/list?fromDate={start_d}&toDate={end_d}&tcodeList={all_tcodes}&seasonGrade=1',
+        f'{KBL_API}/match/list?fromDate={start_d}&toDate={end_d}&tcodeList={all_tcodes}',
+        f'{KBL_API}/match/list?fromDate={start_d}&toDate={end_d}&seasonGrade=1',
+        f'{KBL_API}/match/list?fromDate={start_d}&toDate={end_d}',
     ]
     raw = None
     last_err = ''
@@ -416,11 +414,11 @@ def update_inj_and_back(kbl_data, pool, roster_idx, now, max_days=30):
 def sync_kbl_players(data):
     """KBL 공식 API(/leagues/{season}/stats/players)에서 1경기 이상 뛴 전 선수 시즌 평균 기록 수집."""
     urls = [
-        f'{KBL_API}/leagues/2027/stats/players?division=kbl&gameCode=01',
-        f'{KBL_API}/leagues/49/stats/players?division=kbl&gameCode=01',
-        f'{KBL_API}/leagues/2026/stats/players?division=kbl&gameCode=01',
-        f'{KBL_API}/leagues/48/stats/players?division=kbl&gameCode=01',
-        f'{KBL_API}/leagues/2025/stats/players?division=kbl&gameCode=01',
+        f'{KBL_API}/players',
+        f'{KBL_API}/league/rank/player',
+        f'{KBL_API}/league/rank/player?seasonCode=47&gameCode=01',
+        f'{KBL_API}/league/rank/player?seasonCode=49&gameCode=01',
+        f'{KBL_API}/record/player?seasonCode=47&gameCode=01',
     ]
     raw = None
     used_url = ''
