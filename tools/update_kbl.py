@@ -1,21 +1,237 @@
 #!/usr/bin/env python3
 """KBL 스탯 허브 자동 업데이트 스크립트 (Python 3 표준 라이브러리 전용).
-- Google News KR RSS에서 카테고리별(이적·부상·계약·이슈) 최신 KBL 뉴스 최대 32건을 수집해
-  kbl.json['news']에 앱이 요구하는 파이프("MM/DD|카테고리|제목|언론사|국내|URL") 형식으로 병합합니다.
-- 부상/결장 및 복귀 보도에서 kbl.json 로스터 선수명을 매칭해
-  kbl.json['inj'], kbl.json['back'], kbl.json['injAt']를 함께 갱신합니다.
-- 외부 접속 실패 시 기존 kbl.json을 안전하게 유지하며 워크플로우를 중단시키지 않습니다.
+1. KBL 공식 웹앱 JSON API (https://api.kbl.or.kr):
+   - 일정·라이브 점수·종료 결과 -> kbl.json['games']
+   - 종료 경기 개인 박스스코어 & 쿼터 점수 -> kbl.json['box'] (최대 6경기/회)
+   (외부 접속/해외 IP 제한·응답 구조 변경 시 안전하게 건너뛰고 기존 kbl.json 유지)
+2. Google News KR RSS:
+   - 카테고리별(이적·부상·계약·이슈) 최신 KBL 뉴스 최대 32건 -> kbl.json['news'] (파이프 형식)
+   - 부상/결장 및 최근 30일 이내 복귀 보도 -> kbl.json['inj'], kbl.json['back'], kbl.json['injAt']
+   - 30일 초과 오래된 복귀 기록 및 '8월 복귀' 같은 회고성 기사 자동 필터링
 """
 import datetime as dt, email.utils, json, os, re, urllib.parse, urllib.request, xml.etree.ElementTree as ET
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KBL_PATH = os.path.join(ROOT, 'kbl.json')
+KBL_API = 'https://api.kbl.or.kr'
+
+TEAM_CODE_MAP = {
+    '10': 'MOB', '06': 'KT', '16': 'DB', '30': 'KOGAS', '35': 'SAM',
+    '50': 'LG', '55': 'SK', '60': 'KCC', '66': 'SONO', '70': 'KGC',
+}
 
 def kst_now():
     return dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=9)
 
 def clean_txt(s):
     return re.sub(r'\s+', ' ', (s or '').replace('|', ' ')).strip()
+
+def map_kbl_team(code=None, name=None):
+    c = str(code or '').strip().zfill(2) if str(code or '').strip().isdigit() else str(code or '').strip()
+    if c in TEAM_CODE_MAP:
+        return TEAM_CODE_MAP[c]
+    nm = str(name or '')
+    for kw, ab in [
+        ('정관장', 'KGC'), ('KGC', 'KGC'), ('안양', 'KGC'),
+        ('삼성', 'SAM'), ('서울 삼성', 'SAM'),
+        ('SK', 'SK'), ('서울 SK', 'SK'),
+        ('가스공사', 'KOGAS'), ('한국가스', 'KOGAS'), ('대구', 'KOGAS'),
+        ('KCC', 'KCC'), ('부산', 'KCC'), ('전주', 'KCC'),
+        ('KT', 'KT'), ('수원', 'KT'),
+        ('DB', 'DB'), ('원주', 'DB'),
+        ('소노', 'SONO'), ('SONO', 'SONO'), ('고양', 'SONO'),
+        ('LG', 'LG'), ('창원', 'LG'),
+        ('현대모비스', 'MOB'), ('모비스', 'MOB'), ('울산', 'MOB'),
+    ]:
+        if kw in nm:
+            return ab
+    return ''
+
+def fetch_json(url, timeout=15):
+    req = urllib.request.Request(url, headers={
+        'User-Agent': 'Mozilla/5.0 (compatible; NBA-KBL-StatHub-Updater/3.3)',
+        'Accept': 'application/json, text/plain, */*',
+        'Referer': 'https://www.kbl.or.kr/',
+        'Origin': 'https://www.kbl.or.kr',
+    })
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return json.loads(r.read().decode('utf-8'))
+
+def _pick(d, *keys, default=None):
+    if not isinstance(d, dict):
+        return default
+    for k in keys:
+        v = d.get(k)
+        if v is not None and v != '':
+            return v
+    return default
+
+def _as_int(v, default=0):
+    try:
+        return int(float(v))
+    except Exception:
+        return default
+
+def _fmt_min(sec_or_str):
+    if sec_or_str is None or sec_or_str == '':
+        return '0:00'
+    s = str(sec_or_str).strip()
+    if ':' in s:
+        return s
+    try:
+        val = float(s)
+        if val > 60:
+            m, sec = divmod(int(round(val)), 60)
+            return f'{m}:{sec:02d}'
+        m = int(val)
+        sec = int(round((val - m) * 60))
+        return f'{m}:{sec:02d}'
+    except Exception:
+        return '0:00'
+
+def _norm_game_date(raw):
+    s = re.sub(r'[^0-9]', '', str(raw or ''))
+    if len(s) >= 8:
+        return f'{s[:4]}-{s[4:6]}-{s[6:8]}'
+    return ''
+
+def _norm_game_time(raw):
+    s = str(raw or '').strip()
+    m = re.match(r'^(\d{1,2}):?(\d{2})$', s.replace(':', ''))
+    if ':' in s:
+        m2 = re.match(r'^(\d{1,2}:\d{2})', s)
+        return m2.group(1) if m2 else ''
+    if m and len(s) in (3, 4):
+        return f'{int(m.group(1)):02d}:{m.group(2)}'
+    return ''
+
+def sync_kbl_official_api(data, now, max_new_boxes=6):
+    """api.kbl.or.kr에서 최근 10일~향후 7일 일정·점수·종료 경기 박스스코어 동기화."""
+    start_d = (now - dt.timedelta(days=10)).strftime('%Y%m%d')
+    end_d = (now + dt.timedelta(days=7)).strftime('%Y%m%d')
+    url = f'{KBL_API}/match/list?fromDate={start_d}&toDate={end_d}&seasonGrade=1'
+    try:
+        raw = fetch_json(url, timeout=15)
+    except Exception as e:
+        print(f'[WARN] KBL API match/list unavailable: {e}')
+        return 0, 0
+
+    items = raw if isinstance(raw, list) else (
+        _pick(raw, 'data', 'list', 'matches', 'games', 'result', default=[]) or []
+    )
+    if not isinstance(items, list) or not items:
+        keys = list(raw.keys())[:10] if isinstance(raw, dict) else type(raw).__name__
+        print(f'[INFO] KBL API returned 0 match items (shape={keys})')
+        return 0, 0
+
+    games_map = {}
+    order = []
+    for line in (data.get('games') or []):
+        if not isinstance(line, str) or line.count('|') < 6:
+            continue
+        p = line.split('|')
+        k = f'{p[0]}{p[2]}{p[3]}'
+        games_map[k] = line
+        order.append(k)
+
+    box_map = data.get('box') if isinstance(data.get('box'), dict) else {}
+    updated_games = 0
+    added_boxes = 0
+
+    for g in items:
+        if not isinstance(g, dict):
+            continue
+        d_str = _norm_game_date(_pick(g, 'gameDate', 'gdate', 'matchDate', 'date', 'playDate'))
+        t_str = _norm_game_time(_pick(g, 'gameTime', 'gtime', 'startTime', 'time'))
+        h_ab = map_kbl_team(_pick(g, 'tcodeH', 'homeTeamCode', 'homeCode'), _pick(g, 'tnameH', 'homeTeamName', 'homeName'))
+        a_ab = map_kbl_team(_pick(g, 'tcodeA', 'awayTeamCode', 'awayCode'), _pick(g, 'tnameA', 'awayTeamName', 'awayName'))
+        if not d_str or not h_ab or not a_ab:
+            continue
+
+        hs = _pick(g, 'scoreH', 'homeScore', 'hScore', 'homePoint', default='')
+        as_ = _pick(g, 'scoreA', 'awayScore', 'aScore', 'awayPoint', default='')
+        st_raw = str(_pick(g, 'gameStatus', 'status', 'endFlag', 'gameState', 'state', default='')).upper()
+        if st_raw in ('F', 'END', 'FINAL', 'FINISHED', 'DONE', '3', 'E', 'Y'):
+            st = 'F'
+        elif st_raw in ('L', 'LIVE', 'ING', 'PLAYING', '2', 'ON'):
+            st = 'L'
+        elif st_raw in ('X', 'CANCEL', 'CANCELED', 'POSTPONED'):
+            st = 'X'
+        else:
+            st = 'F' if (str(hs).isdigit() and str(as_).isdigit() and (_as_int(hs) + _as_int(as_)) > 0 and d_str < now.strftime('%Y-%m-%d')) else ''
+
+        hs_out = str(_as_int(hs)) if str(hs).strip() != '' else ''
+        as_out = str(_as_int(as_)) if str(as_).strip() != '' else ''
+        new_line = f'{d_str}|{t_str}|{h_ab}|{a_ab}|{hs_out}|{as_out}|{st}|'
+        gk = f'{d_str}{h_ab}{a_ab}'
+        if games_map.get(gk) != new_line:
+            if gk not in games_map:
+                order.append(gk)
+            games_map[gk] = new_line
+            updated_games += 1
+
+        gmkey = str(_pick(g, 'gmkey', 'gameKey', 'matchKey', 'id', default='') or '').strip()
+        if st == 'F' and gmkey and gk not in box_map and added_boxes < max_new_boxes:
+            try:
+                p_raw = fetch_json(f'{KBL_API}/match/{urllib.parse.quote(gmkey)}/player-stat', timeout=15)
+                p_list = p_raw if isinstance(p_raw, list) else (
+                    _pick(p_raw, 'data', 'list', 'players', 'playerStats', 'result', default=[]) or []
+                )
+                rows = []
+                for pl in p_list:
+                    if not isinstance(pl, dict):
+                        continue
+                    pt_ab = map_kbl_team(_pick(pl, 'teamCode', 'tcode'), _pick(pl, 'teamName', 'tname'))
+                    nm = clean_txt(_pick(pl, 'playerName', 'pname', 'name', 'player_name'))
+                    if not pt_ab or not nm:
+                        continue
+                    no = clean_txt(str(_pick(pl, 'backNum', 'backNo', 'jersey', 'back_num', default='')))
+                    mn = _fmt_min(_pick(pl, 'playMin', 'play_min', 'min', 'minutes', default='0'))
+                    p2m = _as_int(_pick(pl, 'fgm2', 'twoPm', 'p2m', 'fg2m', default=0))
+                    p2a = _as_int(_pick(pl, 'fga2', 'twoPa', 'p2a', 'fg2a', default=0))
+                    p3m = _as_int(_pick(pl, 'tpm', 'threePm', 'p3m', 'fg3m', 'threep', default=0))
+                    p3a = _as_int(_pick(pl, 'tpa', 'threePa', 'p3a', 'fg3a', 'threepa', default=0))
+                    if p2a == 0:
+                        fgm = _as_int(_pick(pl, 'fgm', 'fg', default=0))
+                        fga = _as_int(_pick(pl, 'fga', default=0))
+                        if fga >= p3a:
+                            p2m, p2a = max(0, fgm - p3m), max(0, fga - p3a)
+                    ftm = _as_int(_pick(pl, 'ftm', 'ft', default=0))
+                    fta = _as_int(_pick(pl, 'fta', default=0))
+                    pts = _as_int(_pick(pl, 'pts', 'score', 'points', default=p2m*2 + p3m*3 + ftm))
+                    orb = _as_int(_pick(pl, 'oreb', 'or', 'offReb', 'oReb', default=0))
+                    drb = _as_int(_pick(pl, 'dreb', 'dr', 'defReb', 'dReb', default=0))
+                    ast = _as_int(_pick(pl, 'ast', 'assist', 'as', default=0))
+                    stl = _as_int(_pick(pl, 'stl', 'steal', 'st', default=0))
+                    blk = _as_int(_pick(pl, 'blk', 'block', 'bl', default=0))
+                    tov = _as_int(_pick(pl, 'to', 'tov', 'turnover', default=0))
+                    pf = _as_int(_pick(pl, 'pf', 'foul', 'fouls', default=0))
+                    pm_v = _pick(pl, 'pm', 'plusMinus', 'plus_minus', default='')
+                    pm_s = str(_as_int(pm_v)) if str(pm_v).strip() != '' else ''
+                    rows.append(f'{pt_ab}|{no}|{nm}|{mn}|{pts}|{p2m}-{p2a}|{p3m}-{p3a}|{ftm}-{fta}|{orb}|{drb}|{ast}|{stl}|{blk}|{tov}|{pf}|{pm_s}')
+                if len(rows) >= 10:
+                    q_obj = None
+                    try:
+                        hdr = fetch_json(f'{KBL_API}/match/{urllib.parse.quote(gmkey)}', timeout=10)
+                        h_d = _pick(hdr, 'data', 'match', 'game', default=hdr) if isinstance(hdr, dict) else {}
+                        qh = [_as_int(_pick(h_d, f'hq{i}', f'homeQ{i}', default=0)) for i in range(1, 5)]
+                        qa = [_as_int(_pick(h_d, f'aq{i}', f'awayQ{i}', default=0)) for i in range(1, 5)]
+                        if sum(qh) > 0 and sum(qa) > 0:
+                            q_obj = {'h': qh, 'a': qa}
+                    except Exception:
+                        pass
+                    box_map[gk] = {'rows': rows, **({'q': q_obj} if q_obj else {})}
+                    added_boxes += 1
+                    print(f'[OK] KBL box added: {gk} ({len(rows)} rows)')
+            except Exception as e:
+                print(f'[WARN] KBL box fetch {gmkey}: {e}')
+
+    if updated_games or added_boxes:
+        order.sort()
+        data['games'] = [games_map[k] for k in order if k in games_map]
+        data['box'] = box_map
+    print(f'[OK] KBL official API sync: games_updated={updated_games}, boxes_added={added_boxes}, total_boxes={len(box_map)}')
+    return updated_games, added_boxes
 
 def pub_mmdd(pub_str, fallback):
     if not pub_str:
@@ -40,7 +256,7 @@ def classify_cat(title, fallback='이슈'):
 def fetch_rss(query, default_cat, today_mmdd, limit=10):
     q = urllib.parse.quote(query)
     url = f'https://news.google.com/rss/search?q={q}&hl=ko&gl=KR&ceid=KR:ko'
-    req = urllib.request.Request(url, headers={'User-Agent': 'NBA-KBL-StatHub-Updater/3.2'})
+    req = urllib.request.Request(url, headers={'User-Agent': 'NBA-KBL-StatHub-Updater/3.3'})
     with urllib.request.urlopen(req, timeout=15) as r:
         xml_data = r.read()
     root = ET.fromstring(xml_data)
@@ -85,7 +301,6 @@ def load_roster_index(kbl_data):
                 nm = p.split('|')[0].strip() if isinstance(p, str) else str(p.get('n') or p.get('name') or '').strip() if isinstance(p, dict) else ''
                 if len(nm) >= 2:
                     idx[nm] = str(team_code)
-    # 보완: players 리스트에도 있는 선수 추가
     for p in (kbl_data.get('players') or []):
         if isinstance(p, str) and '|' in p:
             parts = p.split('|')
@@ -95,7 +310,6 @@ def load_roster_index(kbl_data):
     return idx
 
 def _mmdd_days_ago(mmdd_str, now):
-    """'M/D' 또는 'MM/DD 복귀' 문자열이 현재 KST 기준 며칠 전인지 계산 (파싱 실패 시 None)."""
     m = re.search(r'(\d{1,2})/(\d{1,2})', str(mmdd_str or ''))
     if not m:
         return None
@@ -107,22 +321,18 @@ def _mmdd_days_ago(mmdd_str, now):
             cands.append((today - dt.date(yr, mo, da)).days)
         except ValueError:
             pass
-    if not cands:
-        return None
-    return min(cands, key=abs)
+    return min(cands, key=abs) if cands else None
 
 def _has_old_return_month(title, now):
-    """제목에 '8월 복귀'처럼 30일 이상 지난 달의 복귀가 명시돼 있으면 True."""
     m = re.search(r'(\d{1,2})월\s*(?:말|초|중순|\d{1,2}일)?\s*복귀', title)
     if not m:
         return False
     mo = int(m.group(1))
     diff = (now.month - mo) % 12
-    return diff >= 2 and diff <= 10
+    return 2 <= diff <= 10
 
 def update_inj_and_back(kbl_data, pool, roster_idx, now, max_days=30):
     existing_inj = [x for x in (kbl_data.get('inj') or []) if isinstance(x, str)]
-    # 기존 back 목록에서도 30일 지난 복귀 기록과 오래된 월(예: 8월 복귀) 기록 자동 정리
     existing_back = []
     pruned_back = 0
     for x in (kbl_data.get('back') or []):
@@ -138,14 +348,11 @@ def update_inj_and_back(kbl_data, pool, roster_idx, now, max_days=30):
 
     inj_names = {x.split('|')[0].strip() for x in existing_inj}
     back_names = {x.split('|')[0].strip() for x in existing_back}
-
-    # 긴 이름부터 우선 매칭
     sorted_players = sorted(roster_idx.items(), key=lambda kv: -len(kv[0]))
     added_inj = 0
     added_back = 0
 
     for cat, d_str, title, outlet, link in pool:
-        # 30일 넘게 지난 기사는 부상/복귀 변동에 반영하지 않음
         art_age = _mmdd_days_ago(d_str, now)
         if art_age is not None and (art_age > max_days or art_age < -2):
             continue
@@ -165,7 +372,6 @@ def update_inj_and_back(kbl_data, pool, roster_idx, now, max_days=30):
                 continue
             existing_back.insert(0, f'{nm}|{tc}|{d_str} 복귀|{outlet} 보도: {title[:50]}')
             back_names.add(nm)
-            # 기존 부상 목록에 있던 선수가 복귀했다면 제거
             existing_inj = [x for x in existing_inj if x.split('|')[0].strip() != nm]
             added_back += 1
         elif re.search(r'부상|결장|이탈|수술|재활|아킬레스|인대|골절|감기|통증|진단', title) and not re.search(r'복귀\s*(?:후|이후)|복귀한', title) and not _has_old_return_month(title, now):
@@ -176,7 +382,6 @@ def update_inj_and_back(kbl_data, pool, roster_idx, now, max_days=30):
             inj_names.add(nm)
             added_inj += 1
 
-    # 최신 날짜 순 정렬 후 최대 20건 유지
     existing_back.sort(key=lambda x: (_mmdd_days_ago(x.split('|')[2] if x.count('|') >= 2 else '', now) or 999))
     kbl_data['inj'] = existing_inj[:40]
     kbl_data['back'] = existing_back[:20]
@@ -193,6 +398,10 @@ def main():
     now = kst_now()
     today_mmdd = now.strftime('%m/%d')
 
+    # 1. KBL 공홈 공식 JSON API (일정·점수·종료 경기 개인 박스스코어)
+    sync_kbl_official_api(data, now, max_new_boxes=6)
+
+    # 2. Google News KR RSS (카테고리별 최대 8건, 총 32건) + 부상·복귀 매칭
     pool = []
     for q, dcat in [
         ('KBL 트레이드 OR 영입 OR 외국인 교체', '이적'),
@@ -205,57 +414,53 @@ def main():
         except Exception as e:
             print(f'[WARN] KBL rss ({q}): {e}')
 
-    if not pool:
-        print('[INFO] No new KBL news items returned — keeping existing kbl.json')
-        return
+    add_inj, add_back = 0, 0
+    if pool:
+        def to_pipe(x):
+            if isinstance(x, str) and x.count('|') >= 4:
+                return x
+            if isinstance(x, dict):
+                return f"{x.get('d', today_mmdd)}|{x.get('c', '이슈')}|{clean_txt(x.get('t'))}|{clean_txt(x.get('s') or '국내 언론')}|국내|{x.get('u', '')}"
+            return ''
 
-    # 기존 파이프 형식 뉴스와 병합 (예전 dict 형식 항목은 호환 변환)
-    def to_pipe(x):
-        if isinstance(x, str) and x.count('|') >= 4:
-            return x
-        if isinstance(x, dict):
-            return f"{x.get('d', today_mmdd)}|{x.get('c', '이슈')}|{clean_txt(x.get('t'))}|{clean_txt(x.get('s') or '국내 언론')}|국내|{x.get('u', '')}"
-        return ''
+        seen_url = set()
+        seen_title = set()
+        buckets = {c: [] for c in ('이적', '부상', '계약', '이슈')}
+        for cat, d_str, title, outlet, link in pool:
+            tk = re.sub(r'[^a-z0-9가-힣]', '', title.lower())[:36]
+            if link in seen_url or (tk and tk in seen_title):
+                continue
+            seen_url.add(link)
+            if tk:
+                seen_title.add(tk)
+            buckets.setdefault(cat, []).append(f'{d_str}|{cat}|{title}|{outlet}|국내|{link}')
 
-    seen_url = set()
-    seen_title = set()
-    buckets = {c: [] for c in ('이적', '부상', '계약', '이슈')}
-    for cat, d_str, title, outlet, link in pool:
-        tk = re.sub(r'[^a-z0-9가-힣]', '', title.lower())[:36]
-        if link in seen_url or (tk and tk in seen_title):
-            continue
-        seen_url.add(link)
-        if tk:
-            seen_title.add(tk)
-        buckets.setdefault(cat, []).append(f'{d_str}|{cat}|{title}|{outlet}|국내|{link}')
+        for raw in (data.get('news') or []):
+            line = to_pipe(raw)
+            if not line:
+                continue
+            parts = line.split('|')
+            cat, title, link = parts[1], parts[2], '|'.join(parts[5:])
+            tk = re.sub(r'[^a-z0-9가-힣]', '', title.lower())[:36]
+            if link in seen_url or (tk and tk in seen_title):
+                continue
+            seen_url.add(link)
+            if tk:
+                seen_title.add(tk)
+            buckets.setdefault(cat if cat in buckets else '이슈', []).append(line)
 
-    # 기존 뉴스도 뒤에 이어 붙여 카테고리별 최대 8건 (총 최대 32건) 유지
-    for raw in (data.get('news') or []):
-        line = to_pipe(raw)
-        if not line:
-            continue
-        parts = line.split('|')
-        cat, title, link = parts[1], parts[2], '|'.join(parts[5:])
-        tk = re.sub(r'[^a-z0-9가-힣]', '', title.lower())[:36]
-        if link in seen_url or (tk and tk in seen_title):
-            continue
-        seen_url.add(link)
-        if tk:
-            seen_title.add(tk)
-        buckets.setdefault(cat if cat in buckets else '이슈', []).append(line)
+        merged_news = []
+        for cat in ('이적', '부상', '계약', '이슈'):
+            merged_news.extend(buckets[cat][:8])
+        data['news'] = merged_news
 
-    merged_news = []
-    for cat in ('이적', '부상', '계약', '이슈'):
-        merged_news.extend(buckets[cat][:8])
+        roster_idx = load_roster_index(data)
+        add_inj, add_back = update_inj_and_back(data, pool, roster_idx, now)
 
-    roster_idx = load_roster_index(data)
-    add_inj, add_back = update_inj_and_back(data, pool, roster_idx, now)
-
-    data['news'] = merged_news
     data['at'] = f'{now.month}월 {now.day}일 {now.strftime("%H:%M")} KST'
     with open(KBL_PATH, 'w', encoding='utf-8') as f:
         json.dump(data, f, ensure_ascii=False)
-    print(f'[OK] KBL updated: news={len(merged_news)}, +inj={add_inj}, +back={add_back}, at={data["at"]}')
+    print(f'[OK] KBL updated: news={len(data.get("news", []))}, +inj={add_inj}, +back={add_back}, at={data["at"]}')
 
 if __name__ == '__main__':
     main()
