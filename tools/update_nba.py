@@ -45,7 +45,10 @@ def ab(x):
     return ABBR.get(str(x or '').upper(), str(x or '').upper())
 
 def norm_name(s):
-    s = (s or '').lower().strip()
+    import unicodedata
+    s = unicodedata.normalize('NFKD', s or '')
+    s = ''.join(ch for ch in s if not unicodedata.combining(ch))
+    s = s.lower().strip()
     s = re.sub(r"[.'’]", '', s)
     s = s.replace('-', ' ')
     s = re.sub(r'\b(jr|sr|ii|iii|iv)\b', '', s)
