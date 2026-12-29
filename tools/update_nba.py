@@ -243,7 +243,8 @@ def fetch_rosters_and_sync_salaries(bundle, at):
             no = str(a.get('jersey') or '').strip()
             pos = ((a.get('position') or {}).get('abbreviation') or '').strip()
             ht = parse_height(a.get('displayHeight'))
-            wt = re.sub(r'[^\d]', '', str(a.get('weight') or ''))
+            m_wt = re.search(r'\d+(?:\.\d+)?', str(a.get('weight') or ''))
+            wt = str(int(round(float(m_wt.group(0))))) if m_wt else ''
             sch = ((a.get('college') or {}).get('name') or '').replace('|', ' ').strip()
             bp = a.get('birthPlace') or {}
             country = (bp.get('country') or '').replace('|', ' ').strip()
