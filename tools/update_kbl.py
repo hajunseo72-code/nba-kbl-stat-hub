@@ -412,42 +412,27 @@ def update_inj_and_back(kbl_data, pool, roster_idx, now, max_days=30):
     return added_inj, added_back
    
 def sync_kbl_players(data):
-    """KBL 공식 API(/leagues/{season}/stats/players)에서 1경기 이상 뛴 전 선수 시즌 평균 기록 수집."""
-    def _extract_list(x):
+    """KBL 공식 API(/match/list + /match/{gmkey}/player-stat)에서 시즌 종료 경기 전체를 합산해 전 선수 평균 기록 생성."""
+    from datetime import datetime, timedelta
+    now_d = datetime.now()
+    start_d = '20261001'
+    end_d = (now_d + timedelta(days=1)).strftime('%Y%m%d')
+    all_tcodes = ','.join(sorted(TEAM_CODE_MAP.keys()))
+    list_url = f'{KBL_API}/match/list?fromDate={start_d}&toDate={end_d}&tcodeList={all_tcodes}&seasonGrade=1'
+
+    def _elist(x):
         if isinstance(x, list):
             return x
         if isinstance(x, dict):
-            for k in ('data', 'list', 'items', 'result', 'players', 'rows', 'object'):
+            for k in ('data', 'list', 'items', 'result', 'players', 'rows', 'object', 'matchList'):
                 v = x.get(k)
                 if isinstance(v, list) and v:
                     return v
                 if isinstance(v, dict):
-                    sub = _extract_list(v)
+                    sub = _elist(v)
                     if sub:
                         return sub
         return []
-    urls = [
-        f'{KBL_API}/players',
-        f'{KBL_API}/league/rank/player',
-        f'{KBL_API}/league/rank/player?seasonCode=47&gameCode=01',
-        f'{KBL_API}/league/rank/player?seasonCode=49&gameCode=01',
-        f'{KBL_API}/record/player?seasonCode=47&gameCode=01',
-    ]
-    raw = None
-    used_url = ''
-    for url in urls:
-        try:
-            res = fetch_json(url, timeout=15)
-            items = _extract_list(res)
-            if items:
-                raw = items
-                used_url = url
-                break
-        except Exception as e:
-            print(f'[INFO] KBL players url skip ({url}): {e}')
-    if not raw:
-        print('[INFO] KBL players API returned 0 items — keeping existing players')
-        return 0
 
     def _f(d, *keys):
         for k in keys:
@@ -458,55 +443,86 @@ def sync_kbl_players(data):
                     pass
         return 0.0
 
-    rows = []
-    seen = set()
-    for p in raw:
-        if not isinstance(p, dict):
-            continue
-        nm = str(_pick(p, 'playerName', 'player_name', 'pname', 'name', default='') or '').replace('|', ' ').strip()
-        tc_raw = str(_pick(p, 'teamCode', 'team_code', 'tcode', 'team', default='') or '').strip().upper()
-        tc = TEAM_CODE_MAP.get(tc_raw.zfill(2), TEAM_CODE_MAP.get(tc_raw, tc_raw))
-        if not nm or tc not in ('DB','KCC','KGC','KOGAS','KT','LG','MOB','SAM','SK','SONO'):
-            continue
-        key = (nm, tc)
-        if key in seen:
-            continue
-        seen.add(key)
-
-        gp = _f(p, 'gameCount', 'game_count', 'gp', 'g', 'games')
-        if gp <= 0:
-            continue
-        pts_t = _f(p, 'score', 'pts', 'totPts')
-        ast_t = _f(p, 'ast', 'assist', 'as')
-        reb_t = _f(p, 'rb', 'reb', 'totReb') or (_f(p, 'offr', 'oReb', 'or') + _f(p, 'defr', 'dReb', 'dr'))
-        stl_t = _f(p, 'stl', 'steal', 'st')
-        blk_t = _f(p, 'bs', 'blk', 'block', 'bl')
-        fgm_t = _f(p, 'fgt', 'fgm', 'fg')
-        fga_t = _f(p, 'fgtA', 'fgt_a', 'fgta', 'fga')
-        tpm_t = _f(p, 'threep', 'tp', 'fg3m', 'p3m')
-        tpa_t = _f(p, 'threepA', 'threep_a', 'tpa', 'fg3a', 'p3a')
-        ftm_t = _f(p, 'ft', 'ftm')
-        fta_t = _f(p, 'ftA', 'ft_a', 'fta')
-        to_t = _f(p, 'to', 'tov', 'turnover')
-        pmin = _f(p, 'playMin', 'play_min', 'min')
-        psec = _f(p, 'playSec', 'play_sec')
-        tot_sec = pmin * 60 + psec
-        avg_sec = tot_sec / gp if tot_sec > 0 else 0
-        mn_str = f'{int(avg_sec // 60)}:{int(avg_sec % 60):02d}'
-
-        fgp = (fgm_t / fga_t * 100) if fga_t > 0 else 0.0
-        tpp = (tpm_t / tpa_t * 100) if tpa_t > 0 else 0.0
-        ftp = (ftm_t / fta_t * 100) if fta_t > 0 else 0.0
-
-        rows.append((pts_t / gp, f'{nm}|{tc}|{mn_str}|{pts_t/gp:.1f}|{ast_t/gp:.1f}|{reb_t/gp:.1f}|{stl_t/gp:.1f}|{blk_t/gp:.1f}|{fgm_t/gp:.1f}|{tpm_t/gp:.1f}|{ftm_t/gp:.1f}|{fgp:.1f}|{tpp:.1f}|{ftp:.1f}|{to_t/gp:.1f}'))
-
-    if len(rows) < 60:
-        print(f'[WARN] KBL players parsed too few ({len(rows)}) from {used_url} — sample keys={list(raw[0].keys())[:20] if isinstance(raw[0], dict) else type(raw[0])}')
+    try:
+        mraw = fetch_json(list_url, timeout=20)
+        matches = _elist(mraw)
+    except Exception as e:
+        print(f'[WARN] KBL match/list for players failed: {e}')
         return 0
 
+    gmkeys = []
+    for m in matches:
+        if not isinstance(m, dict):
+            continue
+        gk = str(m.get('gmkey') or m.get('gameKey') or '').strip()
+        hs = _f(m, 'scoreH', 'homeScore', 'hs')
+        as_ = _f(m, 'scoreA', 'awayScore', 'as')
+        if gk and (hs > 0 or as_ > 0):
+            gmkeys.append(gk)
+
+    if not gmkeys:
+        print(f'[INFO] KBL players: no finished gmkeys found (matches={len(matches)})')
+        return 0
+
+    valid_t = {'DB','KCC','KGC','KOGAS','KT','LG','MOB','SAM','SK','SONO'}
+    agg = {}
+    ok_games = 0
+    for gk in gmkeys:
+        try:
+            braw = fetch_json(f'{KBL_API}/match/{gk}/player-stat', timeout=15)
+            prows = _elist(braw)
+        except Exception:
+            continue
+        if not prows:
+            continue
+        ok_games += 1
+        for p in prows:
+            if not isinstance(p, dict):
+                continue
+            nm = str(p.get('playerName') or p.get('pname') or '').replace('|', ' ').strip()
+            tc_raw = str(p.get('teamCode') or p.get('tcode') or '').strip().upper()
+            tc = TEAM_CODE_MAP.get(tc_raw.zfill(2), TEAM_CODE_MAP.get(tc_raw, tc_raw))
+            if not nm or tc not in valid_t:
+                continue
+            pmin = _f(p, 'playMin', 'play_min', 'min')
+            psec = _f(p, 'playSec', 'play_sec')
+            sec = pmin * 60 + psec
+            if sec <= 0:
+                continue
+            rec = agg.setdefault(nm, {'t': tc, 'gp': 0, 'sec': 0.0, 'pts': 0.0, 'ast': 0.0, 'reb': 0.0, 'stl': 0.0, 'blk': 0.0, 'fgm': 0.0, 'fga': 0.0, 'tpm': 0.0, 'tpa': 0.0, 'ftm': 0.0, 'fta': 0.0, 'to': 0.0})
+            rec['t'] = tc
+            rec['gp'] += 1
+            rec['sec'] += sec
+            rec['pts'] += _f(p, 'score', 'pts')
+            rec['ast'] += _f(p, 'ast', 'as')
+            rec['reb'] += _f(p, 'rb', 'reb') or (_f(p, 'offr', 'or') + _f(p, 'defr', 'dr'))
+            rec['stl'] += _f(p, 'stl', 'st')
+            rec['blk'] += _f(p, 'bs', 'blk', 'bl')
+            rec['fgm'] += _f(p, 'fgt', 'fgm', 'fg')
+            rec['fga'] += _f(p, 'fgtA', 'fgt_a', 'fgta', 'fga')
+            rec['tpm'] += _f(p, 'threep', 'tp', 'fg3m')
+            rec['tpa'] += _f(p, 'threepA', 'threep_a', 'tpa', 'fg3a')
+            rec['ftm'] += _f(p, 'ft', 'ftm')
+            rec['fta'] += _f(p, 'ftA', 'ft_a', 'fta')
+            rec['to'] += _f(p, 'to', 'tov')
+
+    if len(agg) < 60:
+        print(f'[WARN] KBL players agg too few ({len(agg)}) from {ok_games}/{len(gmkeys)} games')
+        return 0
+
+    rows = []
+    for nm, r in agg.items():
+        gp = max(1, r['gp'])
+        asec = r['sec'] / gp
+        mn_s = f'{int(asec // 60)}:{int(asec % 60):02d}'
+        fgp = (r['fgm'] / r['fga'] * 100) if r['fga'] > 0 else 0.0
+        tpp = (r['tpm'] / r['tpa'] * 100) if r['tpa'] > 0 else 0.0
+        ftp = (r['ftm'] / r['fta'] * 100) if r['fta'] > 0 else 0.0
+        rows.append((r['pts'] / gp, f"{nm}|{r['t']}|{mn_s}|{r['pts']/gp:.1f}|{r['ast']/gp:.1f}|{r['reb']/gp:.1f}|{r['stl']/gp:.1f}|{r['blk']/gp:.1f}|{r['fgm']/gp:.1f}|{r['tpm']/gp:.1f}|{r['ftm']/gp:.1f}|{fgp:.1f}|{tpp:.1f}|{ftp:.1f}|{r['to']/gp:.1f}"))
+
     rows.sort(key=lambda x: x[0], reverse=True)
-    data['players'] = [r[1] for r in rows]
-    print(f'[OK] KBL players synced: {len(rows)} players from {used_url}')
+    data['players'] = [x[1] for x in rows]
+    print(f'[OK] KBL players synced from {ok_games} games: {len(rows)} players')
     return len(rows)
 
 def main():
