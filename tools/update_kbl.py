@@ -94,9 +94,48 @@ def load_roster_index(kbl_data):
                 idx[nm] = tc
     return idx
 
-def update_inj_and_back(kbl_data, pool, roster_idx, now):
+def _mmdd_days_ago(mmdd_str, now):
+    """'M/D' 또는 'MM/DD 복귀' 문자열이 현재 KST 기준 며칠 전인지 계산 (파싱 실패 시 None)."""
+    m = re.search(r'(\d{1,2})/(\d{1,2})', str(mmdd_str or ''))
+    if not m:
+        return None
+    mo, da = int(m.group(1)), int(m.group(2))
+    today = now.date()
+    cands = []
+    for yr in (today.year - 1, today.year, today.year + 1):
+        try:
+            cands.append((today - dt.date(yr, mo, da)).days)
+        except ValueError:
+            pass
+    if not cands:
+        return None
+    return min(cands, key=abs)
+
+def _has_old_return_month(title, now):
+    """제목에 '8월 복귀'처럼 30일 이상 지난 달의 복귀가 명시돼 있으면 True."""
+    m = re.search(r'(\d{1,2})월\s*(?:말|초|중순|\d{1,2}일)?\s*복귀', title)
+    if not m:
+        return False
+    mo = int(m.group(1))
+    diff = (now.month - mo) % 12
+    return diff >= 2 and diff <= 10
+
+def update_inj_and_back(kbl_data, pool, roster_idx, now, max_days=30):
     existing_inj = [x for x in (kbl_data.get('inj') or []) if isinstance(x, str)]
-    existing_back = [x for x in (kbl_data.get('back') or []) if isinstance(x, str)]
+    # 기존 back 목록에서도 30일 지난 복귀 기록과 오래된 월(예: 8월 복귀) 기록 자동 정리
+    existing_back = []
+    pruned_back = 0
+    for x in (kbl_data.get('back') or []):
+        if not isinstance(x, str):
+            continue
+        parts = x.split('|')
+        age = _mmdd_days_ago(parts[2] if len(parts) > 2 else '', now)
+        desc = parts[3] if len(parts) > 3 else ''
+        if (age is not None and age > max_days) or _has_old_return_month(desc, now):
+            pruned_back += 1
+            continue
+        existing_back.append(x)
+
     inj_names = {x.split('|')[0].strip() for x in existing_inj}
     back_names = {x.split('|')[0].strip() for x in existing_back}
 
@@ -106,13 +145,21 @@ def update_inj_and_back(kbl_data, pool, roster_idx, now):
     added_back = 0
 
     for cat, d_str, title, outlet, link in pool:
+        # 30일 넘게 지난 기사는 부상/복귀 변동에 반영하지 않음
+        art_age = _mmdd_days_ago(d_str, now)
+        if art_age is not None and (art_age > max_days or art_age < -2):
+            continue
         if cat != '부상' and not re.search(r'부상|결장|이탈|복귀|수술|재활|감기', title):
             continue
         matched = [(nm, tc) for nm, tc in sorted_players if nm in title]
         if not matched:
             continue
         nm, tc = matched[0]
-        is_back = bool(re.search(r'복귀|출전\s*예정|라인업\s*복귀|돌아', title)) and not re.search(r'복귀\s*미정|복귀\s*불발|결장', title)
+        is_back = (
+            bool(re.search(r'복귀|출전\s*예정|라인업\s*복귀|돌아', title))
+            and not re.search(r'복귀\s*미정|복귀\s*불발|결장|복귀\s*후|복귀한', title)
+            and not _has_old_return_month(title, now)
+        )
         if is_back:
             if nm in back_names:
                 continue
@@ -121,7 +168,7 @@ def update_inj_and_back(kbl_data, pool, roster_idx, now):
             # 기존 부상 목록에 있던 선수가 복귀했다면 제거
             existing_inj = [x for x in existing_inj if x.split('|')[0].strip() != nm]
             added_back += 1
-        elif re.search(r'부상|결장|이탈|수술|재활|아킬레스|인대|골절|감기|통증|진단', title):
+        elif re.search(r'부상|결장|이탈|수술|재활|아킬레스|인대|골절|감기|통증|진단', title) and not re.search(r'복귀\s*(?:후|이후)|복귀한', title) and not _has_old_return_month(title, now):
             if nm in inj_names:
                 continue
             status = '결장' if '결장' in title else '부상 이탈'
@@ -129,10 +176,13 @@ def update_inj_and_back(kbl_data, pool, roster_idx, now):
             inj_names.add(nm)
             added_inj += 1
 
-    if added_inj or added_back:
-        kbl_data['inj'] = existing_inj[:40]
-        kbl_data['back'] = existing_back[:20]
+    # 최신 날짜 순 정렬 후 최대 20건 유지
+    existing_back.sort(key=lambda x: (_mmdd_days_ago(x.split('|')[2] if x.count('|') >= 2 else '', now) or 999))
+    kbl_data['inj'] = existing_inj[:40]
+    kbl_data['back'] = existing_back[:20]
     kbl_data['injAt'] = f'{now.month}월 {now.day}일'
+    if pruned_back:
+        print(f'[INFO] Pruned {pruned_back} stale KBL return rows (> {max_days}d)')
     return added_inj, added_back
 
 def main():
