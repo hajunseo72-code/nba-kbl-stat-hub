@@ -410,12 +410,15 @@ def update_inj_and_back(kbl_data, pool, roster_idx, now, max_days=30):
     if pruned_back:
         print(f'[INFO] Pruned {pruned_back} stale KBL return rows (> {max_days}d)')
     return added_inj, added_back
+   
 def sync_kbl_players(data):
     """KBL 공식 API(/leagues/{season}/stats/players)에서 1경기 이상 뛴 전 선수 시즌 평균 기록 수집."""
     urls = [
-        f'{KBL_API}/leagues/47/stats/players?division=kbl&gameCode=01',
-        f'{KBL_API}/leagues/46/stats/players?division=kbl&gameCode=01',
+        f'{KBL_API}/leagues/2027/stats/players?division=kbl&gameCode=01',
+        f'{KBL_API}/leagues/49/stats/players?division=kbl&gameCode=01',
         f'{KBL_API}/leagues/2026/stats/players?division=kbl&gameCode=01',
+        f'{KBL_API}/leagues/48/stats/players?division=kbl&gameCode=01',
+        f'{KBL_API}/leagues/2025/stats/players?division=kbl&gameCode=01',
     ]
     raw = None
     used_url = ''
@@ -447,8 +450,8 @@ def sync_kbl_players(data):
     for p in raw:
         if not isinstance(p, dict):
             continue
-        nm = str(_pick(p, 'playerName', 'pname', 'pName', 'name', 'korName', default='') or '').replace('|', ' ').strip()
-        tc_raw = str(_pick(p, 'teamCode', 'tcode', 'tCode', 'team', default='') or '').strip().upper()
+        nm = str(_pick(p, 'playerName', 'player_name', 'pname', 'name', default='') or '').replace('|', ' ').strip()
+        tc_raw = str(_pick(p, 'teamCode', 'team_code', 'tcode', 'team', default='') or '').strip().upper()
         tc = TEAM_CODE_MAP.get(tc_raw.zfill(2), TEAM_CODE_MAP.get(tc_raw, tc_raw))
         if not nm or tc not in ('DB','KCC','KGC','KOGAS','KT','LG','MOB','SAM','SK','SONO'):
             continue
@@ -457,40 +460,35 @@ def sync_kbl_players(data):
             continue
         seen.add(key)
 
-        gp = _f(p, 'gp', 'gameCount', 'g', 'games', 'played')
+        gp = _f(p, 'gameCount', 'game_count', 'gp', 'g', 'games')
         if gp <= 0:
-            gp = 1.0
-        pts_t = _f(p, 'pts', 'score', 'point', 'totPts')
-        ast_t = _f(p, 'ast', 'assist', 'as', 'totAst')
-        reb_t = _f(p, 'reb', 'totReb', 'rebound') or (_f(p, 'oReb', 'offReb', 'or') + _f(p, 'dReb', 'defReb', 'dr'))
+            continue
+        pts_t = _f(p, 'score', 'pts', 'totPts')
+        ast_t = _f(p, 'ast', 'assist', 'as')
+        reb_t = _f(p, 'rb', 'reb', 'totReb') or (_f(p, 'offr', 'oReb', 'or') + _f(p, 'defr', 'dReb', 'dr'))
         stl_t = _f(p, 'stl', 'steal', 'st')
-        blk_t = _f(p, 'blk', 'block', 'bs', 'bl')
+        blk_t = _f(p, 'bs', 'blk', 'block', 'bl')
         fgm_t = _f(p, 'fgt', 'fgm', 'fg')
-        fga_t = _f(p, 'fgta', 'fga')
-        tpm_t = _f(p, 'tp', 'fg3m', 'p3m', 'threep', 'threePm')
-        tpa_t = _f(p, 'tpa', 'fg3a', 'p3a', 'threepa', 'threePa')
-        ftm_t = _f(p, 'ft', 'ftm', 'freeThrow')
-        fta_t = _f(p, 'fta', 'freeThrowA')
-        to_t = _f(p, 'to', 'tov', 'turnover', 'turnOver')
-        min_sec = _f(p, 'playSec', 'minSec')
-        min_v = _f(p, 'min', 'playMin', 'minutes')
-        if min_sec > 0:
-            avg_sec = min_sec / gp
-            mn_str = f'{int(avg_sec // 60)}:{int(avg_sec % 60):02d}'
-        elif min_v > gp * 5:
-            avg_sec = (min_v / gp) * 60
-            mn_str = f'{int(avg_sec // 60)}:{int(avg_sec % 60):02d}'
-        else:
-            mn_str = f'{int(min_v)}:{int((min_v % 1) * 60):02d}'
+        fga_t = _f(p, 'fgtA', 'fgt_a', 'fgta', 'fga')
+        tpm_t = _f(p, 'threep', 'tp', 'fg3m', 'p3m')
+        tpa_t = _f(p, 'threepA', 'threep_a', 'tpa', 'fg3a', 'p3a')
+        ftm_t = _f(p, 'ft', 'ftm')
+        fta_t = _f(p, 'ftA', 'ft_a', 'fta')
+        to_t = _f(p, 'to', 'tov', 'turnover')
+        pmin = _f(p, 'playMin', 'play_min', 'min')
+        psec = _f(p, 'playSec', 'play_sec')
+        tot_sec = pmin * 60 + psec
+        avg_sec = tot_sec / gp if tot_sec > 0 else 0
+        mn_str = f'{int(avg_sec // 60)}:{int(avg_sec % 60):02d}'
 
-        fgp = (fgm_t / fga_t * 100) if fga_t > 0 else _f(p, 'fgPct', 'fgtp', 'fgp')
-        tpp = (tpm_t / tpa_t * 100) if tpa_t > 0 else _f(p, 'tpPct', 'fg3Pct', 'tpp')
-        ftp = (ftm_t / fta_t * 100) if fta_t > 0 else _f(p, 'ftPct', 'ftp')
+        fgp = (fgm_t / fga_t * 100) if fga_t > 0 else 0.0
+        tpp = (tpm_t / tpa_t * 100) if tpa_t > 0 else 0.0
+        ftp = (ftm_t / fta_t * 100) if fta_t > 0 else 0.0
 
         rows.append((pts_t / gp, f'{nm}|{tc}|{mn_str}|{pts_t/gp:.1f}|{ast_t/gp:.1f}|{reb_t/gp:.1f}|{stl_t/gp:.1f}|{blk_t/gp:.1f}|{fgm_t/gp:.1f}|{tpm_t/gp:.1f}|{ftm_t/gp:.1f}|{fgp:.1f}|{tpp:.1f}|{ftp:.1f}|{to_t/gp:.1f}'))
 
     if len(rows) < 60:
-        print(f'[WARN] KBL players parsed too few ({len(rows)}) from {used_url} — sample keys={list(raw[0].keys())[:15] if isinstance(raw[0], dict) else type(raw[0])}')
+        print(f'[WARN] KBL players parsed too few ({len(rows)}) from {used_url} — sample keys={list(raw[0].keys())[:20] if isinstance(raw[0], dict) else type(raw[0])}')
         return 0
 
     rows.sort(key=lambda x: x[0], reverse=True)
