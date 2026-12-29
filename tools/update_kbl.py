@@ -413,7 +413,7 @@ def update_inj_and_back(kbl_data, pool, roster_idx, now, max_days=30):
    
 def sync_kbl_players(data):
     """KBL 공식 API(/leagues/{season}/stats/players)에서 1경기 이상 뛴 전 선수 시즌 평균 기록 수집."""
-       def _extract_list(x):
+    def _extract_list(x):
         if isinstance(x, list):
             return x
         if isinstance(x, dict):
