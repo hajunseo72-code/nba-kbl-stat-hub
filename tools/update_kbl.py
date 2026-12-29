@@ -475,8 +475,9 @@ def sync_kbl_players(data):
             continue
         if not prows:
             continue
-        if ok_games == 1:
+        if ok_games == 0:
             print('[SAMPLE_PROW]', str(prows[0])[:300])
+            break
         for p in prows:
             if not isinstance(p, dict):
                 continue
