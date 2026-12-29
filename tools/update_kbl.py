@@ -109,11 +109,30 @@ def sync_kbl_official_api(data, now, max_new_boxes=6):
     """api.kbl.or.kr에서 최근 10일~향후 7일 일정·점수·종료 경기 박스스코어 동기화."""
     start_d = (now - dt.timedelta(days=10)).strftime('%Y%m%d')
     end_d = (now + dt.timedelta(days=7)).strftime('%Y%m%d')
-    url = f'{KBL_API}/match/list?fromDate={start_d}&toDate={end_d}&seasonGrade=1'
-    try:
-        raw = fetch_json(url, timeout=15)
-    except Exception as e:
-        print(f'[WARN] KBL API match/list unavailable: {e}')
+    all_tcodes = ','.join(sorted(TEAM_CODE_MAP.keys()))
+    urls = [
+        f'{KBL_API}/match/list?fromDate={start_d}&toDate={end_d}&tcodeList=&seasonGrade=1',
+        f'{KBL_API}/match/list?fromDate={start_d}&toDate={end_d}&tcodeList={all_tcodes}&seasonGrade=1',
+        f'{KBL_API}/match/list?fromDate={start_d}&toDate={end_d}&tcodeList={all_tcodes}',
+        f'{KBL_API}/match/list?fromDate={start_d}&toDate={end_d}',
+    ]
+    raw = None
+    last_err = ''
+    for url in urls:
+        try:
+            raw = fetch_json(url, timeout=15)
+            print(f'[OK] KBL API connected: {url}')
+            break
+        except Exception as e:
+            body = ''
+            if hasattr(e, 'read'):
+                try:
+                    body = e.read().decode('utf-8', errors='ignore')[:160]
+                except Exception:
+                    pass
+            last_err = f'{e} {body}'.strip()
+    if raw is None:
+        print(f'[WARN] KBL API match/list unavailable: {last_err}')
         return 0, 0
 
     items = raw if isinstance(raw, list) else (
