@@ -608,6 +608,89 @@ PROFILES_PATH = os.path.join(ROOT, 'profiles.csv')
 DRAFT_PATH = os.path.join(ROOT, 'draft.csv')
 SAL_OVERRIDES_PATH = os.path.join(ROOT, 'data', 'salary_overrides.csv')
 
+def sync_salaries_from_bref(bundle, at):
+    """Basketball-Reference 공개 계약표에서 액티브(A) 연봉 자동 수집 시도.
+    - 차단(403/429 등) 또는 파싱 실패 시 기존 salaries.csv를 그대로 유지합니다.
+    - 기존 데드캡(D) 행은 BBRef 개인 계약표에 없으므로 원 소속팀 그대로 보존합니다.
+    """
+    import html as _html
+    url = 'https://www.basketball-reference.com/contracts/players.html'
+    req = urllib.request.Request(url, headers={
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+        'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+        'Accept-Language': 'en-US,en;q=0.9',
+    })
+    try:
+        with urllib.request.urlopen(req, timeout=20) as r:
+            page = r.read().decode('utf-8', errors='ignore')
+    except Exception as e:
+        print(f'[WARN] BBRef salaries blocked/unavailable: {e} — keeping existing salaries.csv')
+        return False
+
+    m_tbl = re.search(r'<table[^>]*id="player-contracts"[^>]*>(.*?)</table>', page, re.S)
+    if not m_tbl:
+        print('[WARN] BBRef player-contracts table not found — keeping existing salaries.csv')
+        return False
+
+    def _money(cell_html):
+        s = re.sub(r'<[^>]+>', '', cell_html)
+        s = _html.unescape(s).replace('$', '').replace(',', '').strip()
+        return s if s.isdigit() and int(s) > 0 else ''
+
+    bref_rows = []
+    seen = set()
+    for tr in re.findall(r'<tr[^>]*>(.*?)</tr>', m_tbl.group(1), re.S):
+        if 'class="thead"' in tr:
+            continue
+        m_p = re.search(r'data-stat="player"[^>]*>(.*?)</td>', tr, re.S)
+        m_t = re.search(r'data-stat="team_id"[^>]*>(.*?)</td>', tr, re.S)
+        if not m_p or not m_t:
+            continue
+        nm = _html.unescape(re.sub(r'<[^>]+>', '', m_p.group(1))).strip()
+        tm_raw = _html.unescape(re.sub(r'<[^>]+>', '', m_t.group(1))).strip().upper()
+        tm = ab(tm_raw)
+        if not nm or tm not in VALID:
+            continue
+        y1 = re.search(r'data-stat="y1"[^>]*>(.*?)</td>', tr, re.S)
+        s1 = _money(y1.group(1)) if y1 else ''
+        if not s1:
+            continue
+        key = (norm_name(nm), tm)
+        if key in seen:
+            continue
+        seen.add(key)
+        cols = [nm.replace('|', ' '), tm, s1, 'A']
+        for yi in ('y2', 'y3', 'y4', 'y5'):
+            ym = re.search(rf'data-stat="{yi}"[^>]*>(.*?)</td>', tr, re.S)
+            sv = _money(ym.group(1)) if ym else ''
+            if sv:
+                cols.append(sv)
+            else:
+                break
+        bref_rows.append('|'.join(cols))
+
+    if len(bref_rows) < 350:
+        print(f'[WARN] BBRef parsed too few rows ({len(bref_rows)}) — keeping existing salaries.csv')
+        return False
+
+    # 기존 salaries.csv의 데드캡(D) 행은 그대로 보존
+    dead_rows = []
+    if os.path.exists(SALARIES_PATH):
+        for l in open(SALARIES_PATH, 'r', encoding='utf-8').read().splitlines():
+            s = l.strip()
+            if not s:
+                continue
+            c = s.split('|')
+            if len(c) >= 4 and c[3].strip().upper() == 'D':
+                dead_rows.append(s)
+
+    out_lines = bref_rows + dead_rows
+    with open(SALARIES_PATH, 'w', encoding='utf-8') as f:
+        f.write('\n'.join(out_lines) + '\n')
+    bundle['live/salary'] = {'at': f'{at} (BBRef 액티브 {len(bref_rows)}건 · 데드캡 {len(dead_rows)}건 보존)', 'rows': out_lines}
+    print(f'[OK] BBRef salaries synced: active={len(bref_rows)}, dead_preserved={len(dead_rows)}, total={len(out_lines)}')
+    return True
+  
 def apply_salary_overrides(bundle, at):
     """data/salary_overrides.csv의 신규 계약(A)·바이아웃/데드캡(D)을 (선수명, 팀, 상태) 기준으로 병합."""
     if not os.path.exists(SAL_OVERRIDES_PATH) or not os.path.exists(SALARIES_PATH):
@@ -837,6 +920,8 @@ def rebuild_bundle(parsed_games, live_rows, full=False):
     if full:
         fetch_injuries(bundle, at)
         fetch_rosters_and_sync_salaries(bundle, at)
+        sync_salaries_from_bref(bundle, at)
+    apply_salary_overrides(bundle, at)
 
     os.makedirs(os.path.dirname(BUNDLE_PATH), exist_ok=True)
     json.dump(bundle, open(BUNDLE_PATH, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
