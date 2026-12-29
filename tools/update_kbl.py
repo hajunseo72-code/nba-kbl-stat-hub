@@ -48,7 +48,7 @@ def map_kbl_team(code=None, name=None):
     return ''
 
 def fetch_json(url, timeout=15):
-   req = urllib.request.Request(url, headers={
+    req = urllib.request.Request(url, headers={
         'User-Agent': 'Mozilla/5.0 (compatible; NBA-KBL-StatHub-Updater/3.4)',
         'Accept': 'application/json, text/plain, */*',
         'Channel': 'WEB',
@@ -58,7 +58,7 @@ def fetch_json(url, timeout=15):
     })
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return json.loads(r.read().decode('utf-8'))
-
+       
 def _pick(d, *keys, default=None):
     if not isinstance(d, dict):
         return default
