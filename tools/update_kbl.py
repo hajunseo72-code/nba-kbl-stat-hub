@@ -112,10 +112,10 @@ def sync_kbl_official_api(data, now, max_new_boxes=6):
     start_d = (now - dt.timedelta(days=10)).strftime('%Y%m%d')
     end_d = (now + dt.timedelta(days=7)).strftime('%Y%m%d')
     all_tcodes = ','.join(sorted(TEAM_CODE_MAP.keys()))
-    urls = [
-        f'{KBL_API}/match/list?fromDate={start_d}&toDate={end_d}&tcodeList=&seasonGrade=1',
+   urls = [
         f'{KBL_API}/match/list?fromDate={start_d}&toDate={end_d}&tcodeList={all_tcodes}&seasonGrade=1',
         f'{KBL_API}/match/list?fromDate={start_d}&toDate={end_d}&tcodeList={all_tcodes}',
+        f'{KBL_API}/match/list?fromDate={start_d}&toDate={end_d}&seasonGrade=1',
         f'{KBL_API}/match/list?fromDate={start_d}&toDate={end_d}',
     ]
     raw = None
