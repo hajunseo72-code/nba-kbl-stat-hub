@@ -109,7 +109,7 @@ def _norm_game_time(raw):
 
 def sync_kbl_official_api(data, now, max_new_boxes=6):
     """api.kbl.or.kr에서 최근 10일~향후 7일 일정·점수·종료 경기 박스스코어 동기화."""
-    start_d = (now - dt.timedelta(days=10)).strftime('%Y%m%d')
+    start_d = '20261001'
     end_d = (now + dt.timedelta(days=7)).strftime('%Y%m%d')
     all_tcodes = ','.join(sorted(TEAM_CODE_MAP.keys()))
     urls = [
@@ -555,7 +555,7 @@ def main():
     today_mmdd = now.strftime('%m/%d')
 
     # 1. KBL 공홈 공식 JSON API (일정·점수·종료 경기 개인 박스스코어)
-    sync_kbl_official_api(data, now, max_new_boxes=6)
+    sync_kbl_official_api(data, now, max_new_boxes=25)
     sync_kbl_players(data)
 
     # 2. Google News KR RSS (카테고리별 최대 8건, 총 32건) + 부상·복귀 매칭
