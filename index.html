@@ -2520,7 +2520,7 @@ const kT=l=>{const[t,...v]=l.split('|');return[t,Object.fromEntries(['pts','opp'
 const kMerge=a=>{const m=new Map(KG.map(g=>[g.k,g]));for(const l of a){const g=kG(l);if(g)g.x?m.delete(g.k):m.set(g.k,g)}KG=[...m.values()].sort((x,y)=>x.d<y.d?-1:x.d>y.d?1:x.t<y.t?-1:1)};
 const kStat=d=>{const p=(d.players||[]).map(kP).filter(x=>x.n&&x.pts>=0);if(p.length>=60)KP=p;const t=(d.teams||[]).map(kT).filter(x=>KT[x[0]]&&x[1].pts>0);if(t.length==10)KTS=new Map(t);ksAt=d.at||ksAt};
 let kOver=null,kSt=null;
-const kLoad=()=>kGet??=fetch('kbl.json').then(r=>r.ok?r.json():Promise.reject()).then(d=>{kMerge(d.games);kStatic(d);if(!KP.length)kStat(d);if(!KNW.length){KNW=d.news||[];knAt=d.at}if(!kAt)kAt=d.at;if(kOver)kMerge(kOver);if(kSt)kStat(kSt);kDraw()}).catch(()=>{kGet=null;kErr='KBL 자료를 불러오지 못했습니다. 페이지를 새로고침해 주세요.';kDraw()});
+const kLoad=()=>kGet??=fetch('kbl.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(d=>{kMerge(d.games);kStatic(d);if(!KP.length)kStat(d);if(!KNW.length){KNW=d.news||[];knAt=d.at}if(!kAt)kAt=d.at;if(kOver)kMerge(kOver);if(kSt)kStat(kSt);kDraw()}).catch(()=>{kGet=null;kErr='KBL 자료를 불러오지 못했습니다. 페이지를 새로고침해 주세요.';kDraw()});
 const kDraw=()=>{if(!$('v-x').hidden)kbl();else if(D.ch=='k_headlines'&&!$('v-m').hidden)community();};
 function kLive(db){KDB=db;const on=(p,f)=>db.doc('live/'+p).onSnapshot(s=>{if(s.exists){f(s.data());kDraw()}},()=>{});
  on('kbl_games',d=>{kOver=d.rows||[];kAt=d.at||kAt;if(KG.length)kMerge(kOver)});on('kbl_stats',d=>{kSt=d;if(KG.length)kStat(d)});on('kbl_news',d=>{if(d.rows?.length){KNW=d.rows;knAt=d.at||''}});on('kbl_roster',d=>{if(kRos(d.rows))krAt=d.at||krAt});on('kbl_inj',kInjSet);on('kbl_allstar',d=>{if(d.rows?.length)KAS=d})}
