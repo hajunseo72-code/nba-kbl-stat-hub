@@ -822,6 +822,54 @@ header{position:relative}header .wrap>nav a[aria-haspopup]::after{content:'';wid
 #tcv{display:block;width:100%;max-width:760px;height:auto;border-radius:12px;margin-top:16px}
 .tx1{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;margin:0 0 12px}.tx1>div{border-top:5px solid var(--c);background:var(--soft);border-radius:0 0 10px 10px;padding:10px 13px;line-height:1.45}.tx1 strong{display:block;margin-bottom:3px}.tx1 span{display:flex;justify-content:space-between;gap:10px;font-size:15px}.tx1 span em{font:500 16px/1.4 var(--num);white-space:nowrap}
 #d-rul .kv{max-width:78ch}.rul{max-width:78ch}.rul dt{font-weight:700;margin-top:16px}.rul dd{margin:3px 0 0;line-height:1.65}
+  /* ===== 커뮤니티 가독성 + 댓글형 레이아웃 ===== */
+#v-m .ff{display:grid;gap:12px;background:#f8f9fb;border:1px solid #e5e7eb;border-radius:12px;padding:18px;margin:14px 0 26px;text-align:left}
+#v-m .ff .r2{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:640px){#v-m .ff .r2{grid-template-columns:190px minmax(0,1fr)}}
+#v-m .ff label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#374151;text-align:left}
+#v-m .ff input,#v-m .ff textarea{display:block;width:100%;box-sizing:border-box;margin:0;border:1px solid #d1d5db;border-radius:8px;background:#fff;color:#111827;font:400 15px/1.5 "IBM Plex Sans KR",sans-serif;padding:10px 12px;min-height:44px}
+#v-m .ff input:focus,#v-m .ff textarea:focus{outline:none;border-color:#111827}
+#v-m .ff textarea{min-height:92px;resize:vertical}
+#v-m .ff button[type=submit],#v-m .ff .go2{justify-self:end;min-height:40px;padding:0 20px;border-radius:8px;font-size:14px;font-weight:700}
+
+#v-m #mbar{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;border-bottom:1px solid #e5e7eb;padding-bottom:0;margin:8px 0 0}
+#v-m #mlh{margin:0 0 12px;font-size:18px;font-weight:700;color:#111827}
+#v-m #msort{display:flex;gap:18px;background:none;border:0;padding:0;box-shadow:none}
+#v-m #msort button{background:none;border:0;border-bottom:2px solid transparent;border-radius:0;padding:8px 2px 12px;margin:0 0 -1px;font:500 15px/1.2 "IBM Plex Sans KR",sans-serif;color:#6b7280;cursor:pointer;min-height:0;box-shadow:none}
+#v-m #msort button[aria-pressed=true]{color:#111827;font-weight:700;border-bottom-color:#111827}
+
+#v-m .po1{list-style:none;margin:0;padding:0;display:block;background:#fff}
+#v-m .po1>.pt-empty{padding:36px 12px;text-align:center;color:#6b7280;font-size:14px;border-bottom:1px solid #e5e7eb}
+#v-m .po1>.pt{position:static;overflow:visible;display:block;min-height:0;background:#fff;color:#111827;text-align:left;font-weight:400;border:0;border-bottom:1px solid #e5e7eb;border-radius:0;padding:20px 4px;transform:none;box-shadow:none}
+#v-m .po1>.pt:hover,#v-m .po1>.pt:focus-visible{background:#fff;border-color:#e5e7eb;transform:none}
+
+#v-m .pt-hd{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+#v-m .pt-hd .av{flex:none;width:36px;height:36px;border-radius:50%;background:#f3f4f6;border:1px solid #e5e7eb;display:flex;align-items:center;justify-content:center}
+#v-m .pt-meta{min-width:0;line-height:1.3}
+#v-m .pt-nick{font-size:14px;font-weight:700;color:#111827}
+#v-m .pt .by{font-size:12px;color:#6b7280;margin-top:2px}
+
+#v-m .pt-body h4{margin:0 0 6px;font-size:15px;font-weight:700;line-height:1.5;color:#111827;overflow-wrap:anywhere}
+#v-m .pt-body .best{display:inline-block;margin-right:6px;padding:1px 6px;border:1px solid #00dc64;border-radius:999px;background:#f0fdf4;color:#059669;font-size:11px;font-weight:700;line-height:1.4;vertical-align:middle}
+#v-m .pt-body .bd1{margin:0 0 12px;font-size:14px;line-height:1.6;color:#262b33;font-weight:400;white-space:pre-wrap;overflow-wrap:anywhere}
+#v-m .pt .lk{color:#111827;background:#f9fafb;border-color:#e5e7eb;margin:0 0 12px}
+#v-m .pt .lk small{color:#6b7280}
+
+#v-m .ac{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px}
+#v-m .ac-l,#v-m .ac-r{display:flex;align-items:center;gap:6px}
+#v-m .ac button{min-height:30px;padding:0 10px;border:1px solid #d1d5db;border-radius:4px;background:#fff;color:#374151;font:500 13px/1 "IBM Plex Sans KR",sans-serif;cursor:pointer}
+#v-m .ac button:hover{background:#f3f4f6}
+#v-m .ac button[aria-pressed=true]{border-color:#059669;background:#ecfdf5;color:#047857;font-weight:700}
+#v-m .ac .ac-del{border-color:#e5e7eb;color:#6b7280}
+#v-m .ac .ac-del:hover{color:#b91c1c;border-color:#fca5a5;background:#fef2f2}
+
+#v-m .cs{list-style:none;margin:14px 0 0;padding:10px 14px;background:#f8f9fb;border:1px solid #eef0f3;border-radius:8px}
+#v-m .cs li{border-top:1px solid #e5e7eb;padding:9px 0;font-size:14px;color:#1f2937;line-height:1.5;overflow-wrap:anywhere;white-space:pre-wrap}
+#v-m .cs li:first-child{border-top:0}
+#v-m .cs small{color:#6b7280;font-size:12px;display:block;margin-bottom:2px}
+#v-m .cs button{border:0;background:none;color:#6b7280;text-decoration:underline;cursor:pointer;min-height:24px;font-size:12px;padding:0 4px}
+#v-m .cf{display:flex;gap:8px;margin-top:10px}
+#v-m .cf input{flex:1;min-width:0;min-height:40px;border:1px solid #d1d5db;border-radius:6px;padding:0 12px;background:#fff;color:#111827;font:400 14px "IBM Plex Sans KR",sans-serif}
 </style>
 <div class="wrap"><div class="kh"><div><h2 id="mt"></h2><p id="md"></p></div></div>
 <div id="mnews" hidden></div><div id="mtrade"></div><div id="mform"></div>
@@ -2790,14 +2838,20 @@ const when=t=>{const m=(Date.now()-t)/6e4,k=kst(new Date(+t||0));return m<1?'방
 const tradeCard=g=>{if(!g||!Array.isArray(g.t))return'';const A=g.t.filter(x=>x&&T[x.t]).slice(0,3);return`<div class="tx1">${A.map(x=>`<div style="--c:${T[x.t].c}"><strong>${T[x.t].nick} 받는 자원</strong>${(Array.isArray(x.in)?x.in:[]).slice(0,20).map(y=>`<span>${esc(str(y?.[0],50))}<em>${+y?.[1]>0?won4(+y[1]):''}</em></span>`).join('')||'<span>없음</span>'}</div>`).join('')}</div>`};
 const openCm=new Set;
 function commList(){
- if($('v-m').hidden)return;const L=allPosts().filter(p=>p.c==D.ch).sort((a,b)=>D.ms=='hot'?b.lk.size-a.lk.size||b.at-a.at:b.at-a.at);
- $('msort').innerHTML=[['new','최신순'],['hot','공감순']].map(([v,l])=>`<button data-v="${v}" aria-pressed="${v==D.ms}">${l}</button>`).join('');$('mlh').textContent=bc()=='trade'?'올라온 트레이드':'올라온 글';
+ if($('v-m').hidden)return;
+ const L=allPosts().filter(p=>p.c==D.ch).sort((a,b)=>D.ms=='hot'?b.lk.size-a.lk.size||b.at-a.at:b.at-a.at);
+ const topLk=L.reduce((m,p)=>Math.max(m,p.lk.size),0);
+ $('msort').innerHTML=[['hot','공감순'],['new','최신순']].map(([v,l])=>`<button data-v="${v}" aria-pressed="${v==D.ms}">${l}</button>`).join('');
+ $('mlh').textContent=bc()=='trade'?'올라온 트레이드':'올라온 글';
  const act=document.activeElement,keep=act?.closest?.('.cf')?{p:act.closest('.pt')?.dataset.id,v:act.value,s:act.selectionStart}:null;
- $('mlist').innerHTML=!cmReady?'<li>글을 불러오는 중입니다.</li>':cmErr?`<li>${cmErr}</li>`:L.slice(0,80).map(p=>{const u=okUrl(p.u1);let h='';try{h=u&&new URL(u).hostname.replace(/^www\./,'')}catch{}const vid=/youtu|instagram|tiktok|streamable|x\.com|twitter|vimeo|naver\.tv/.test(h),me=p.u==cmUid,o=openCm.has(p.id);
-  return`<li class="pt" data-id="${esc(p.id)}"><div class="by">${esc(p.nick)}, ${when(p.at)}</div><h4>${esc(str(p.t,100))}</h4>${tradeCard(p.g)}${p.b?`<p class="bd1">${esc(str(p.b,2000))}</p>`:''}${u?`<a class="lk${vid?' v':''}" href="${esc(u)}" target="_blank" rel="noopener noreferrer nofollow"><span>${vid?'영상 보러 가기':'링크 열기'}<small>${esc(h)}</small></span></a>`:''}
-  <div class="ac"><button data-a="like" aria-pressed="${p.lk.has(cmUid)}">공감 ${p.lk.size}</button><button data-a="cm" aria-expanded="${o}">댓글 ${p.cm.length}</button>${me||cmAdmin?'<button data-a="del">삭제</button>':''}</div>
-  ${o?`<ul class="cs">${p.cm.map(c=>`<li><small>${esc(str(c.nick,20)||'익명')}, ${when(c.at)}</small>${esc(str(c.b,500))}${c.u==cmUid||cmAdmin?` <button data-a="cdel" data-u="${esc(c.u)}" data-c="${esc(c.i)}">삭제</button>`:''}</li>`).join('')}</ul>${cmUid?'<form class="cf"><input maxlength="500" aria-label="댓글" placeholder="댓글 쓰기"><button class="go2" style="min-height:44px;padding:0 18px">등록</button></form>':''}`:''}</li>`}).join('')||`<li>${bc()=='trade'?'아직 올라온 트레이드가 없습니다. 위에서 첫 트레이드를 만들어 올려 보세요.':'아직 글이 없습니다. 첫 글을 남겨 보세요.'}</li>`;
- if(keep){const i=[...document.querySelectorAll('.pt')].find(x=>x.dataset.id==keep.p)?.querySelector('.cf input');if(i){i.value=keep.v;i.focus();i.setSelectionRange(keep.s,keep.s)}}}
+ const av='<span class="av" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="#9ca3af"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c0-3.8 3.4-6.5 7.5-6.5s7.5 2.7 7.5 6.5"/></svg></span>';
+ $('mlist').innerHTML=!cmReady?'<li class="pt-empty">글을 불러오는 중입니다.</li>':cmErr?`<li class="pt-empty">${cmErr}</li>`:L.slice(0,80).map(p=>{
+  const u=okUrl(p.u1);let h='';try{h=u&&new URL(u).hostname.replace(/^www\./,'')}catch{}
+  const vid=/youtu|instagram|tiktok|streamable|x\.com|twitter|vimeo|naver\.tv/.test(h),me=p.u==cmUid,o=openCm.has(p.id),best=topLk>0&&p.lk.size===topLk;
+  return`<li class="pt" data-id="${esc(p.id)}"><div class="pt-hd">${av}<div class="pt-meta"><div class="pt-nick">${esc(p.nick)}</div><div class="by">${when(p.at)}</div></div></div><div class="pt-body"><h4>${best?'<span class="best">BEST</span>':''}${esc(str(p.t,100))}</h4>${tradeCard(p.g)}${p.b?`<p class="bd1">${esc(str(p.b,2000))}</p>`:''}${u?`<a class="lk${vid?' v':''}" href="${esc(u)}" target="_blank" rel="noopener noreferrer nofollow"><span>${vid?'영상 보러 가기':'링크 열기'}<small>${esc(h)}</small></span></a>`:''}</div><div class="ac"><div class="ac-l"><button data-a="cm" aria-expanded="${o}">댓글 ${p.cm.length}</button></div><div class="ac-r"><button data-a="like" aria-pressed="${p.lk.has(cmUid)}">👍 ${p.lk.size}</button>${me||cmAdmin?'<button data-a="del" class="ac-del">삭제</button>':''}</div></div>${o?`<ul class="cs">${p.cm.map(c=>`<li><small>${esc(str(c.nick,20)||'익명')} · ${when(c.at)}</small>${esc(str(c.b,500))}${c.u==cmUid||cmAdmin?` <button data-a="cdel" data-u="${esc(c.u)}" data-c="${esc(c.i)}">삭제</button>`:''}</li>`).join('')}</ul>${cmUid?'<form class="cf"><input maxlength="500" aria-label="댓글" placeholder="댓글 쓰기"><button class="go2" style="min-height:40px;padding:0 16px">등록</button></form>':''}`:''}</li>`;
+ }).join('')||`<li class="pt-empty">${bc()=='trade'?'아직 올라온 트레이드가 없습니다. 위에서 첫 트레이드를 만들어 올려 보세요.':'아직 글이 없습니다. 첫 글을 남겨 보세요.'}</li>`;
+ if(keep){const i=[...document.querySelectorAll('.pt')].find(x=>x.dataset.id==keep.p)?.querySelector('.cf input');if(i){i.value=keep.v;i.focus();i.setSelectionRange(keep.s,keep.s)}}
+}
 const myNick=()=>str(CM.get(cmUid)?.nick,20);
 let formCh='';
 function commForm(soft){if(bc()=='headlines'){if(!$('v-m').hidden)commNews();return} // 쓰던 글이 지워지지 않도록 채널이 바뀔 때만 새로 그린다
