@@ -199,35 +199,34 @@ def sync_kbl_official_api(data, now, max_new_boxes=6):
                     _pick(p_raw, 'data', 'list', 'players', 'playerStats', 'result', default=[]) or []
                 )
                 rows = []
-                for pl in p_list:
-                    if not isinstance(pl, dict):
+                for item in p_list:
+                    if not isinstance(item, dict):
                         continue
-                    pt_ab = map_kbl_team(_pick(pl, 'teamCode', 'tcode'), _pick(pl, 'teamName', 'tname'))
-                    nm = clean_txt(_pick(pl, 'playerName', 'pname', 'name', 'player_name'))
+                    pl = item.get('player') if isinstance(item.get('player'), dict) else item
+                    rc = item.get('records') if isinstance(item.get('records'), dict) else item
+                    pt_ab = map_kbl_team(_pick(pl, 'tcode', 'teamCode'), _pick(pl, 'tname', 'teamName'))
+                    nm = clean_txt(_pick(pl, 'pname', 'playerName', 'name', 'player_name'))
                     if not pt_ab or not nm:
                         continue
                     no = clean_txt(str(_pick(pl, 'backNum', 'backNo', 'jersey', 'back_num', default='')))
-                    mn = _fmt_min(_pick(pl, 'playMin', 'play_min', 'min', 'minutes', default='0'))
-                    p2m = _as_int(_pick(pl, 'fgm2', 'twoPm', 'p2m', 'fg2m', default=0))
-                    p2a = _as_int(_pick(pl, 'fga2', 'twoPa', 'p2a', 'fg2a', default=0))
-                    p3m = _as_int(_pick(pl, 'tpm', 'threePm', 'p3m', 'fg3m', 'threep', default=0))
-                    p3a = _as_int(_pick(pl, 'tpa', 'threePa', 'p3a', 'fg3a', 'threepa', default=0))
-                    if p2a == 0:
-                        fgm = _as_int(_pick(pl, 'fgm', 'fg', default=0))
-                        fga = _as_int(_pick(pl, 'fga', default=0))
-                        if fga >= p3a:
-                            p2m, p2a = max(0, fgm - p3m), max(0, fga - p3a)
-                    ftm = _as_int(_pick(pl, 'ftm', 'ft', default=0))
-                    fta = _as_int(_pick(pl, 'fta', default=0))
-                    pts = _as_int(_pick(pl, 'pts', 'score', 'points', default=p2m*2 + p3m*3 + ftm))
-                    orb = _as_int(_pick(pl, 'oreb', 'or', 'offReb', 'oReb', default=0))
-                    drb = _as_int(_pick(pl, 'dreb', 'dr', 'defReb', 'dReb', default=0))
-                    ast = _as_int(_pick(pl, 'ast', 'assist', 'as', default=0))
-                    stl = _as_int(_pick(pl, 'stl', 'steal', 'st', default=0))
-                    blk = _as_int(_pick(pl, 'blk', 'block', 'bl', default=0))
-                    tov = _as_int(_pick(pl, 'to', 'tov', 'turnover', default=0))
-                    pf = _as_int(_pick(pl, 'pf', 'foul', 'fouls', default=0))
-                    pm_v = _pick(pl, 'pm', 'plusMinus', 'plus_minus', default='')
+                    pmin = _as_int(_pick(rc, 'playMin', 'play_min', 'min', default=0))
+                    psec = _as_int(_pick(rc, 'playSec', 'play_sec', default=0))
+                    mn = f'{pmin}:{psec:02d}'
+                    p2m = _as_int(_pick(rc, 'fg', 'fgm2', 'twoPm', 'p2m', default=0))
+                    p2a = _as_int(_pick(rc, 'fgA', 'fga2', 'twoPa', 'p2a', default=0))
+                    p3m = _as_int(_pick(rc, 'threep', 'tpm', 'threePm', 'p3m', default=0))
+                    p3a = _as_int(_pick(rc, 'threepA', 'tpa', 'threePa', 'p3a', default=0))
+                    ftm = _as_int(_pick(rc, 'ft', 'ftm', default=0))
+                    fta = _as_int(_pick(rc, 'ftA', 'fta', default=0))
+                    pts = _as_int(_pick(rc, 'score', 'pts', 'points', default=p2m*2 + p3m*3 + ftm))
+                    orb = _as_int(_pick(rc, 'offr', 'oreb', 'or', 'offReb', default=0))
+                    drb = _as_int(_pick(rc, 'defr', 'dreb', 'dr', 'defReb', default=0))
+                    ast = _as_int(_pick(rc, 'ast', 'assist', 'as', default=0))
+                    stl = _as_int(_pick(rc, 'stl', 'steal', 'st', default=0))
+                    blk = _as_int(_pick(rc, 'bs', 'blk', 'block', 'bl', default=0))
+                    tov = _as_int(_pick(rc, 'to', 'tov', 'turnover', default=0))
+                    pf = _as_int(_pick(rc, 'foul', 'pf', 'fouls', default=0))
+                    pm_v = _pick(rc, 'marginCn', 'pm', 'plusMinus', 'plus_minus', default='')
                     pm_s = str(_as_int(pm_v)) if str(pm_v).strip() != '' else ''
                     rows.append(f'{pt_ab}|{no}|{nm}|{mn}|{pts}|{p2m}-{p2a}|{p3m}-{p3a}|{ftm}-{fta}|{orb}|{drb}|{ast}|{stl}|{blk}|{tov}|{pf}|{pm_s}')
                 if len(rows) >= 10:
