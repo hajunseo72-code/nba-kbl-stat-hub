@@ -1,6 +1,6 @@
 {
   "stats/players": {
-    "at": "12월 30일 15:28 KST",
+    "at": "12월 30일 15:29 KST",
     "cutoff": "2026-12-30T03:30:00Z",
     "rows": [
       "Victor Wembanyama|SAS|31|985|350|671|66|196|217|272|82|307|90|41|116|73|70|983|25|0",
@@ -512,7 +512,7 @@
     ]
   },
   "stats/teams": {
-    "at": "12월 30일 15:28 KST",
+    "at": "12월 30일 15:29 KST",
     "cutoff": "2026-12-30T03:30:00Z",
     "rows": [
       "ATL|32|1326|2972|443|1342|533|677|424|1024|919|308|123|458|656|3628|3586",
@@ -548,7 +548,7 @@
     ]
   },
   "stats/starters": {
-    "at": "12월 30일 15:28 KST",
+    "at": "12월 30일 15:29 KST",
     "cutoff": "2026-12-30T03:30:00Z",
     "rows": [
       "ATL|20261221-OKC-ATL|Onyeka Okongwu|Nickeil Alexander-Walker|Kingston Flemings|Dyson Daniels|Luguentz Dort",
@@ -814,7 +814,7 @@
   },
   "live/ladders": {
     "mvp": {
-      "at": "12월 30일 15:28 KST (시즌 스탯·승률 자동 집계)",
+      "at": "12월 30일 15:29 KST (시즌 스탯·승률 자동 집계)",
       "rows": [
         "Victor Wembanyama|SAS|1",
         "Luka Doncic|LAL|2",
@@ -829,7 +829,7 @@
       ]
     },
     "roy": {
-      "at": "12월 30일 15:28 KST (신인 스탯 자동 집계)",
+      "at": "12월 30일 15:29 KST (신인 스탯 자동 집계)",
       "rows": [
         "Darius Acuff Jr.|SAC|1",
         "Yaxel Lendeborg|GSW|2",
@@ -845,7 +845,7 @@
     }
   },
   "live/news": {
-    "at": "12월 30일 15:28 KST",
+    "at": "12월 30일 15:29 KST",
     "rows": [
       "12/30|이적|NBA 초대형 트레이드 터졌다! '커리·AD'가 우승 위해 힘 합친다→그린은 15년 만에 골스 떠나|국내|스타뉴스|https://news.google.com/rss/articles/CBMidkFVX3lxTE9kc1diclY1TUE2S2hpNnN4SkpsQ3ItTzlPSF9URFVlRVJsWmQ5T1RNbVRiRHVQN0ZQdjJTWnduWXBtdXhoUWdncG1LeDlXUkRhUnptdkJPOTBCYW8xUmxESUJZWVgxMFFUdFkxNFRXOTFBaXBSeFE?oc=5",
       "12/30|이적|NBA buzz: Latest on trades, news, roster moves and intel for the 2026-27 season|해외|ESPN|https://www.espn.com/nba/story/_/id/50028196/2026-27-nba-buzz-latest-live-updates-news-intel-trades-deals",
@@ -880,17 +880,17 @@
       "12/30|이슈|\"한국의 센세이션\" 이현중, NBA 1라운드 출신 中 양한센 옆에서도 빛났다... 15점 6R에 슛 성공률 100%, 구단은 신기록까지|국내|머니투데이|https://news.google.com/rss/articles/CBMiakFVX3lxTE4xMl9ubHhUb1pQdzRGdEtyQlUzQlNubEsyZ3RFZWVkc3BnN0JPbUZfOTVJWEl1RkNHOHA1dmdpZzdFRUJiWVJ6Z2I2dkpVbHdnVXlMaDRxeTZxdlNXRzRCUTcyVWExTXlxeWfSAW9BVV95cUxNdnNGbDY4MDRaT0Z0b19fUjQ2Rzc4RTlpQkJpVktxTkQyNzV3SElJX19BQ29ZbUE3RTdvUkFCUFJvLWNheWVHSWV6d3JBTkZSeC11NDBvSnJJTUxFZHFkdmFERnRCVDBfbzNWa1FCV28?oc=5",
       "12/30|이슈|Houston Rockets vs. Los Angeles Lakers: Game Highlights|해외|ESPN|https://www.espn.com/video/clip/_/id/50917800/game-highlights",
       "12/30|이슈|'NBA 도전' 이현중, 야투 100%·15점 활약…립시티 33점 차 대승|국내|연합뉴스|https://news.google.com/rss/articles/CBMiW0FVX3lxTE5Cb1ZQcURuTGdjZGIwTjE4Sk10TXcyVG5sNUF2clMxc3ZMQ090RFZvM2tLeFNWWmp4WUNaV1pMU2V2YmtRUHFSLVVSem9TbTQtNi1mQXl1SV9KQVXSAWBBVV95cUxPTk9WQkxXZExVYmJzejFya2FTY1BHV3VfQWphUV9pRFBpYzl3NE1za2xSdVU2c081S3R6bERmU3BHbkVaWmx6QzktZUhsOWtQbXBoNWxHSlJKMlNYcHpLN18?oc=5",
-      "12/30|이슈|Brooklyn Nets vs. Portland Trail Blazers: Game Highlights|해외|ESPN|https://www.espn.com/video/clip/_/id/50917430/game-highlights",
+      "12/30|이슈|Damian Lillard scores 24 after missing time due to calf, blood clot concern|해외|ESPN|https://www.espn.com/nba/story/_/id/50917713/blazers-damian-lillard-scores-24-points-missing-due-calf-blood-clot-concern",
       "12/30|이슈|이현중, NBA G리그서 3점슛 3개 포함 야투 성공률 100%…15득점 활약|국내|뉴시스|https://news.google.com/rss/articles/CBMiYEFVX3lxTE4tQVg0SUNnSEJXVllZNERXVkxmVW44T3ptVlJyNUw5WUZHTThQVnBGZkhSZ1k3ejB5RTB1ZEZxem9TX0xfeDVBNVVDME5TVHJ6NEtkbm82NUlZTUNnZWwtS9IBeEFVX3lxTFA0TWY3Nnc4MVdDQzhnUG9YenBfUmQyMWNNbW9ReXlBWTFVMjFEc2ZXRUxZXzNwcUNVR2VFaml3a3JVTXgzdERVc01YTEctRTZQeVlxTDFnMlVuOWlOVW5DXzlkSDMtdU1ydHhaLUVhb09sejh5VGUtbg?oc=5",
-      "12/30|이슈|Philadelphia 76ers vs. Sacramento Kings: Game Highlights|해외|ESPN|https://www.espn.com/video/clip/_/id/50917429/game-highlights",
+      "12/30|이슈|Brooklyn Nets vs. Portland Trail Blazers: Game Highlights|해외|ESPN|https://www.espn.com/video/clip/_/id/50917430/game-highlights",
       "12/30|이슈|웸반야마, 돈치치·커리 제쳤다…NBA 올스타 팬 투표 중간 1위|국내|이투데이|https://news.google.com/rss/articles/CBMiVEFVX3lxTFBzZzgtU0Z5VjZxenZNX1BDS2ZQOXVnSlVpWkMyS2NZY1NTUGhYVWhLcS1jWHF1X3BwdE9sSlR4cGtVdlZQRER1ZGpJX2hrbm1Ibk9raA?oc=5",
-      "12/30|이슈|Which NBA players have the most triple-doubles of all time?|해외|ESPN|https://www.espn.com/nba/story/_/id/47987750/which-nba-players-most-triple-doubles-all",
+      "12/30|이슈|Philadelphia 76ers vs. Sacramento Kings: Game Highlights|해외|ESPN|https://www.espn.com/video/clip/_/id/50917429/game-highlights",
       "12/30|이슈|'통곡의 벽' 웸반야마 7블록슛! 멤피스 원정서 25득점 9리바운드→샌안토니오 19점 차 대승 견인|국내|마이데일리|https://news.google.com/rss/articles/CBMiZkFVX3lxTE91N0c5ZDBwNmNLdXJxT0ZlRzBPNmk4bFpBbmZrb05jYUwtX3huclZ2RzNEQ3RaYmdDYW9maDZRVXcwWTdudDFsSEo0R0tNdThGQkVlMXlMRUhrZkZaa2wwZXFobnhDZw?oc=5",
-      "12/30|이슈|Cooper Flagg hurts arm, then caps 39-point triple-double in Mavs' win over Heat|해외|ESPN|https://www.espn.com/nba/story/_/id/50916901/cooper-flagg-hurts-arm-caps-39-point-triple-double-mavs-win"
+      "12/30|이슈|Which NBA players have the most triple-doubles of all time?|해외|ESPN|https://www.espn.com/nba/story/_/id/47987750/which-nba-players-most-triple-doubles-all"
     ]
   },
   "live/standings": {
-    "at": "12월 30일 15:28 KST",
+    "at": "12월 30일 15:29 KST",
     "rows": [
       "BOS|24|8|20-3|5-0|14-2|10-6|0-0|0-0|10-0|W12",
       "PHI|22|11|16-8|4-1|11-6|11-5|0-0|0-0|4-6|W3",
@@ -925,8 +925,8 @@
     ]
   },
   "live/allstar": {
-    "at": "12월 30일 15:28 KST",
-    "date": "12월 30일 15:28 KST (스탯 기반 자동 집계)",
+    "at": "12월 30일 15:29 KST",
+    "date": "12월 30일 15:29 KST (스탯 기반 자동 집계)",
     "url": "",
     "east": [
       [
@@ -1034,7 +1034,7 @@
     ]
   },
   "live/draft": {
-    "at": "12월 30일 15:28 KST",
+    "at": "12월 30일 15:29 KST",
     "rows": [
       "Quentin Coleman|SG/PG|Illinois|6-4|180|1|18.9|24.9|8.5|5.5|0.0|3.4",
       "Tyran Stokes|SF|Kansas|6-8|230|1|19.7|21.5|11.1|3.1|0.8|1.6",
@@ -1094,7 +1094,7 @@
     "rows": []
   },
   "live/games": {
-    "at": "12월 30일 15:28 KST",
+    "at": "12월 30일 15:29 KST",
     "rows": [
       "2026-12-26T18:00:00Z|POR|WAS|113|123|F|",
       "2026-12-26T20:30:00Z|CHA|ATL|111|107|F|",
