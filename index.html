@@ -874,6 +874,10 @@ header{position:relative}header .wrap>nav a[aria-haspopup]::after{content:'';wid
 #v-m .pt-hd{justify-content:flex-start;width:100%}
 #v-m .pt-body{width:100%;text-align:left}
 #v-m .ac{width:100%;justify-content:space-between}
+#v-m .img-prev{display:flex;align-items:flex-start;gap:10px;padding:10px;border:1px solid #e5e7eb;border-radius:8px;background:#fff}
+#v-m .img-prev img{max-width:260px;max-height:180px;border-radius:6px;border:1px solid #e5e7eb}
+#v-m .img-prev button{min-height:30px;padding:0 10px;border:1px solid #d1d5db;border-radius:6px;background:#fff;color:#374151;font-size:12px;cursor:pointer}
+#v-m .pt-img{display:block;max-width:100%;max-height:420px;border-radius:8px;border:1px solid #e5e7eb;margin:0 0 12px}
 </style>
 <div class="wrap"><div class="kh"><div><h2 id="mt"></h2><p id="md"></p></div></div>
 <div id="mnews" hidden></div><div id="mtrade"></div><div id="mform"></div>
@@ -2852,7 +2856,7 @@ function commList(){
  $('mlist').innerHTML=!cmReady?'<li class="pt-empty">글을 불러오는 중입니다.</li>':cmErr?`<li class="pt-empty">${cmErr}</li>`:L.slice(0,80).map(p=>{
   const u=okUrl(p.u1);let h='';try{h=u&&new URL(u).hostname.replace(/^www\./,'')}catch{}
   const vid=/youtu|instagram|tiktok|streamable|x\.com|twitter|vimeo|naver\.tv/.test(h),me=p.u==cmUid,o=openCm.has(p.id),best=topLk>0&&p.lk.size===topLk;
-  return`<li class="pt" data-id="${esc(p.id)}"><div class="pt-hd">${av}<div class="pt-meta"><div class="pt-nick">${esc(p.nick)}</div><div class="by">${when(p.at)}</div></div></div><div class="pt-body"><h4>${best?'<span class="best">BEST</span>':''}${esc(str(p.t,100))}</h4>${tradeCard(p.g)}${p.b?`<p class="bd1">${esc(str(p.b,2000))}</p>`:''}${u?`<a class="lk${vid?' v':''}" href="${esc(u)}" target="_blank" rel="noopener noreferrer nofollow"><span>${vid?'영상 보러 가기':'링크 열기'}<small>${esc(h)}</small></span></a>`:''}</div><div class="ac"><div class="ac-l"><button data-a="cm" aria-expanded="${o}">댓글 ${p.cm.length}</button></div><div class="ac-r"><button data-a="like" aria-pressed="${p.lk.has(cmUid)}">👍 ${p.lk.size}</button>${me||cmAdmin?'<button data-a="del" class="ac-del">삭제</button>':''}</div></div>${o?`<ul class="cs">${p.cm.map(c=>`<li><small>${esc(str(c.nick,20)||'익명')} · ${when(c.at)}</small>${esc(str(c.b,500))}${c.u==cmUid||cmAdmin?` <button data-a="cdel" data-u="${esc(c.u)}" data-c="${esc(c.i)}">삭제</button>`:''}</li>`).join('')}</ul>${cmUid?'<form class="cf"><input maxlength="500" aria-label="댓글" placeholder="댓글 쓰기"><button class="go2" style="min-height:40px;padding:0 16px">등록</button></form>':''}`:''}</li>`;
+  return`<li class="pt" data-id="${esc(p.id)}"><div class="pt-hd">${av}<div class="pt-meta"><div class="pt-nick">${esc(p.nick)}</div><div class="by">${when(p.at)}</div></div></div><div class="pt-body"><h4>${best?'<span class="best">BEST</span>':''}${esc(str(p.t,100))}</h4>${tradeCard(p.g)}${p.b?`<p class="bd1">${esc(str(p.b,2000))}</p>`:''}${typeof p.img=='string'&&p.img.startsWith('data:image/')?`<img class="pt-img" src="${p.img}" alt="첨부 이미지" loading="lazy">`:''}${u?`<a class="lk${vid?' v':''}" href="${esc(u)}" target="_blank" rel="noopener noreferrer nofollow"><span>${vid?'영상 보러 가기':'링크 열기'}<small>${esc(h)}</small></span></a>`:''}</div><div class="ac"><div class="ac-l"><button data-a="cm" aria-expanded="${o}">댓글 ${p.cm.length}</button></div><div class="ac-r"><button data-a="like" aria-pressed="${p.lk.has(cmUid)}">👍 ${p.lk.size}</button>${me||cmAdmin?'<button data-a="del" class="ac-del">삭제</button>':''}</div></div>${o?`<ul class="cs">${p.cm.map(c=>`<li><small>${esc(str(c.nick,20)||'익명')} · ${when(c.at)}</small>${esc(str(c.b,500))}${c.u==cmUid||cmAdmin?` <button data-a="cdel" data-u="${esc(c.u)}" data-c="${esc(c.i)}">삭제</button>`:''}</li>`).join('')}</ul>${cmUid?'<form class="cf"><input maxlength="500" aria-label="댓글" placeholder="댓글 쓰기"><button class="go2" style="min-height:40px;padding:0 16px">등록</button></form>':''}`:''}</li>`;
  }).join('')||`<li class="pt-empty">${bc()=='trade'?'아직 올라온 트레이드가 없습니다. 위에서 첫 트레이드를 만들어 올려 보세요.':'아직 글이 없습니다. 첫 글을 남겨 보세요.'}</li>`;
  if(keep){const i=[...document.querySelectorAll('.pt')].find(x=>x.dataset.id==keep.p)?.querySelector('.cf input');if(i){i.value=keep.v;i.focus();i.setSelectionRange(keep.s,keep.s)}}
 }
@@ -3269,6 +3273,69 @@ const hot=window.claude?.hot;hot?.snapshot?.(()=>D);hot?.ready?hot.ready(start):
   });
 })();
 </script>
-
+<script>
+window.__pasteImg = '';
+const __fitImg = (file, maxW, q) => new Promise((res, rej) => {
+  const fr = new FileReader();
+  fr.onerror = rej;
+  fr.onload = () => {
+    const im = new Image();
+    im.onerror = rej;
+    im.onload = () => {
+      const s = Math.min(1, maxW / im.width);
+      const c = document.createElement('canvas');
+      c.width = Math.round(im.width * s);
+      c.height = Math.round(im.height * s);
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, c.width, c.height);
+      ctx.drawImage(im, 0, 0, c.width, c.height);
+      res(c.toDataURL('image/jpeg', q));
+    };
+    im.src = fr.result;
+  };
+  fr.readAsDataURL(file);
+});
+document.addEventListener('paste', async e => {
+  const ta = e.target?.closest?.('#v-m textarea[name="b"]');
+  if (!ta) return;
+  const item = [...(e.clipboardData?.items || [])].find(x => x.type.startsWith('image/'));
+  if (!item) return;
+  e.preventDefault();
+  const file = item.getAsFile();
+  if (!file) return;
+  try {
+    let url = await __fitImg(file, 900, 0.72);
+    if (url.length > 90000) url = await __fitImg(file, 640, 0.58);
+    if (url.length > 140000) { toast('이미지 용량이 너무 큽니다. 더 작은 이미지를 붙여 넣어 주세요.'); return; }
+    window.__pasteImg = url;
+    const form = ta.closest('form');
+    if (form) {
+      form.querySelector('.img-prev')?.remove();
+      const box = document.createElement('div');
+      box.className = 'img-prev';
+      box.innerHTML = '<img alt="첨부 미리보기"><button type="button">이미지 빼기</button>';
+      box.querySelector('img').src = url;
+      box.querySelector('button').onclick = () => { window.__pasteImg = ''; box.remove(); };
+      ta.closest('label')?.after(box) || ta.after(box);
+    }
+    toast('이미지가 첨부되었습니다.');
+  } catch {
+    toast('이미지를 불러오지 못했습니다.');
+  }
+});
+if (typeof addPost === 'function') {
+  const __addPostOrig = addPost;
+  addPost = async (p, nick) => {
+    if (window.__pasteImg) p = { ...p, img: window.__pasteImg };
+    const ok = await __addPostOrig(p, nick);
+    if (ok) {
+      window.__pasteImg = '';
+      document.querySelectorAll('#v-m .img-prev').forEach(el => el.remove());
+    }
+    return ok;
+  };
+}
+</script>
 </body>
 </html>
