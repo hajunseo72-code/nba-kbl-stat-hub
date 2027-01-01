@@ -1,6 +1,6 @@
 {
   "stats/players": {
-    "at": "1월 1일 11:09 KST",
+    "at": "1월 1일 11:57 KST",
     "cutoff": "2026-12-31T23:00:00Z",
     "rows": [
       "Victor Wembanyama|SAS|32|1013|362|693|69|203|221|277|84|318|93|42|120|77|74|1014|26|0",
@@ -513,7 +513,7 @@
     ]
   },
   "stats/teams": {
-    "at": "1월 1일 11:09 KST",
+    "at": "1월 1일 11:57 KST",
     "cutoff": "2026-12-31T23:00:00Z",
     "rows": [
       "ATL|33|1376|3072|461|1381|543|690|438|1059|953|316|127|466|670|3756|3697",
@@ -549,7 +549,7 @@
     ]
   },
   "stats/starters": {
-    "at": "1월 1일 11:09 KST",
+    "at": "1월 1일 11:57 KST",
     "cutoff": "2026-12-31T23:00:00Z",
     "rows": [
       "ATL|20261224-DET-ATL|Nickeil Alexander-Walker|Dyson Daniels|Luguentz Dort|Onyeka Okongwu|Kingston Flemings",
@@ -836,7 +836,7 @@
   },
   "live/ladders": {
     "mvp": {
-      "at": "1월 1일 11:09 KST (시즌 스탯·승률 자동 집계)",
+      "at": "1월 1일 11:57 KST (시즌 스탯·승률 자동 집계)",
       "rows": [
         "Victor Wembanyama|SAS|1",
         "Luka Doncic|LAL|2",
@@ -851,7 +851,7 @@
       ]
     },
     "roy": {
-      "at": "1월 1일 11:09 KST (신인 스탯 자동 집계)",
+      "at": "1월 1일 11:57 KST (신인 스탯 자동 집계)",
       "rows": [
         "Darius Acuff Jr.|SAC|1",
         "Yaxel Lendeborg|GSW|2",
@@ -867,7 +867,7 @@
     }
   },
   "live/news": {
-    "at": "1월 1일 11:09 KST",
+    "at": "1월 1일 11:57 KST",
     "rows": [
       "12/30|이적|NBA 골든스테이트, '왕조 주역' 그린 내보내고 데이비스 영입|국내|연합뉴스|https://news.google.com/rss/articles/CBMiW0FVX3lxTE9Majl0Mzd5VjJtbC13WkNRZW1PUHhyS1lELTRTeW5XUDNiQVJZWk9SLUtObWNMZy12Nko1RXRITWJJTUVtdGN3Qi02TDhPRE1BQ2xYSzYxUjNxQVXSAWBBVV95cUxNUjhqbUlFSFNZczQtUE1wVUxYMktIeDJVTUVmRVhoUl9HdWNma1Z1UndGdndOMkJrSW43dXRuTjB2NnptUGNEYlR5cXJJbENvVjdNOWwtMi10MGU0Y0FhSTM?oc=5",
       "01/01|이적|Sources: Kristaps Porzingis to forgo nearly $20M in buyout with Wizards|해외|ESPN|https://www.espn.com/nba/story/_/id/50933215/kristaps-porzingis-forgo-nearly-20m-buyout-wizards",
@@ -891,7 +891,7 @@
       "01/01|부상|Fantasy football Week 17 injury report: Lineup intel for the championships - The Athletic|해외|The New York Times|https://news.google.com/rss/articles/CBMiugFBVV95cUxQaHh1bW9EX0VhanJfU2hxZXY2c2J3LWNCMFMwbzJzcWhqT3JIVnFaejE0SnFIZ00teUR1UVlPLWlMSGtMbXJ1dzZxWnV1SWlEQ3I2dWFTd3g2UG1uR2Q0WVg1cTZ5TDRHcE1Gal9Yem5RNHc1a1JLOWJZY0txVHVuSFZhT182NWRXODlUU1VtYmt3N3J4cEI5QTlja0JYdzlRYWxsd2d6c0NURmdCdWJtQzlLaEVlTHhxaGc?oc=5",
       "12/27|계약|NBA 문 두드리는 이현중…‘투웨이 계약’이냐, ‘10일 계약’이냐|국내|시사저널|https://news.google.com/rss/articles/CBMib0FVX3lxTFBnX3ZyT2ExM3h3NkZ0Mzk5ZkloVHI0WVZaa215OENwM2tXRmUycVNlaGxTbGJMRFJzUlpRd3VMdElGc2tmNVRfY2lNVVJMV1ZtNTRfZzkyZDF1UU9pYUdIdEdqOFBRQjFpYnJ5UEFYONIBc0FVX3lxTFBRaVktWktPWWlZek1VOWZ0THRDZTRTbmw5ZlVaVUY5ZnhVUmFmeXVucng2VXJxQ0pqMzN4d1V1WVlyYVQ3RkVSbDlyM0ZJN05MZmluTHRsR2RWWW1XWGtwSy1DMmozQzZSVDFlWHY5ZWhWZjQ?oc=5",
       "01/01|계약|Fantasy adds, NBA bets to make for Thursday: Magic supporting cast steps up|해외|ESPN|https://www.espn.com/fantasy/basketball/story/_/id/50929463/fantasy-basketball-tips-nba-betting-picks-today",
-      "01/01|계약|870억 원은 다 어디로 갔나…유니폼까지 내다 파는 NBA 스타, 또 25억 원 소송|국내|MHN스포츠|https://news.google.com/rss/articles/CBMiY0FVX3lxTE9fQnhTQllDdmZxRjlJbDlWVGxGb2hVUDFXZVhPTnh0eTI4MWxDQXphM3ZYenBpdlpHQW1WUXRLMXR2NGhLNFBFbjctbGJtdHBERFpJQVZtbFAyUk1HS2RBaHdrRQ?oc=5",
+      "01/01|계약|NBA 입성 기회까지 이제 닷새…이현중, 2경기 3점슛 성공률 무려 87.5%|국내|MHN스포츠|https://news.google.com/rss/articles/CBMiY0FVX3lxTE10VTNWaWp1ZURsaTJZclRqWmNUQzY3eUg1Wk00NnFlLV9lWlpVby14SEVTYWJrYVdCcGhNemIwT2dlZjdWb0FvVXAxNjJnekhfSGE1UDl5RGY3cnpfUU1GN1NlOA?oc=5",
       "12/27|계약|Knicks sign Karl-Anthony Towns to 4-year contract extension|해외|NBA.com|https://news.google.com/rss/articles/CBMiaEFVX3lxTFBMWjhydTlrX01ZbGdYTDl4eG9RSldiM1pLdzhTSEdUdTZSYkNwMXU0T3RzcC1fSWVYSEtkUm5IZTRsQ2kyV1VDWU0tNzc3RzNqdWpHWUt0d0JJN0tyaEE2N2hmX05LbzFo?oc=5",
       "12/27|계약|[NBA] 칼 앤서니 타운스, 뉴욕 닉스와 4년 3억 달러 규모 연장 계약…2031년까지 동행|국내|한국연예스포츠신문|https://news.google.com/rss/articles/CBMiakFVX3lxTE9MeVcyRzk3UXlFQnd6Y1M0ZjJabUNYUTB4X1Y0OW5lNGhaMDh1MV9hOW51Q1RTUXNCdER4NXhJN2plYWdSblEtWDV5QlUzQnJ3V2txMmJIN3dvNzlOZllaNktHUFQ0NDFvQUE?oc=5",
       "12/28|계약|Knicks' Josh Hart reflects on his own contract hopes after KAT extension|해외|ESPN|https://news.google.com/rss/articles/CBMiugFBVV95cUxQN0l6aHhXQVNKYzQ2MnVadE40MnNybE1hWlJXVHZsdGJIR095c094a1liQ3A5dVFCSGlPaE9MQ2xSaFUteHREeGdVWVVrdndFS3pjQ0xrY2dyUzI5R0UwZmhxWHZWMjZiN1NOeFNZd3VxcWszTW5QNWE4Z0xIVzZKclVpWW95LUt5YUpiQTFlR0JERkJxWEFRLTlqU0hJV0VXRlA2LThxXy1CSUktTDNRcnBDVEU0OHc0cVE?oc=5",
@@ -912,7 +912,7 @@
     ]
   },
   "live/standings": {
-    "at": "1월 1일 11:09 KST",
+    "at": "1월 1일 11:57 KST",
     "rows": [
       "BOS|25|8|21-3|5-0|14-2|11-6|0-0|0-0|10-0|W13",
       "PHI|22|12|16-8|4-1|11-6|11-6|0-0|0-0|4-6|L1",
@@ -947,8 +947,8 @@
     ]
   },
   "live/allstar": {
-    "at": "1월 1일 11:09 KST",
-    "date": "1월 1일 11:09 KST (스탯 기반 자동 집계)",
+    "at": "1월 1일 11:57 KST",
+    "date": "1월 1일 11:57 KST (스탯 기반 자동 집계)",
     "url": "",
     "east": [
       [
@@ -1056,7 +1056,7 @@
     ]
   },
   "live/draft": {
-    "at": "1월 1일 11:09 KST",
+    "at": "1월 1일 11:57 KST",
     "rows": [
       "Quentin Coleman|SG/PG|Illinois|6-4|180|1|18.9|24.9|8.5|5.5|0.0|3.4",
       "Tyran Stokes|SF|Kansas|6-8|230|1|19.7|21.5|11.1|3.1|0.8|1.6",
@@ -1116,7 +1116,7 @@
     "rows": []
   },
   "live/games": {
-    "at": "1월 1일 11:09 KST",
+    "at": "1월 1일 11:57 KST",
     "rows": [
       "2026-12-29T00:30:00Z|NOP|TOR|95|108|F|",
       "2026-12-29T01:00:00Z|CLE|BOS|120|134|F|",
@@ -1143,8 +1143,9 @@
       "2026-12-31T20:00:00Z|ORL|IND|135|110|F|",
       "2026-12-31T21:00:00Z|DEN|MIN|123|114|F|",
       "2026-12-31T23:00:00Z|BKN|SAC|129|105|F|",
-      "2027-01-01T01:00:00Z|LAL|NOP|69|59|L|Halftime",
-      "2027-01-01T01:00:00Z|MIA|OKC|54|55|L|12.8 - 2nd"
+      "2027-01-01T01:00:00Z|LAL|NOP|94|81|L|10:08 - 4th",
+      "2027-01-01T01:00:00Z|MIA|OKC|87|86|L|End of 3rd",
+      "2027-01-01T02:00:00Z|NYK|PHX|36|50|L|5:49 - 2nd"
     ]
   },
   "rosters/ATL": {
