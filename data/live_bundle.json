@@ -1,6 +1,6 @@
 {
   "stats/players": {
-    "at": "1월 2일 15:31 KST",
+    "at": "1월 2일 15:55 KST",
     "cutoff": "2027-01-02T02:30:00Z",
     "rows": [
       "Victor Wembanyama|SAS|33|1041|371|712|70|209|226|282|86|326|94|44|122|80|75|1038|27|0",
@@ -515,7 +515,7 @@
     ]
   },
   "stats/teams": {
-    "at": "1월 2일 15:31 KST",
+    "at": "1월 2일 15:55 KST",
     "cutoff": "2027-01-02T02:30:00Z",
     "rows": [
       "ATL|33|1376|3072|461|1381|543|690|438|1059|953|316|127|466|670|3756|3697",
@@ -551,7 +551,7 @@
     ]
   },
   "stats/starters": {
-    "at": "1월 2일 15:31 KST",
+    "at": "1월 2일 15:55 KST",
     "cutoff": "2027-01-02T02:30:00Z",
     "rows": [
       "ATL|20261224-DET-ATL|Nickeil Alexander-Walker|Dyson Daniels|Luguentz Dort|Onyeka Okongwu|Kingston Flemings",
@@ -845,7 +845,7 @@
   },
   "live/ladders": {
     "mvp": {
-      "at": "1월 2일 15:31 KST (시즌 스탯·승률 자동 집계)",
+      "at": "1월 2일 15:55 KST (시즌 스탯·승률 자동 집계)",
       "rows": [
         "Victor Wembanyama|SAS|1",
         "Luka Doncic|LAL|2",
@@ -860,7 +860,7 @@
       ]
     },
     "roy": {
-      "at": "1월 2일 15:31 KST (신인 스탯 자동 집계)",
+      "at": "1월 2일 15:55 KST (신인 스탯 자동 집계)",
       "rows": [
         "Darius Acuff Jr.|SAC|1",
         "Yaxel Lendeborg|GSW|2",
@@ -876,7 +876,7 @@
     }
   },
   "live/news": {
-    "at": "1월 2일 15:31 KST",
+    "at": "1월 2일 15:55 KST",
     "rows": [
       "01/01|이적|[NBA] \"플레이오프 팀이라면 재이적 열려 있다\"… 클리퍼스 애런 고든, 두 번째 트레이드 가능성 보도|국내|한국연예스포츠신문|https://news.google.com/rss/articles/CBMiakFVX3lxTE1wVTNINlkxS21zT0VoOTcxRDlBTnBfMlVIUVBmNU5kY18tZzY4M2Rzb0F3cUtSN3hsa2pTRFhzeXMyTzdBSllaS0dYZFhja1VJVkxwMWEwVFl3MWtDcWFXbGNsYjJpNGxMY2c?oc=5",
       "01/02|이적|Steph Curry, Steve Kerr not part of Warriors' decision to trade Draymond Green|해외|ESPN|https://www.espn.com/nba/story/_/id/50942653/steph-curry-steve-kerr-warriors-trade-draymond-green",
@@ -888,18 +888,20 @@
       "01/01|이적|Wizards deal All-Star big man Anthony Davis to Warriors|해외|NBA.com|https://news.google.com/rss/articles/CBMifEFVX3lxTFB1bVRfeDdvZDNSb193cXhQM1F5dHNZSFlXWG9hU1poMzdyX1FvVEVpNHFjeW9Wa0thVmRTelZsLVB2dHhVU3UxOS0yNEplaF95bTdpbWxKR0pGNTgtaGpJNFRwaFh4c1Z5emppb0hxNHJwZDNuYURCR2lDN0I?oc=5",
       "12/30|이적|NBA 초대형 트레이드…커리의 골든스테이트, 데이비스 품고 다시 우승 도전|국내|일요신문|https://news.google.com/rss/articles/CBMiZkFVX3lxTE16RnQ4MURyNGJFQU5YeDhLY2ZpNGJfS0lneDNxMmxOX1RfbF9BQ0lIbk9JVk1kLUZLcE9jWHNPRHFSaVpvTnVtQ1BuSlVpcTE4UTFHM2lQMDA5amVWV1FwRDh1bjh0dw?oc=5",
       "12/30|이적|NBA trade tracker 2026-27: Full deal details, grades, analysis|해외|Yahoo Sports|https://news.google.com/rss/articles/CBMisAFBVV95cUxOWFllWS1oWnByVkhjWENPYkhjd0tTX0F5TjB4TGdZNG1SNjcweUVBUzVXY2dma3Q3ZUhhX2VZdURBTnN4MXdKT3FyRFZ5LTVZUERKQk1wakRUdUp1bDd4M2NwWndHNUxMWllzVVRxLTJwSmlILW11UDdubWpwcWRRVWlhczZQazZiaGR2WTNPbUprT1MzcWljaWtfajlKdnhnOGRIZHp1WExhb0o2T3NySg?oc=5",
+      "12/28|부상|NBA 슈퍼스타 커리, 또 부상 악재…무릎 다쳐 29일 경기 결장|국내|연합뉴스|https://news.google.com/rss/articles/CBMiW0FVX3lxTE80cW9mQU9GOXdOWmhuTTlVOUpkdG5ZSGdFTmdsRWpFRUEtRnFjenlFWmRqOXpaS05ldEN4bmJFeGNoTVJ6Z2c4NUdCVjdfV2VFVmR3d3dSRTZlM2_SAWBBVV95cUxONzVKNFEyNlQ1QnVfeTJMemVDZUh5d2R2TVFFcXp5VmVDSmo3eFpoV0lZLUVPaHMtY1NZYVZxTTkyRDNMd1dxWWpVNEdZbzhYRVZOVlZ6bWhFNDYtMG9pMlU?oc=5",
       "01/01|부상|76ers at Bucks: New Year's Day Game Preview and Injury Report|해외|NBA.com|https://news.google.com/rss/articles/CBMilwFBVV95cUxPUm1BZWVFc0lHNnBHX3daUHY3ckZLb2Z2T3NrSFRiR3ZQVjZod0hTZU1tOFhLZlpsa1pJM3UwUGVraUNDVkJTTU1taFVUN2VkRnJoNlB0SWlpdl90ZnlRSXk4LWF1X3lNclBjUHVuNWRnQ3hONHN1N3EyNTFZZXJqTlJ3cEJfeGdOelFzT1ZxY3hWRi1LVi1B?oc=5",
+      "12/29|부상|NBA '커리 시대' 저무나… 최근에만 두 번째 부상|국내|매일일보|https://news.google.com/rss/articles/CBMiZEFVX3lxTFAyczREQ0tLV2lhNjJNZkFRSnBxTWJfWmNRNEl5UXJvR3c4ZFljT2p0RG1rcjZoWTlpTmxJNWxWRzBNZVJlVE9sN1lSU3hVOWM4TFQ3V0U2aXpjSFBlbHdWVWxXSmc?oc=5",
       "01/02|부상|NBA injury report: Flagg, Tatum listed on Friday, January 1|해외|TalkBasket.net|https://news.google.com/rss/articles/CBMilAFBVV95cUxNNVVuaUV0blVCeFVsZ2Q3YVNNSkEyUHlCZjMxVDFRa0stMVpYRHgyc293VzBDaENZVTdYVmZ3ZmpFN3g5a21GZHdJQjloWUZjWXlUbGgxQ2I4T1ZnSXp1dEViZm1CYjk1clVNSGh0Sk5lc19NcEM2U0NVRFhzS3lLT0pwZVljU2E0eVpPWlpwYTJnRkt1?oc=5",
+      "01/02|부상|이제 와서 무슨 의미가 있나... 상대 부상 유발한 최악의 더티 파울→NBA 뒤늦게 오심 인정 \"플래그런트 2로 정정\"|국내|루키|https://news.google.com/rss/articles/CBMia0FVX3lxTFBPTVlxNmE3RHdvVm9PMWs2bVYtcVktV1BhZlN3YVRXZllLUm42Tjd4NUIyY0k3QmpPMjJnNHoxNE0xY0pCZTlXckNkd2tuempNaHZWS2laVlV5N19fUzdrZ2JDZVRkLWxxcUln?oc=5",
       "01/02|부상|Is Cooper Flagg playing tonight? Mavericks vs. Rockets injury report|해외|Yahoo Sports|https://news.google.com/rss/articles/CBMilgFBVV95cUxQZklQWWRra3Q5U21tNndjWDlrMlZVZnItVXo1ZFF5SWIyekpwSUdob0hTcW85a3paM1VlZzJiVWllRlNsYllBX0xhNmphTzdTM2d3czRYZlRYV3dMUUJyVDZtVnRWZDlEaHBobnliYUxoZUx6aWRQSkJ5c1V5YkdSbWZiRnV5dTVUY2U5enN4OUJvWkh1dVE?oc=5",
+      "12/29|부상|[NBA] 커리, 오른쪽 무릎 골타박상 진단...\"결장 기간 길지 않을 것\"|국내|뉴스핌|https://news.google.com/rss/articles/CBMiXEFVX3lxTE9jLVEtRVk3LUJjRFVzcGZsTWVkUERBbDNXc1FIbXZCdDZCU04zZ0NiZDRPZm41Uy11ODY1cEZ5M1R5VGx3SGhMQURkOHhaUTMyQk9ZdlBEOVJaV3Np?oc=5",
       "01/02|부상|Cooper Flagg (right arm bruise) ruled out vs. Rockets|해외|NBA.com|https://news.google.com/rss/articles/CBMif0FVX3lxTE9haUxoUkpYMzh3RHF0bU5MWnpfdzRrWldLdzdMMy1HcnNPYTdrc0prc3ExMmpZcDYxNTdxOWZaeWEtTGlXUUpCOXZrTkh5djExYUlPaTR0SWdtZ1FBSms5T2QxY1cxRXd2MWVCb2tzNExUbTJLVFJCcXhLWkVJeW8?oc=5",
+      "12/29|부상|'휴~' NBA 커리, 장기 부상 피했다…무릎 타박상 진단|국내|뉴스1|https://news.google.com/rss/articles/CBMiWkFVX3lxTE9IQzVWa3dtc1BETFgzRWpFUENPc2s2bU1PZFk3cW5pQXA2azdtdXYxbnJYNVM3ZzVRMUo4LXpvREhwRVNfQzJUN0l4LWRNSjVEUmUxSmxncFZmdw?oc=5",
       "12/31|부상|NBA Week 11 Injury Report: Cooper Flagg exits early with arm injury|해외|NBC Sports|https://news.google.com/rss/articles/CBMitwFBVV95cUxNNXlDU3FjajFfMmpxOVJnaU13eEs1ck0yUHp2ZEVuNGZ6a1JHU0ladGZEd2tucXZ1TzJHMWtjRlRuZmRQLXZnMm1lYVpCVHVBTi1ZZkZTSU9LV3ViWlBHWHg0Nmp4bkNCd2x3OUNkQndSU0oya295eWR1YjR3N1FUbzd3akE1ZDgzaWZ1SE9BUWJhUDdUQ0cwV0NtajRJZkxIdTNaRjNfS011bC1mTFpNMjFmZlJXS3c?oc=5",
-      "01/02|부상|Cooper Flagg Headlines 5 Mavericks Starters on Injury Report Against Rockets|해외|Sports Illustrated|https://news.google.com/rss/articles/CBMixgFBVV95cUxNb0hEYlBKWmtodjZtRkhIbUhoMzJlWWJQTXRsNkVZRzdaU2R4V1Z2UDJkOHZoSzB3aG9RallIX0NfclhkcjY0cEVxVnpsdG9wbnJfa3FaOXI5cFJVb2FEMVNPNmJYeVotT0c3QXQ1U05vSHpWc1g3WEJ6VkgzY0dwX3ZwWmFhTFhZbk9SeTVCUm5JckJCNmVvQk0wWWpLNkMtQThiLUdMa2c2YTVPQnVoVHRvVHFqS1lNQlhsZVNQUzJycTZuZVE?oc=5",
-      "01/02|부상|Dejounte Murray News: Off injury report for Saturday|해외|RotoWire|https://news.google.com/rss/articles/CBMipwFBVV95cUxOWDNwMUpyei16and0clNFTFpzNzF4cjIxNkpyOUs4NWthUlFqX1oyR1d0UzNjeFhydnIwa203M2FNOEFCTmpqc2JJN1ZMNmhlQWFxdjJOVDE5Y3NTSFlrdnd6N1pvcVE0U3lMbmM4UFVEWHYtZi1ZOHV0aUdtZ05tTklYRnlsWXNDNGZGU0J6am9UQ0RXMEoybWR0LXpJLUFNSkltV0lDaw?oc=5",
-      "01/02|부상|Raptors vs. Clippers Injury Report: Four Out for Ingram's Return to Toronto|해외|Yahoo Sports|https://news.google.com/rss/articles/CBMijwFBVV95cUxNOU1NNElnZ2JWZ3RaM1M0UmdUN2NobnFlclF0OV9KWmpueVZfVEVQenp3YnJadVdPeW43OXd0VWlka2c0QzEyaUlhQzhSUDVHeUxuZnJtLU8tbHRtbWJHRGl4SlNwNmJxc0tnWGcxMjJkMVJhRDBYSFpPZnhzbEZKRXZfTU5EQVRVSldTeUpKOA?oc=5",
       "01/02|계약|'NBA 콜업 가능할까?' 이현중, 5일부터 NBA 30개 구단과 협상 가능...10일 계약 따낼까|국내|조선일보|https://news.google.com/rss/articles/CBMihgFBVV95cUxQd2d6TTlRaXdDbnpNZUpmZVBhdTkxZWJNTkhuUXBnd3pqZm5aNjh1T3ZWM2JNWmhXOW1fbl9mV3VUaHFYZ0p6d1YzdHI5QWMxX29yWml3OFFENWNpcktMOHVTbnlPeDBNQUZLV082cV9KM0EwN1pGRlNISzZxal9fVVJ2UEo2dw?oc=5",
-      "01/02|계약|Nuggets' Kris Dunn suspended 1 game for 'forcibly' hitting Rudy Gobert in face|해외|ESPN|https://www.espn.com/nba/story/_/id/50942409/nuggets-kris-dunn-suspended-1-game-nba",
+      "01/02|계약|Rockets have fallen 'way below' standard, Durant says, as skid reaches four|해외|ESPN|https://www.espn.com/nba/story/_/id/50943205/durant-stresses-urgency-next-game-rockets-skid-hits-4",
       "01/02|계약|\"슈팅 그 이상의 능력을 갖췄다\" 美 매체도 주목한 이현중, NBA 입성 기회 찾아올까|국내|일간스포츠|https://news.google.com/rss/articles/CBMiW0FVX3lxTE5RZHIzRDU4R1ROd2JMS0pVMjI0NEQ0ZGM5TU0xODNzSjBTR0xPeTZQSlBrVzZwSDBYaFJZSk1yalJOVU81dnQ2YjZaeXN5Rng5NjVxMHBKeExFV0k?oc=5",
-      "01/02|계약|Fantasy adds, NBA bets to make for Friday: Bet Naji Marshall to score for Mavs|해외|ESPN|https://www.espn.com/fantasy/basketball/story/_/id/50935472/fantasy-basketball-tips-nba-betting-picks-today",
+      "01/02|계약|Nuggets' Kris Dunn suspended 1 game for 'forcibly' hitting Rudy Gobert in face|해외|ESPN|https://www.espn.com/nba/story/_/id/50942409/nuggets-kris-dunn-suspended-1-game-nba",
       "01/02|계약|경악! 무려 '16조6800억원' 스포츠 역사상 최고액 터졌다…트럼프 사위 동생+前 디즈니 회장, NBA 명문 레이커스 인수 최종 계약|국내|SPOTV NEWS|https://news.google.com/rss/articles/CBMicEFVX3lxTE5sT1NfOWlqYldjZHBsZ3RORlFmbHNjSjVmWWk0V3BvRlE0UzBnb3duWDE3Y215SlgwTWNUX3RrcjZTZmt6ZEVESVBBRm1zWWZpZnhlWF8yaEpjZXVfLTMwOERIaDFOOUEwcVBBbFRWLWQ?oc=5",
       "12/27|계약|Knicks sign Karl-Anthony Towns to 4-year contract extension|해외|NBA.com|https://news.google.com/rss/articles/CBMiaEFVX3lxTFBMWjhydTlrX01ZbGdYTDl4eG9RSldiM1pLdzhTSEdUdTZSYkNwMXU0T3RzcC1fSWVYSEtkUm5IZTRsQ2kyV1VDWU0tNzc3RzNqdWpHWUt0d0JJN0tyaEE2N2hmX05LbzFo?oc=5",
       "12/27|계약|NBA 문 두드리는 이현중…‘투웨이 계약’이냐, ‘10일 계약’이냐|국내|시사저널|https://news.google.com/rss/articles/CBMib0FVX3lxTFBnX3ZyT2ExM3h3NkZ0Mzk5ZkloVHI0WVZaa215OENwM2tXRmUycVNlaGxTbGJMRFJzUlpRd3VMdElGc2tmNVRfY2lNVVJMV1ZtNTRfZzkyZDF1UU9pYUdIdEdqOFBRQjFpYnJ5UEFYONIBc0FVX3lxTFBRaVktWktPWWlZek1VOWZ0THRDZTRTbmw5ZlVaVUY5ZnhVUmFmeXVucng2VXJxQ0pqMzN4d1V1WVlyYVQ3RkVSbDlyM0ZJN05MZmluTHRsR2RWWW1XWGtwSy1DMmozQzZSVDFlWHY5ZWhWZjQ?oc=5",
@@ -919,7 +921,7 @@
     ]
   },
   "live/standings": {
-    "at": "1월 2일 15:31 KST",
+    "at": "1월 2일 15:55 KST",
     "rows": [
       "BOS|26|8|21-3|5-0|14-2|12-6|0-0|0-0|10-0|W14",
       "PHI|23|12|17-8|4-1|11-6|12-6|0-0|0-0|5-5|W1",
@@ -954,8 +956,8 @@
     ]
   },
   "live/allstar": {
-    "at": "1월 2일 15:31 KST",
-    "date": "1월 2일 15:31 KST (스탯 기반 자동 집계)",
+    "at": "1월 2일 15:55 KST",
+    "date": "1월 2일 15:55 KST (스탯 기반 자동 집계)",
     "url": "",
     "east": [
       [
@@ -1063,7 +1065,7 @@
     ]
   },
   "live/draft": {
-    "at": "1월 2일 15:31 KST",
+    "at": "1월 2일 15:55 KST",
     "rows": [
       "Quentin Coleman|SG/PG|Illinois|6-4|180|1|18.9|24.9|8.5|5.5|0.0|3.4",
       "Tyran Stokes|SF|Kansas|6-8|230|1|19.7|21.5|11.1|3.1|0.8|1.6",
@@ -1123,7 +1125,7 @@
     "rows": []
   },
   "live/games": {
-    "at": "1월 2일 15:31 KST",
+    "at": "1월 2일 15:55 KST",
     "rows": [
       "2026-12-30T00:00:00Z|CHI|ATL|111|112|F|",
       "2026-12-30T00:00:00Z|ORL|CHA|79|102|F|",
