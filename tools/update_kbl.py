@@ -355,8 +355,20 @@ def _has_old_return_month(title, now):
     diff = (now.month - mo) % 12
     return 2 <= diff <= 10
 
-def update_inj_and_back(kbl_data, pool, roster_idx, now, max_days=30):
-    existing_inj = [x for x in (kbl_data.get('inj') or []) if isinstance(x, str)]
+def update_inj_and_back(kbl_data, pool, roster_idx, now, max_days=14):
+    existing_inj = []
+    for x in (kbl_data.get('inj') or []):
+        if not isinstance(x, str):
+            continue
+        parts = x.split('|')
+        desc = parts[3] if len(parts) > 3 else ''
+        d_tag = parts[4] if len(parts) > 4 else desc
+        age = _mmdd_days_ago(d_tag, now)
+        # 시즌 아웃·수술·장기 부상이 아닌데 21일 이상 지난 결장/부상 기록은 정리
+        if age is not None and age > 21 and not re.search(r'시즌\s*아웃|수술|장기|재활|아킬레스|십자인대', desc):
+            continue
+        existing_inj.append(x)
+
     existing_back = []
     pruned_back = 0
     for x in (kbl_data.get('back') or []):
@@ -371,7 +383,7 @@ def update_inj_and_back(kbl_data, pool, roster_idx, now, max_days=30):
         existing_back.append(x)
 
     inj_names = {x.split('|')[0].strip() for x in existing_inj}
-    back_names = {x.split('|')[0].strip() for x in existing_back}
+    back_map = {x.split('|')[0].strip(): x for x in existing_back}
     sorted_players = sorted(roster_idx.items(), key=lambda kv: -len(kv[0]))
     added_inj = 0
     added_back = 0
@@ -392,19 +404,34 @@ def update_inj_and_back(kbl_data, pool, roster_idx, now, max_days=30):
             and not _has_old_return_month(title, now)
         )
         if is_back:
-            if nm in back_names:
+            old_row = back_map.get(nm)
+            old_age = _mmdd_days_ago(old_row.split('|')[2], now) if old_row and old_row.count('|') >= 2 else 999
+            if old_row and art_age is not None and old_age is not None and art_age >= old_age:
                 continue
-            existing_back.insert(0, f'{nm}|{tc}|{d_str} 복귀|{outlet} 보도: {title[:50]}')
-            back_names.add(nm)
+            new_row = f'{nm}|{tc}|{d_str} 복귀|{outlet} 보도: {title[:50]}'
+            existing_back = [x for x in existing_back if x.split('|')[0].strip() != nm]
+            existing_back.insert(0, new_row)
+            back_map[nm] = new_row
             existing_inj = [x for x in existing_inj if x.split('|')[0].strip() != nm]
+            inj_names.discard(nm)
             added_back += 1
         elif re.search(r'부상|결장|이탈|수술|재활|아킬레스|인대|골절|감기|통증|진단', title) and not re.search(r'복귀\s*(?:후|이후)|복귀한', title) and not _has_old_return_month(title, now):
+            # 더 최신 부상·결장 보도가 나오면 기존 복귀 목록에서 제거 (배지 충돌 방지)
+            if nm in back_map:
+                old_back_age = _mmdd_days_ago(back_map[nm].split('|')[2], now)
+                if art_age is None or old_back_age is None or art_age <= old_back_age:
+                    existing_back = [x for x in existing_back if x.split('|')[0].strip() != nm]
+                    back_map.pop(nm, None)
             if nm in inj_names:
                 continue
             status = '결장' if '결장' in title else '부상 이탈'
             existing_inj.insert(0, f'{nm}|{tc}|{status}|{d_str} {outlet} 보도: {title[:50]}|{d_str}')
             inj_names.add(nm)
             added_inj += 1
+
+    # 현재 결장/부상 목록(inj)에 있는 선수는 복귀 목록(back)에서 제외
+    final_inj_names = {x.split('|')[0].strip() for x in existing_inj}
+    existing_back = [x for x in existing_back if x.split('|')[0].strip() not in final_inj_names]
 
     existing_back.sort(key=lambda x: (_mmdd_days_ago(x.split('|')[2] if x.count('|') >= 2 else '', now) or 999))
     kbl_data['inj'] = existing_inj[:40]
