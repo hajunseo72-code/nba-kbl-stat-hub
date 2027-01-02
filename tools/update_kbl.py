@@ -532,8 +532,9 @@ def update_inj_and_back(kbl_data, pool, roster_idx, now, max_days=14):
     kbl_data['injAt'] = f'{now.month}월 {now.day}일'
     if pruned_back:
         print(f'[INFO] Pruned {pruned_back} stale KBL return rows (> {max_days}d)')
+    added_back += detect_returns_from_box(kbl_data, now, max_days=max_days)   
     return added_inj, added_back
-   
+    
 def sync_kbl_players(data):
     """KBL 공식 API(/match/list + /match/{gmkey}/player-stat) 전 경기 합산으로 전 선수 평균 기록 생성."""
     import time
