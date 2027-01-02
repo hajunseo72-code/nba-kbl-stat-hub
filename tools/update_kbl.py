@@ -173,6 +173,8 @@ def sync_kbl_official_api(data, now, max_new_boxes=6):
     added_boxes = 0
 
     for g in items:
+        if g is items[0]:
+            print('[DEBUG] KBL match raw:', json.dumps(g, ensure_ascii=False)[:600])
         if not isinstance(g, dict):
             continue
         d_str = _norm_game_date(_pick(g, 'gameDate', 'gdate', 'matchDate', 'date', 'playDate'))
