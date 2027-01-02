@@ -1178,7 +1178,7 @@ window.GMmake = (LG) => {
    ],
    f.y > 1 ? f.op : '',
    '마지막 해 옵션',
- )}</div><label>계약금 (운영 자금 ${M1(g.club.cash)})<span><input type="range" id="ngb" min="0" max="${Math.max(0, Math.min(20, Math.floor(g.club.cash)))}" step="0.5" value="${f.b}"><output>${M1(f.b)}</output></span></label></div>
+ )}</div></div>
  <p class="ct" id="ngt">${negSum(tot, b, c)}</p><p class="nt">역할을 약속하면 15경기 동안 지켰는지 확인합니다. 주전은 평균 ${KBL ? 20 : 24}분, 로테이션은 ${KBL ? 11 : 13}분을 채우지 못하면 선수가 크게 실망합니다.</p>
  <div class="bs">${btn('ngo', '제안하기', 'go big')}${btn('nga', '요구 조건 받아들이기', 'gh1', N.ak > mx + 0.05 ? ' disabled' : '')}${btn('ngx', '나중에 하기', 'gh0')}</div>`
  }</div></dialog>`;
@@ -3535,17 +3535,12 @@ window.GMmake = (LG) => {
       }
       return;
     }
-    if (V.ng && /^ng[rvb]$/.test(t.id)) {
+    if (V.ng && /^ng[rv]$/.test(t.id)) {
       const f = V.ng.f,
         v = +t.value || 0;
-      if (t.id == 'ngb') {
-        f.b = v;
-        t.nextElementSibling.textContent = M1(v);
-      } else {
-        f.v = v * nU(g.P[V.ng.i]);
-        const o = $(t.id == 'ngr' ? '#ngv' : '#ngr');
-        o.value = v;
-      }
+      f.v = v * nU(g.P[V.ng.i]);
+      const o = $(t.id == 'ngr' ? '#ngv' : '#ngr');
+      o.value = v;
       negLive();
       return;
     }
