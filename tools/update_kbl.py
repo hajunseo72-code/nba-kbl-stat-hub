@@ -370,10 +370,13 @@ def detect_returns_from_box(kbl_data, now, max_days=14):
         return 0
     team_games = {t: [] for t in T_KO}
     for gk in sorted(box.keys()):
-        m = re.match(r'^(\d{4}-\d{2}-\d{2})([A-Z]+)([A-Z]+)$', gk)
+        m = re.match(r'^(\d{4}-\d{2}-\d{2})(.+)$', gk)
         if not m:
             continue
-        d_str, h, a = m.group(1), m.group(2), m.group(3)
+        d_str, rest = m.group(1), m.group(2)
+        h, a = next(((t1, rest[len(t1):]) for t1 in sorted(T_KO, key=len, reverse=True) if rest.startswith(t1) and rest[len(t1):] in T_KO), ('', ''))
+        if not h or not a:
+            continue
         b = box.get(gk) or {}
         rows = b.get('rows') or []
         played = {h: {}, a: {}}
