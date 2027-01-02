@@ -99,12 +99,14 @@ def _norm_game_date(raw):
 
 def _norm_game_time(raw):
     s = str(raw or '').strip()
-    m = re.match(r'^(\d{1,2}):?(\d{2})$', s.replace(':', ''))
-    if ':' in s:
-        m2 = re.match(r'^(\d{1,2}:\d{2})', s)
-        return m2.group(1) if m2 else ''
-    if m and len(s) in (3, 4):
+    m = re.search(r'(\d{1,2}):(\d{2})', s)
+    if m:
         return f'{int(m.group(1)):02d}:{m.group(2)}'
+    d = re.sub(r'\D', '', s)
+    if len(d) in (4, 6):
+        return f'{int(d[:2]):02d}:{d[2:4]}'
+    if len(d) == 3:
+        return f'{int(d[0]):02d}:{d[1:3]}'
     return ''
 
 def sync_kbl_official_api(data, now, max_new_boxes=6):
@@ -163,11 +165,13 @@ def sync_kbl_official_api(data, now, max_new_boxes=6):
         if not isinstance(g, dict):
             continue
         d_str = _norm_game_date(_pick(g, 'gameDate', 'gdate', 'matchDate', 'date', 'playDate'))
-        t_str = _norm_game_time(_pick(g, 'gameTime', 'gtime', 'startTime', 'time'))
+        t_str = _norm_game_time(_pick(g, 'gameTime', 'gtime', 'gmTime', 'startTime', 'matchTime', 'playTime', 'gameHour', 'time'))
         h_ab = map_kbl_team(_pick(g, 'tcodeH', 'homeTeamCode', 'homeCode'), _pick(g, 'tnameH', 'homeTeamName', 'homeName'))
         a_ab = map_kbl_team(_pick(g, 'tcodeA', 'awayTeamCode', 'awayCode'), _pick(g, 'tnameA', 'awayTeamName', 'awayName'))
         if not d_str or not h_ab or not a_ab:
             continue
+        if not t_str and f'{d_str}{h_ab}{a_ab}' in games_map:
+            t_str = games_map[f'{d_str}{h_ab}{a_ab}'].split('|')[1]
 
         hs = _pick(g, 'scoreH', 'homeScore', 'hScore', 'homePoint', default='')
         as_ = _pick(g, 'scoreA', 'awayScore', 'aScore', 'awayPoint', default='')
