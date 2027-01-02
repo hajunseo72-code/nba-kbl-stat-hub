@@ -1457,8 +1457,27 @@
         g.ln.sl = Array.from({ length: SLN }, (_, k) => [...(a[Math.floor((k * a.length) / SLN)] || [])]);
       return g.ln.sl;
     }
-    function autoSlots(g) {
-      const a = autoPlan(g, g.me),
+    function autoSlots(g, plan) {
+      const ok = (i) => g.P[i]?.t == g.me && healthy(g, g.P[i]),
+        useCustom =
+          plan && plan.st?.length && plan.mn && Object.keys(plan.mn).length >= 5
+            ? plan
+            : !g.ln.auto && g.ln.st?.length && g.ln.mn && Object.keys(g.ln.mn).length >= 5
+              ? { st: g.ln.st, mn: g.ln.mn }
+              : null,
+        au = autoPlan(g, g.me),
+        a = useCustom
+          ? (() => {
+              const mn = {};
+              for (const i in useCustom.mn) if (ok(i) && useCustom.mn[i] > 0) mn[i] = useCustom.mn[i];
+              let st = useCustom.st.filter(ok);
+              for (const i of [...au.st, ...Object.keys(au.mn)])
+                if (st.length < 5 && !st.includes(i) && ok(i) && !(KBL && g.P[i].fx && fxN(st.map((x) => g.P[x])) >= 1))
+                  st.push(i);
+              for (const i of st) mn[i] ??= 20;
+              return Object.keys(mn).length >= 5 && st.length == 5 ? { st, mn: norm240(mn) } : au;
+            })()
+          : au,
         P = g.P,
         K = Object.keys(a.mn),
         big = (i) => isBig(P[i]),

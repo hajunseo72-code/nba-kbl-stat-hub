@@ -2885,13 +2885,18 @@ window.GMmake = (LG) => {
       m[V.sw] = m[i] || 12;
       m[i] = a;
       g.ln.mn = C.norm240(m);
+      g.ln.sl = C.autoSlots(g, { st: g.ln.st, mn: g.ln.mn });
       V.sw = '';
     },
     auto(v) {
       g.ln.slot = v == '2';
-      if (g.ln.slot) g.ln.sl ??= C.autoSlots(g);
       g.ln.auto = v == '1';
-      if (g.ln.auto) C.autoLine(g);
+      if (g.ln.auto) {
+        C.autoLine(g);
+        g.ln.sl = C.autoSlots(g, { st: g.ln.st, mn: g.ln.mn });
+      } else if (g.ln.slot) {
+        g.ln.sl ??= C.autoSlots(g);
+      }
       V.sw = '';
     },
     qt(v) {
@@ -3575,6 +3580,7 @@ window.GMmake = (LG) => {
         }
       }
       g.ln.mn = m;
+      g.ln.sl = C.autoSlots(g, { st: g.ln.st, mn: m });
       save();
       render();
     } else if (d.ind != null) {
