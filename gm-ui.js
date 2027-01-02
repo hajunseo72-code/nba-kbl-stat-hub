@@ -311,7 +311,7 @@ window.GMmake = (LG) => {
     else location.hash = h;
   };
   function show(t) {
-    tab = TABS.some((x) => x[0] == t) ? t : 'home';
+    tab = t == 'ranking' ? 'ranking' : TABS.some((x) => x[0] == t) ? t : 'home';
     render();
   }
   function render() {
@@ -325,9 +325,11 @@ window.GMmake = (LG) => {
       return;
     }
     root.innerHTML = !g
-      ? startV()
+      ? tab == 'ranking'
+        ? `<div class="wrap gb" id="gmb"><div class="rkhead"><div><h2>${LN} 감독 순위표</h2><p class="nt">은퇴한 감독들의 최종 기록 순위입니다. 1·2·3위는 시상대에 오르고, 은퇴하면 자동으로 반영됩니다.</p></div>${btn('gohome', '감독 모드로 돌아가기', 'go')}</div>${rankList(50)}</div>`
+        : startV()
       : head() +
-        `<div class="wrap gb" id="gmb">${g.ret ? retV() : g.fired ? firedV() : V.box ? boxV(V.box) : { home, squad, tactics, market, training, league, club }[tab]()}</div>` +
+        `<div class="wrap gb" id="gmb">${g.ret ? retV() : g.fired ? firedV() : V.box ? boxV(V.box) : tab == 'ranking' ? rankV() : { home, squad, tactics, market, training, league, club }[tab]()}</div>` +
         (V.ng ? negV() : V.p ? playerV() : V.ap ? apV() : '');
     const dt = V.ng && root.querySelector('.ngd');
     for (const [n, x, y] of sc) {
@@ -3027,6 +3029,12 @@ window.GMmake = (LG) => {
       }
       delete g.ret;
       save(1);
+    },
+    gohome() {
+      tab = 'home';
+      location.hash = HB;
+      render();
+      return 1;
     },
     ro(u) {
       V.ro = V.ro == u ? '' : u;
