@@ -82,43 +82,10 @@
         }
       })
       .catch(() => {});
-}
-  function pullEspnLive() {
-    if (!isHttp || !origFetch || document.hidden) return;
-    const AM = {GS:"GSW",NO:"NOP",NY:"NYK",SA:"SAS",UTAH:"UTA",WSH:"WAS"};
-    const ab = c => AM[c] || c;
-    origFetch("https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard", { cache: "no-store" })
-      .then(r => r.ok ? r.json() : null)
-      .then(d => {
-        const evs = d && d.events;
-        if (!Array.isArray(evs) || !evs.length) return;
-        const rows = [];
-        for (const ev of evs) {
-          const comp = ev.competitions && ev.competitions[0];
-          if (!comp) continue;
-          const cs = comp.competitors || [];
-          const h = cs.find(c => c.homeAway === "home");
-          const a = cs.find(c => c.homeAway === "away");
-          if (!h || !a) continue;
-          const st = (comp.status && comp.status.type) || {};
-          const f = st.completed ? "F" : st.state === "in" ? "L" : st.name === "STATUS_POSTPONED" ? "P" : "";
-          const note = f === "L" ? (st.shortDetail || "") : "";
-          rows.push([ev.date || "", ab(a.team.abbreviation), ab(h.team.abbreviation), +(a.score || 0), +(h.score || 0), f, note].join("|"));
-        }
-        if (rows.length) {
-          const prev = mem.get("live/games") || {};
-          mem.set("live/games", { at: prev.at || "실시간", rows });
-          try { notify("live/games"); } catch (e) {}
-        }
-      })
-      .catch(() => {});
   }
   if (isHttp && origFetch) {
     pullLiveBundle();
-    pullEspnLive();
-    setInterval(() => { if (!document.hidden) pullLiveBundle(); }, 300000);
-    setInterval(pullEspnLive, 60000);
-    document.addEventListener("visibilitychange", () => { if (!document.hidden) pullEspnLive(); });
+    setInterval(pullLiveBundle, 120000);
   }
 
   function saveKey(p, v) {
@@ -455,7 +422,7 @@ header p{margin:0;font-size:14px;color:#d5bfa8;padding-block:4px 10px}
 </style>
 <header><div class="wrap">
 <h1 class="br"><a href="#home" id="br-n" aria-current="true">NBA 스탯 허브</a><a href="#kbl" id="br-k">KBL 스탯 허브</a></h1>
-<nav aria-label="KBL 메뉴" id="knav"><a href="#kbl" id="nav-kh">홈</a><a href="#kbl-community" id="nav-km">커뮤니티</a><a href="#kbl-games" id="nav-ks">경기·순위</a><a href="#kbl-issue" id="nav-kl">스탯</a><a href="#kbl-players" id="nav-kt">팀·선수</a><a href="#kbl-draft" id="nav-kd">드래프트·올스타</a></nav><nav aria-label="메뉴" id="nnav"><a href="#home" id="nav-h">홈</a><a href="#community" id="nav-m">커뮤니티</a><a href="#standings" id="nav-s">경기·순위</a><a href="#leaders-focus" id="nav-l">스탯</a><a href="#teams" id="nav-t">팀·선수</a><a href="#draft" id="nav-d">드래프트·올스타</a></nav>
+<nav aria-label="KBL 메뉴" id="knav"><a href="#kbl" id="nav-kh">홈</a><a href="#kbl-community" id="nav-km">커뮤니티</a><a href="#kbl-games" id="nav-ks">경기·순위</a><a href="#kbl-issue" id="nav-kl">스탯</a><a href="#kbl-players" id="nav-kt">팀·선수</a><a href="#kbl-gm" id="nav-kz">감독 모드</a><a href="#kbl-draft" id="nav-kd">드래프트·올스타</a></nav><nav aria-label="메뉴" id="nnav"><a href="#home" id="nav-h">홈</a><a href="#community" id="nav-m">커뮤니티</a><a href="#standings" id="nav-s">경기·순위</a><a href="#leaders-focus" id="nav-l">스탯</a><a href="#teams" id="nav-t">팀·선수</a><a href="#gm" id="nav-z">감독 모드</a><a href="#draft" id="nav-d">드래프트·올스타</a></nav>
 <p id="asof" role="status">2026-27 정규시즌, 12월 28일 경기 결과 반영</p><p id="kasof">2026-27 KBL 정규시즌</p><button type="button" id="hub-mgr-btn" aria-haspopup="dialog" aria-controls="hub-mgr-ov">⚙ 데이터·업데이트</button>
 </div><nav class="dd" id="dd" aria-label="세부 메뉴" hidden></nav></header>
 <style>.skb{background:#241a12;color:#fff}body.kb .skb{background:#13265c}.skb .wrap{display:flex;align-items:center;gap:6px 14px;padding-block:6px}.skb strong{font-size:14px;white-space:nowrap}.skb div div{display:flex;gap:8px;overflow-x:auto;padding:4px}
@@ -504,6 +471,8 @@ body.skin .tile:not(.fav){background:color-mix(in srgb,var(--hd) 55%,#0b0b0e)}
 </style>
 <div class="wrap"><div class="top"><strong>지금 경기 중</strong><span id="lat"></span><span>점수는 하루 한 번 밤에 갱신합니다</span></div><div class="lg" id="lgs" tabindex="0" role="region" aria-label="진행 중 경기 점수"></div></div>
 </div>
+<section id="v-z" hidden><div id="gmr"></div></section>
+<section id="v-kz" hidden><div id="gmk"></div></section>
 <section id="v-h" hidden>
 <style>
 .hb{background:var(--wood);position:relative;overflow:hidden}
@@ -822,62 +791,6 @@ header{position:relative}header .wrap>nav a[aria-haspopup]::after{content:'';wid
 #tcv{display:block;width:100%;max-width:760px;height:auto;border-radius:12px;margin-top:16px}
 .tx1{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;margin:0 0 12px}.tx1>div{border-top:5px solid var(--c);background:var(--soft);border-radius:0 0 10px 10px;padding:10px 13px;line-height:1.45}.tx1 strong{display:block;margin-bottom:3px}.tx1 span{display:flex;justify-content:space-between;gap:10px;font-size:15px}.tx1 span em{font:500 16px/1.4 var(--num);white-space:nowrap}
 #d-rul .kv{max-width:78ch}.rul{max-width:78ch}.rul dt{font-weight:700;margin-top:16px}.rul dd{margin:3px 0 0;line-height:1.65}
-  /* ===== 커뮤니티 가독성 + 댓글형 레이아웃 ===== */
-#v-m .ff{display:grid;gap:12px;background:#f8f9fb;border:1px solid #e5e7eb;border-radius:12px;padding:18px;margin:14px 0 26px;text-align:left}
-#v-m .ff .r2{display:grid;gap:12px;grid-template-columns:1fr}
-@media(min-width:640px){#v-m .ff .r2{grid-template-columns:190px minmax(0,1fr)}}
-#v-m .ff label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#374151;text-align:left}
-#v-m .ff input,#v-m .ff textarea{display:block;width:100%;box-sizing:border-box;margin:0;border:1px solid #d1d5db;border-radius:8px;background:#fff;color:#111827;font:400 15px/1.5 "IBM Plex Sans KR",sans-serif;padding:10px 12px;min-height:44px}
-#v-m .ff input:focus,#v-m .ff textarea:focus{outline:none;border-color:#111827}
-#v-m .ff textarea{min-height:92px;resize:vertical}
-#v-m .ff button[type=submit],#v-m .ff .go2{justify-self:end;min-height:40px;padding:0 20px;border-radius:8px;font-size:14px;font-weight:700}
-
-#v-m #mbar{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;border-bottom:1px solid #e5e7eb;padding-bottom:0;margin:8px 0 0}
-#v-m #mlh{margin:0 0 12px;font-size:18px;font-weight:700;color:#111827}
-#v-m #msort{display:flex;gap:18px;background:none;border:0;padding:0;box-shadow:none}
-#v-m #msort button{background:none;border:0;border-bottom:2px solid transparent;border-radius:0;padding:8px 2px 12px;margin:0 0 -1px;font:500 15px/1.2 "IBM Plex Sans KR",sans-serif;color:#6b7280;cursor:pointer;min-height:0;box-shadow:none}
-#v-m #msort button[aria-pressed=true]{color:#111827;font-weight:700;border-bottom-color:#111827}
-
-#v-m .po1{list-style:none;margin:0;padding:0;display:block;background:#fff}
-#v-m .po1>.pt-empty{padding:36px 12px;text-align:center;color:#6b7280;font-size:14px;border-bottom:1px solid #e5e7eb}
-#v-m .po1>.pt{position:static;overflow:visible;display:block;min-height:0;background:#fff;color:#111827;text-align:left;font-weight:400;border:0;border-bottom:1px solid #e5e7eb;border-radius:0;padding:20px 4px;transform:none;box-shadow:none}
-#v-m .po1>.pt:hover,#v-m .po1>.pt:focus-visible{background:#fff;border-color:#e5e7eb;transform:none}
-
-#v-m .pt-hd{display:flex;align-items:center;gap:10px;margin-bottom:12px}
-#v-m .pt-hd .av{flex:none;width:36px;height:36px;border-radius:50%;background:#f3f4f6;border:1px solid #e5e7eb;display:flex;align-items:center;justify-content:center}
-#v-m .pt-meta{min-width:0;line-height:1.3}
-#v-m .pt-nick{font-size:14px;font-weight:700;color:#111827}
-#v-m .pt .by{font-size:12px;color:#6b7280;margin-top:2px}
-
-#v-m .pt-body h4{margin:0 0 6px;font-size:15px;font-weight:700;line-height:1.5;color:#111827;overflow-wrap:anywhere}
-#v-m .pt-body .best{display:inline-block;margin-right:6px;padding:1px 6px;border:1px solid #00dc64;border-radius:999px;background:#f0fdf4;color:#059669;font-size:11px;font-weight:700;line-height:1.4;vertical-align:middle}
-#v-m .pt-body .bd1{margin:0 0 12px;font-size:14px;line-height:1.6;color:#262b33;font-weight:400;white-space:pre-wrap;overflow-wrap:anywhere}
-#v-m .pt .lk{color:#111827;background:#f9fafb;border-color:#e5e7eb;margin:0 0 12px}
-#v-m .pt .lk small{color:#6b7280}
-
-#v-m .ac{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px}
-#v-m .ac-l,#v-m .ac-r{display:flex;align-items:center;gap:6px}
-#v-m .ac button{min-height:30px;padding:0 10px;border:1px solid #d1d5db;border-radius:4px;background:#fff;color:#374151;font:500 13px/1 "IBM Plex Sans KR",sans-serif;cursor:pointer}
-#v-m .ac button:hover{background:#f3f4f6}
-#v-m .ac button[aria-pressed=true]{border-color:#059669;background:#ecfdf5;color:#047857;font-weight:700}
-#v-m .ac .ac-del{border-color:#e5e7eb;color:#6b7280}
-#v-m .ac .ac-del:hover{color:#b91c1c;border-color:#fca5a5;background:#fef2f2}
-
-#v-m .cs{list-style:none;margin:14px 0 0;padding:10px 14px;background:#f8f9fb;border:1px solid #eef0f3;border-radius:8px}
-#v-m .cs li{border-top:1px solid #e5e7eb;padding:9px 0;font-size:14px;color:#1f2937;line-height:1.5;overflow-wrap:anywhere;white-space:pre-wrap}
-#v-m .cs li:first-child{border-top:0}
-#v-m .cs small{color:#6b7280;font-size:12px;display:block;margin-bottom:2px}
-#v-m .cs button{border:0;background:none;color:#6b7280;text-decoration:underline;cursor:pointer;min-height:24px;font-size:12px;padding:0 4px}
-#v-m .cf{display:flex;gap:8px;margin-top:10px}
-#v-m .cf input{flex:1;min-width:0;min-height:40px;border:1px solid #d1d5db;border-radius:6px;padding:0 12px;background:#fff;color:#111827;font:400 14px "IBM Plex Sans KR",sans-serif}
-#v-m .po1>.pt{display:block!important;justify-items:stretch!important;align-content:start!important;text-align:left!important;cursor:default!important;width:100%;box-sizing:border-box}
-#v-m .pt-hd{justify-content:flex-start;width:100%}
-#v-m .pt-body{width:100%;text-align:left}
-#v-m .ac{width:100%;justify-content:space-between}
-#v-m .img-prev{display:flex;align-items:flex-start;gap:10px;padding:10px;border:1px solid #e5e7eb;border-radius:8px;background:#fff}
-#v-m .img-prev img{max-width:260px;max-height:180px;border-radius:6px;border:1px solid #e5e7eb}
-#v-m .img-prev button{min-height:30px;padding:0 10px;border:1px solid #d1d5db;border-radius:6px;background:#fff;color:#374151;font-size:12px;cursor:pointer}
-#v-m .pt-img{display:block;max-width:100%;max-height:420px;border-radius:8px;border:1px solid #e5e7eb;margin:0 0 12px}
 </style>
 <div class="wrap"><div class="kh"><div><h2 id="mt"></h2><p id="md"></p></div></div>
 <div id="mnews" hidden></div><div id="mtrade"></div><div id="mform"></div>
@@ -1764,9 +1677,9 @@ let __vHash=null;const _curH=()=>__vHash!==null?__vHash:location.hash;
 function route(top,fh){if(fh!==undefined)__vHash=fh;if(kRoute(top))return;
  const h=_curH().slice(1),m=h.match(/^team-(\w{3})$/);
  if(m&&T[m[1].toUpperCase()])D.team=m[1].toUpperCase();
- const ym=h.match(/^myteam(?:-(\w{3}))?$/),km=h.match(/^cap(?:-(\w{3}))?$/),mm=h.match(/^community(?:-(headlines|features|trade|highlight|news|talk))?$/),sm=h.match(/^standings(?:-(east|west|playoffs))?$/),lm=h.match(/^leaders-([a-z]+)-(0|3|5|10)$/),pm=h.match(/^player-([a-z0-9-]+)$/),cm=h.match(/^compare(?:-([a-z0-9.-]+))?$/),dm=h.match(/^draft(?:-(odds|mock|board))?$/),v=h=='leaders-focus'?'u':h=='myplayers'?'w':ym?'y':km?'k':mm?'m':sm?'s':h=='leaders-team'?'l':pm?'f':cm?'c':dm?'d':h=='allstar'?'a':m||h=='teams'?'t':h=='players'?'p':h=='games'?'g':h=='leaders'||lm?'l':/^game-\d{8}-\w{3}-\w{3}$/.test(h)?'b':h=='standings'?'s':'h';if(lm&&top!==undefined){D.lw='p';D.lk=lm[1];D.lr=+lm[2];D.ln=30}if(ym)D.my=(ym[1]||'').toUpperCase();if(km?.[1]&&T[km[1].toUpperCase()])D.team=km[1].toUpperCase();if(mm?.[1])D.ch=mm[1];if(sm?.[1])D.st=sm[1];if(h=='leaders-team'&&top!==undefined)D.lw='t';if(dm?.[1])D.dt=dm[1];if(pm)D.pl=pm[1];if(cm?.[1])D.cp=[...new Set(cm[1].split('.'))].filter(Boolean).slice(0,4);if(v=='b')D.game=h.slice(5).toUpperCase();
- for(const k of'hsgtpblfcdakmywu')$('v-'+k).hidden=k!=v;livebar();subnav(v);for(const k of'hmsltd'){k==({g:'s',b:'s',y:'t',w:'t',k:'t',p:'t',f:'t',c:'t',a:'d',u:'l'}[v]||v)?$('nav-'+k).setAttribute('aria-current','page'):$('nav-'+k).removeAttribute('aria-current')}
- ({h:home,u:focusV,f:profile,c:compare,d:draft,a:allstar,y:myteam,w:myplayers,k:capView,m:community,s:standings,g:games,b:boxView,l:leaders,t:team,p:players})[v]();const nv=$('nnav'),na=nv.querySelector('[aria-current]');if(na)nv.scrollLeft=na.offsetLeft-nv.offsetLeft-(nv.clientWidth-na.offsetWidth)/2;if(top===true)scrollTo(0,0)}
+ const ym=h.match(/^myteam(?:-(\w{3}))?$/),km=h.match(/^cap(?:-(\w{3}))?$/),mm=h.match(/^community(?:-(headlines|features|trade|highlight|news|talk))?$/),sm=h.match(/^standings(?:-(east|west|playoffs))?$/),lm=h.match(/^leaders-([a-z]+)-(0|3|5|10)$/),pm=h.match(/^player-([a-z0-9-]+)$/),cm=h.match(/^compare(?:-([a-z0-9.-]+))?$/),zm=h.match(/^gm(?:-(\w+))?$/),dm=h.match(/^draft(?:-(odds|mock|board))?$/),v=zm?'z':h=='leaders-focus'?'u':h=='myplayers'?'w':ym?'y':km?'k':mm?'m':sm?'s':h=='leaders-team'?'l':pm?'f':cm?'c':dm?'d':h=='allstar'?'a':m||h=='teams'?'t':h=='players'?'p':h=='games'?'g':h=='leaders'||lm?'l':/^game-\d{8}-\w{3}-\w{3}$/.test(h)?'b':h=='standings'?'s':'h';if(lm&&top!==undefined){D.lw='p';D.lk=lm[1];D.lr=+lm[2];D.ln=30}if(ym)D.my=(ym[1]||'').toUpperCase();if(km?.[1]&&T[km[1].toUpperCase()])D.team=km[1].toUpperCase();if(mm?.[1])D.ch=mm[1];if(sm?.[1])D.st=sm[1];if(h=='leaders-team'&&top!==undefined)D.lw='t';if(dm?.[1])D.dt=dm[1];if(pm)D.pl=pm[1];if(cm?.[1])D.cp=[...new Set(cm[1].split('.'))].filter(Boolean).slice(0,4);if(v=='b')D.game=h.slice(5).toUpperCase();
+ for(const k of'hsgtpblfcdakmywuz')$('v-'+k).hidden=k!=v;if(v!='z')window.GMui?.hide?.();livebar();subnav(v);for(const k of'hmsltdz'){k==({g:'s',b:'s',y:'t',w:'t',k:'t',p:'t',f:'t',c:'t',a:'d',u:'l'}[v]||v)?$('nav-'+k).setAttribute('aria-current','page'):$('nav-'+k).removeAttribute('aria-current')}
+ ({h:home,u:focusV,f:profile,c:compare,d:draft,a:allstar,y:myteam,w:myplayers,k:capView,m:community,s:standings,g:games,b:boxView,l:leaders,t:team,p:players,z:()=>gmView(zm?.[1]||'')})[v]();const nv=$('nnav'),na=nv.querySelector('[aria-current]');if(na)nv.scrollLeft=na.offsetLeft-nv.offsetLeft-(nv.clientWidth-na.offsetWidth)/2;if(top===true)scrollTo(0,0)}
 function start(d){
  Object.assign(D,d);
  $('ft').innerHTML='<option value="">전체</option>'+Object.values(T).sort((a,b)=>a.full.localeCompare(b.full,'ko')).map(t=>`<option value="${t.id}">${t.full}</option>`).join('')+'<option value="-">소속 없음</option>';
@@ -2080,7 +1993,7 @@ function hLineN(t){let b=STR.get(t);if(!b){if(!csvBox.size){loadCsv().then(()=>{
 function hLineK(t){const my=KG.filter(g=>g.f&&(g.h==t||g.a==t)).slice(-8).reverse();let b=null;
  for(const g of my){const X=KBX.get(g.k);if(!X&&KDB&&!kTry.has(g.d)){kTry.add(g.d);KDB.doc('live/kbl_box_'+g.d.replaceAll('-','')).onSnapshot(s=>{if(s.exists){kBxSet(s.data());kDraw()}},()=>{})}
   if(b||!X)continue;const s=Array.isArray(X.st?.[t])&&X.st[t].length==5?X.st[t]:X.src=='r'?X.rows.map(kBL).filter(r=>r.t==t).slice(0,5).map(r=>r.n):null;if(s)b={g,n:s}}
- const out=n=>KIN.some(r=>r[0]==n&&r[1]==t),inR=n=>!KRM.size||KRM.has(n+'~'+t),isF=n=>/^외국/.test(KRM.get(n+'~'+t)?.ty||''),mn=x=>{const[a,c]=String(x.min).split(':');return+a+(+c||0)/60},A=KP.filter(p=>p.t==t&&inR(p.n)&&!out(p.n)).sort((x,y)=>mn(y)-mn(x)),L0=(b?b.n:A.slice(0,8).map(p=>p.n)).filter(n=>inR(n)&&!out(n)),L=[];let fc=0;for(const n of L0){if(L.length>=5)break;if(isF(n)&&fc>=1)continue;if(isF(n))fc++;L.push(n)}const gone=b?b.n.filter(n=>out(n)||!inR(n)):[],nw=[];for(const p of A){if(L.length+nw.length>=5)break;if(L.includes(p.n)||nw.includes(p.n))continue;if(isF(p.n)&&fc>=1)continue;if(isF(p.n))fc++;nw.push(p.n)}
+ const out=n=>KIN.some(r=>r[0]==n&&r[1]==t),mn=x=>{const[a,c]=String(x.min).split(':');return+a+(+c||0)/60},A=KP.filter(p=>p.t==t&&!out(p.n)).sort((x,y)=>mn(y)-mn(x)),L=(b?b.n:A.slice(0,5).map(p=>p.n)).filter(n=>!out(n)),gone=b?b.n.filter(out):[],nw=A.filter(p=>!L.includes(p.n)).slice(0,5-L.length).map(p=>p.n);
  const row=(n,tag)=>{const id=n+'~'+t,p=KP.find(p=>p.id==id),r=KRM.get(id);return`<li>${kJer(id,46)}<span><a href="${kHr(id)}">${esc(n)}</a>${tag?`<i class="mht">${tag}</i>`:''}<small>${r?.pos?esc(r.pos)+', ':''}${p?`${p.pts.toFixed(1)}득점 ${p.reb.toFixed(1)}리바운드 ${p.ast.toFixed(1)}어시스트`:'시즌 평균 미집계'}</small></span></li>`};
  return`<ol class="lnp">${L.map(n=>row(n)).join('')}${nw.map(n=>row(n,b?'대신 나올 후보':'')).join('')}</ol><p class="mhs">${b?`${wdK(b.g.d)} ${KT[hOp(b.g,t)].n}전 선발 기준입니다.${gone.length?` 그 경기 선발이던 ${gone.join(', ')} 선수는 결장 중이라, 출전 시간이 가장 많은 후보 선수를 넣었습니다.`:''}`:'최근 경기의 선발 명단을 아직 확인하지 못해, 부상 선수를 빼고 시즌 평균 출전 시간이 가장 많은 5명을 보여 줍니다.'} 다음 경기의 공식 라인업이 아니라 예상입니다.</p>`}
 function hInj(A,t){
@@ -2091,8 +2004,8 @@ function hStand(A,t){const Z=A.kb?kStand():S.filter(x=>T[x.id].conf==T[t].conf),
  return Z.slice(s,s+5).map((x,j)=>{const d=((x.w-me.w)+(me.l-x.l))/2,cut=x.rk==6&&j<4?' cut':'';return`<li class="${x.id==t?'me':''}${cut}"><b>${x.rk}</b>${A.bd(x.id)}<a href="${A.lk(x.id)}">${A.nm(x.id)}</a><span>${x.w}승 ${x.l}패</span><em>${x.id==t?'내 팀':d?Math.abs(d)+'경기 '+(d>0?'위':'아래'):'같은 승차'}</em></li>`}).join('')}
 function hLead(A,t){const R=A.kb?[['pts','득점'],['reb','리바운드'],['ast','어시스트'],['stl','스틸'],['blk','블록']].map(([k,l])=>{const p=KP.filter(p=>p.t==t).sort((a,b)=>b[k]-a[k])[0];return p&&[l,p[k].toFixed(1),p.n,kHr(p.id),kJer(p.id,40)]}):(()=>{if(!SP||!ST)return[];const L=totals().p.filter(x=>x.t==t),m=Math.max(...L.map(x=>x.gp));return['pts','reb','ast','stl','blk'].map(k=>{const c=PC.find(c=>c[0]==k),p=L.filter(x=>x.gp>=m*.4).sort((a,b)=>c[2](b)-c[2](a))[0];return p&&[c[1],f1(c[2](p)),PN.get(nk(p.n))||p.n,plink(p.n,t),nJ2(p.n,t,40)]})})();
  return R.filter(Boolean).map(([l,v,n,h,j])=>`<li>${j}<span><small>${l}</small><a href="${h}">${esc(n)}</a></span><strong>${v}</strong></li>`).join('')}
-function hNews(A,t){const m=A.M[t],EN={ATL:["hawks","atlanta","애틀","호크스"],BOS:["celtics","boston","보셀","셀틱스"],BKN:["nets","brooklyn","브룩","네츠"],CHA:["hornets","charlotte","샬럿","호네츠","호넷츠"],CHI:["bulls","chicago","시카고","불스"],CLE:["cavaliers","cavs","cleveland","클블","캐벌","캐벌리어스","카발리어스"],DAL:["mavericks","mavs","dallas","댈러스","매브스","매버릭스"],DEN:["nuggets","denver","덴버","너겟츠","너기츠"],DET:["pistons","detroit","디트","피스톤스","피스톤즈"],GSW:["warriors","golden state","골스","워리어스"],HOU:["rockets","houston","휴스턴","로케츠","로켓츠"],IND:["pacers","indiana","인디","페이서스"],LAC:["clippers","클립","클리퍼스"],LAL:["lakers","레커","레이커스"],MEM:["grizzlies","memphis","멤피","그리즐리스","그리즈"],MIA:["heat","miami","마이애미","히트"],MIL:["bucks","milwaukee","밀웍","밀워키","벅스"],MIN:["timberwolves","wolves","minnesota","미네","울브스","팀버울브스"],NOP:["pelicans","new orleans","뉴올","펠리컨스","펠스"],NYK:["knicks","new york","뉴욕","닉스"],OKC:["thunder","oklahoma city","오클","썬더","선더"],ORL:["magic","orlando","올랜","매직"],PHI:["76ers","sixers","philadelphia","필라","식서스","세븐티식서스"],PHX:["suns","phoenix","피닉","피닉스","선즈","썬즈"],POR:["trail blazers","blazers","portland","포틀","블레이저스"],SAC:["kings","sacramento","새크","킹스"],SAS:["spurs","san antonio","샌안","스퍼스"],TOR:["raptors","toronto","토론토","랩터스","랩터즈"],UTA:["jazz","utah","유타","재즈"],WAS:["wizards","washington","워싱턴","위저즈","위저드"]},W=new Set((A.kb?[m.n,KAB[t]]:[m.nick,m.full.slice(0,-m.nick.length).trim(),...(EN[t]||[])]).filter(x=>x&&x!="LA"&&!x.startsWith("LA ")).map(x=>x.toLowerCase()));
- return(A.kb?KNW:NEWS?.rows||[]).map(r=>r.split("|")).filter(r=>/^https?:\/\//.test(r[5])&&([...W].some(w=>r[2].toLowerCase().includes(w))||A.kb&&KP.some(p=>p.t==t&&r[2].includes(p.n))&&!Object.values(KT).some(k=>r[2].includes(k.n)||r[2].includes(KAB[k.id])))).slice(0,5).map(r=>`<li><a href="${esc(r.slice(5).join("|"))}" target="_blank" rel="noopener">${esc(r[2])}</a><small>${esc(r[1])}, ${esc(r[3])}, ${esc(r[0].replace("/","월 "))}일</small></li>`).join("")}
+function hNews(A,t){const m=A.M[t],W=new Set(A.kb?[m.n,KAB[t]]:[m.nick,m.full.slice(0,-m.nick.length).trim()].filter(x=>x&&x!='LA'&&!x.startsWith('LA ')));
+ return(A.kb?KNW:NEWS?.rows||[]).map(r=>r.split('|')).filter(r=>/^https?:\/\//.test(r[5])&&([...W].some(w=>r[2].includes(w))||A.kb&&KP.some(p=>p.t==t&&r[2].includes(p.n))&&!Object.values(KT).some(k=>r[2].includes(k.n)||r[2].includes(KAB[k.id])))).slice(0,5).map(r=>`<li><a href="${esc(r.slice(5).join('|'))}" target="_blank" rel="noopener">${esc(r[2])}</a><small>${esc(r[1])}, ${esc(r[3])}, ${esc(r[0].replace('/','월 '))}일</small></li>`).join('')}
 function hPick(kb){const M=kb?KT:T,F=kb?FAV.kt:FAV.t,bt=t=>`<button type="button" class="pt${F.includes(t.id)?' on':''}" data-hp="${kb?1:0}:${t.id}" style="--c:${t.c}"><span>${kb?t.full:`<small>${t.full.slice(0,-t.nick.length).trim()}</small>${t.nick}`}</span></button>`,L=Object.values(M);
  return`<div class="pkh"><div class="wrap"><p class="pkl">${kb?'2026-27 KBL':'2026-27 NBA'}</p><h2>${F.length?'추가할 팀을 골라 주세요':'어느 팀을 응원하세요?'}</h2><p>고른 팀의 경기, 경우의 수, 부상, 선발 라인업으로 홈이 바뀌고 화면 색도 팀에 맞춰집니다. 언제든 바꾸거나 여러 팀을 더할 수 있습니다.</p>${F.length?`<button type="button" class="pkx" data-hx="${kb?1:0}">내 팀 화면으로 돌아가기</button>`:''}
  ${kb?`<div class="pkg">${L.map(bt).join('')}</div>`:['동부','서부'].map(c=>`<h3>${c} 컨퍼런스</h3><div class="pkg">${L.filter(t=>t.conf==c).sort((a,b)=>a.full.localeCompare(b.full,'ko')).map(bt).join('')}</div>`).join('')}</div></div>`}
@@ -2576,7 +2489,7 @@ const kT=l=>{const[t,...v]=l.split('|');return[t,Object.fromEntries(['pts','opp'
 const kMerge=a=>{const m=new Map(KG.map(g=>[g.k,g]));for(const l of a){const g=kG(l);if(g)g.x?m.delete(g.k):m.set(g.k,g)}KG=[...m.values()].sort((x,y)=>x.d<y.d?-1:x.d>y.d?1:x.t<y.t?-1:1)};
 const kStat=d=>{const p=(d.players||[]).map(kP).filter(x=>x.n&&x.pts>=0);if(p.length>=60)KP=p;const t=(d.teams||[]).map(kT).filter(x=>KT[x[0]]&&x[1].pts>0);if(t.length==10)KTS=new Map(t);ksAt=d.at||ksAt};
 let kOver=null,kSt=null;
-const kLoad=()=>kGet??=fetch('kbl.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(d=>{kMerge(d.games);kStatic(d);if(!KP.length)kStat(d);if(!KNW.length){KNW=d.news||[];knAt=d.at}if(!kAt)kAt=d.at;if(kOver)kMerge(kOver);if(kSt)kStat(kSt);kDraw()}).catch(()=>{kGet=null;kErr='KBL 자료를 불러오지 못했습니다. 페이지를 새로고침해 주세요.';kDraw()});
+const kLoad=()=>kGet??=fetch('kbl.json').then(r=>r.ok?r.json():Promise.reject()).then(d=>{kMerge(d.games);kStatic(d);if(!KP.length)kStat(d);if(!KNW.length){KNW=d.news||[];knAt=d.at}if(!kAt)kAt=d.at;if(kOver)kMerge(kOver);if(kSt)kStat(kSt);kDraw()}).catch(()=>{kGet=null;kErr='KBL 자료를 불러오지 못했습니다. 페이지를 새로고침해 주세요.';kDraw()});
 const kDraw=()=>{if(!$('v-x').hidden)kbl();else if(D.ch=='k_headlines'&&!$('v-m').hidden)community();};
 function kLive(db){KDB=db;const on=(p,f)=>db.doc('live/'+p).onSnapshot(s=>{if(s.exists){f(s.data());kDraw()}},()=>{});
  on('kbl_games',d=>{kOver=d.rows||[];kAt=d.at||kAt;if(KG.length)kMerge(kOver)});on('kbl_stats',d=>{kSt=d;if(KG.length)kStat(d)});on('kbl_news',d=>{if(d.rows?.length){KNW=d.rows;knAt=d.at||''}});on('kbl_roster',d=>{if(kRos(d.rows))krAt=d.at||krAt});on('kbl_inj',kInjSet);on('kbl_allstar',d=>{if(d.rows?.length)KAS=d})}
@@ -2659,10 +2572,10 @@ function kInit(){const B=$('xb');
  B.addEventListener('keydown',e=>{const s=e.target.closest?.('[data-kbk]');if(s&&(e.key=='Enter'||e.key==' ')){e.preventDefault();kBk(s)}});
  B.addEventListener('change',e=>{const k={kfs:'kf',kpo:'kpo',kty:'kty'}[e.target.id];if(k){D[k]=e.target.value;kbl()}});
  let ime=false;const K={kqi:'kq',kpi:'kpq'},up=e=>{const k=K[e.target.id];if(k&&!ime){D[k]=e.target.value;kbl()}};B.addEventListener('compositionstart',()=>ime=true);B.addEventListener('compositionend',e=>{ime=false;up(e)});B.addEventListener('input',up)}
-function kRoute(top){const h=_curH().slice(1),on=/^kbl(-|$)/.test(h),cm=h.match(/^kbl-community(?:-(\w+))?$/);document.body.classList.toggle('kb',on);skin();$('v-x').hidden=!on||!!cm;for(const[i,o]of[['br-n',!on],['br-k',on]])o?$(i).setAttribute('aria-current','true'):$(i).removeAttribute('aria-current');document.title=on?'KBL 스탯 허브':'NBA 스탯 허브';
+function kRoute(top){const h=_curH().slice(1),on=/^kbl(-|$)/.test(h),cm=h.match(/^kbl-community(?:-(\w+))?$/),kz=h.match(/^kbl-gm(?:-(\w+))?$/);if(!kz)window.GMuiK?.hide?.();document.body.classList.toggle('kb',on);skin();$('v-x').hidden=!on||!!cm;for(const[i,o]of[['br-n',!on],['br-k',on]])o?$(i).setAttribute('aria-current','true'):$(i).removeAttribute('aria-current');document.title=on?'KBL 스탯 허브':'NBA 스탯 허브';
  if(!on){if(D.ch.startsWith('k_'))D.ch='headlines';return on}
  ddClose();for(const x of document.querySelectorAll('main>section[id^="v-"]'))if(x.id!='v-x')x.hidden=x.id!='v-m'||!cm;
- if(cm){D.ch='k_'+(CH[cm[1]]&&cm[1]!='trade'?cm[1]:'headlines');kV='c_'+D.ch.slice(2);kNav();if(!KG.length)kLoad();$('kasof').textContent='2026-27 KBL 정규시즌';community()}else kbl();
+ if(kz){$('v-x').hidden=true;$('v-kz').hidden=false;for(const k of['kh','km','ks','kl','kt','kz','kd']){const el=$('nav-'+k);if(el)k=='kz'?el.setAttribute('aria-current','page'):el.removeAttribute('aria-current')}$('kasof').textContent='2026-27 KBL 정규시즌';gkView(kz[1]||'')}else if(cm){D.ch='k_'+(CH[cm[1]]&&cm[1]!='trade'?cm[1]:'headlines');kV='c_'+D.ch.slice(2);kNav();if(!KG.length)kLoad();$('kasof').textContent='2026-27 KBL 정규시즌';community()}else kbl();
  if(top===true)scrollTo(0,0);return on}
 // ---- KBL 확장: 선수, 구단 역사, 샐러리캡, 박스스코어, 대진, 드래프트, 올스타 ----
 let KRM=new Map,KHI=[],KRT={},KOR={},KDR=[],KIN=[],KBA=[],kiAt='',KAS=null,KBX=new Map,KDB=null,kMk=null;const kTry=new Set;
@@ -2846,20 +2759,14 @@ const when=t=>{const m=(Date.now()-t)/6e4,k=kst(new Date(+t||0));return m<1?'방
 const tradeCard=g=>{if(!g||!Array.isArray(g.t))return'';const A=g.t.filter(x=>x&&T[x.t]).slice(0,3);return`<div class="tx1">${A.map(x=>`<div style="--c:${T[x.t].c}"><strong>${T[x.t].nick} 받는 자원</strong>${(Array.isArray(x.in)?x.in:[]).slice(0,20).map(y=>`<span>${esc(str(y?.[0],50))}<em>${+y?.[1]>0?won4(+y[1]):''}</em></span>`).join('')||'<span>없음</span>'}</div>`).join('')}</div>`};
 const openCm=new Set;
 function commList(){
- if($('v-m').hidden)return;
- const L=allPosts().filter(p=>p.c==D.ch).sort((a,b)=>D.ms=='hot'?b.lk.size-a.lk.size||b.at-a.at:b.at-a.at);
- const topLk=L.reduce((m,p)=>Math.max(m,p.lk.size),0);
- $('msort').innerHTML=[['hot','공감순'],['new','최신순']].map(([v,l])=>`<button data-v="${v}" aria-pressed="${v==D.ms}">${l}</button>`).join('');
- $('mlh').textContent=bc()=='trade'?'올라온 트레이드':'올라온 글';
+ if($('v-m').hidden)return;const L=allPosts().filter(p=>p.c==D.ch).sort((a,b)=>D.ms=='hot'?b.lk.size-a.lk.size||b.at-a.at:b.at-a.at);
+ $('msort').innerHTML=[['new','최신순'],['hot','공감순']].map(([v,l])=>`<button data-v="${v}" aria-pressed="${v==D.ms}">${l}</button>`).join('');$('mlh').textContent=bc()=='trade'?'올라온 트레이드':'올라온 글';
  const act=document.activeElement,keep=act?.closest?.('.cf')?{p:act.closest('.pt')?.dataset.id,v:act.value,s:act.selectionStart}:null;
- const av='<span class="av" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="#9ca3af"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c0-3.8 3.4-6.5 7.5-6.5s7.5 2.7 7.5 6.5"/></svg></span>';
- $('mlist').innerHTML=!cmReady?'<li class="pt-empty">글을 불러오는 중입니다.</li>':cmErr?`<li class="pt-empty">${cmErr}</li>`:L.slice(0,80).map(p=>{
-  const u=okUrl(p.u1);let h='';try{h=u&&new URL(u).hostname.replace(/^www\./,'')}catch{}
-  const vid=/youtu|instagram|tiktok|streamable|x\.com|twitter|vimeo|naver\.tv/.test(h),me=p.u==cmUid,o=openCm.has(p.id),best=topLk>0&&p.lk.size===topLk;
-  return`<li class="pt" data-id="${esc(p.id)}"><div class="pt-hd">${av}<div class="pt-meta"><div class="pt-nick">${esc(p.nick)}</div><div class="by">${when(p.at)}</div></div></div><div class="pt-body"><h4>${best?'<span class="best">BEST</span>':''}${esc(str(p.t,100))}</h4>${tradeCard(p.g)}${p.b?`<p class="bd1">${esc(str(p.b,2000))}</p>`:''}${typeof p.img=='string'&&p.img.startsWith('data:image/')?`<img class="pt-img" src="${p.img}" alt="첨부 이미지" loading="lazy">`:''}${u?`<a class="lk${vid?' v':''}" href="${esc(u)}" target="_blank" rel="noopener noreferrer nofollow"><span>${vid?'영상 보러 가기':'링크 열기'}<small>${esc(h)}</small></span></a>`:''}</div><div class="ac"><div class="ac-l"><button data-a="cm" aria-expanded="${o}">댓글 ${p.cm.length}</button></div><div class="ac-r"><button data-a="like" aria-pressed="${p.lk.has(cmUid)}">👍 ${p.lk.size}</button>${me||cmAdmin?'<button data-a="del" class="ac-del">삭제</button>':''}</div></div>${o?`<ul class="cs">${p.cm.map(c=>`<li><small>${esc(str(c.nick,20)||'익명')} · ${when(c.at)}</small>${esc(str(c.b,500))}${c.u==cmUid||cmAdmin?` <button data-a="cdel" data-u="${esc(c.u)}" data-c="${esc(c.i)}">삭제</button>`:''}</li>`).join('')}</ul>${cmUid?'<form class="cf"><input maxlength="500" aria-label="댓글" placeholder="댓글 쓰기"><button class="go2" style="min-height:40px;padding:0 16px">등록</button></form>':''}`:''}</li>`;
- }).join('')||`<li class="pt-empty">${bc()=='trade'?'아직 올라온 트레이드가 없습니다. 위에서 첫 트레이드를 만들어 올려 보세요.':'아직 글이 없습니다. 첫 글을 남겨 보세요.'}</li>`;
- if(keep){const i=[...document.querySelectorAll('.pt')].find(x=>x.dataset.id==keep.p)?.querySelector('.cf input');if(i){i.value=keep.v;i.focus();i.setSelectionRange(keep.s,keep.s)}}
-}
+ $('mlist').innerHTML=!cmReady?'<li>글을 불러오는 중입니다.</li>':cmErr?`<li>${cmErr}</li>`:L.slice(0,80).map(p=>{const u=okUrl(p.u1);let h='';try{h=u&&new URL(u).hostname.replace(/^www\./,'')}catch{}const vid=/youtu|instagram|tiktok|streamable|x\.com|twitter|vimeo|naver\.tv/.test(h),me=p.u==cmUid,o=openCm.has(p.id);
+  return`<li class="pt" data-id="${esc(p.id)}"><div class="by">${esc(p.nick)}, ${when(p.at)}</div><h4>${esc(str(p.t,100))}</h4>${tradeCard(p.g)}${p.b?`<p class="bd1">${esc(str(p.b,2000))}</p>`:''}${u?`<a class="lk${vid?' v':''}" href="${esc(u)}" target="_blank" rel="noopener noreferrer nofollow"><span>${vid?'영상 보러 가기':'링크 열기'}<small>${esc(h)}</small></span></a>`:''}
+  <div class="ac"><button data-a="like" aria-pressed="${p.lk.has(cmUid)}">공감 ${p.lk.size}</button><button data-a="cm" aria-expanded="${o}">댓글 ${p.cm.length}</button>${me||cmAdmin?'<button data-a="del">삭제</button>':''}</div>
+  ${o?`<ul class="cs">${p.cm.map(c=>`<li><small>${esc(str(c.nick,20)||'익명')}, ${when(c.at)}</small>${esc(str(c.b,500))}${c.u==cmUid||cmAdmin?` <button data-a="cdel" data-u="${esc(c.u)}" data-c="${esc(c.i)}">삭제</button>`:''}</li>`).join('')}</ul>${cmUid?'<form class="cf"><input maxlength="500" aria-label="댓글" placeholder="댓글 쓰기"><button class="go2" style="min-height:44px;padding:0 18px">등록</button></form>':''}`:''}</li>`}).join('')||`<li>${bc()=='trade'?'아직 올라온 트레이드가 없습니다. 위에서 첫 트레이드를 만들어 올려 보세요.':'아직 글이 없습니다. 첫 글을 남겨 보세요.'}</li>`;
+ if(keep){const i=[...document.querySelectorAll('.pt')].find(x=>x.dataset.id==keep.p)?.querySelector('.cf input');if(i){i.value=keep.v;i.focus();i.setSelectionRange(keep.s,keep.s)}}}
 const myNick=()=>str(CM.get(cmUid)?.nick,20);
 let formCh='';
 function commForm(soft){if(bc()=='headlines'){if(!$('v-m').hidden)commNews();return} // 쓰던 글이 지워지지 않도록 채널이 바뀔 때만 새로 그린다
@@ -2874,8 +2781,7 @@ async function addPost(p,nick){const ok=await commSave(d=>{d.nick=nick.trim().sl
 const NK=[['이적','이적·트레이드'],['부상','부상'],['계약','계약'],['이슈','이슈']];D.nc='';let nwPre=null;
 const NEWS0=()=>NEWS;
 function commNews(){const NEWS=D.ch=='k_headlines'?(KNW.length?{rows:KNW,at:knAt,k:1}:null):NEWS0();
- const ndKey=d=>{const m=/^(\d{1,2})\/(\d{1,2})$/.exec(String(d||'').trim());if(!m)return 0;const now=new Date,y=now.getUTCFullYear();let t=Date.UTC(y,+m[1]-1,+m[2]);if(t-now.getTime()>2*864e5)t=Date.UTC(y-1,+m[1]-1,+m[2]);return t};
- const A=(NEWS?.rows||[]).map(l=>{const x=l.split('|');return{d:x[0],c:NK.some(k=>k[0]==x[1])?x[1]:'이슈',t:x[2],m:x[3],o:x[4],u:x.slice(5).join('|')}}).filter(x=>x.t&&/^https?:\/\//.test(x.u)).sort((a,b)=>ndKey(b.d)-ndKey(a.d)),cnt=c=>A.filter(x=>x.c==c).length;
+ const A=(NEWS?.rows||[]).map(l=>{const x=l.split('|');return{d:x[0],c:NK.some(k=>k[0]==x[1])?x[1]:'이슈',t:x[2],m:x[3],o:x[4],u:x.slice(5).join('|')}}).filter(x=>x.t&&/^https?:\/\//.test(x.u)),cnt=c=>A.filter(x=>x.c==c).length;
  const li=x=>`<li><a href="${esc(x.u)}" target="_blank" rel="noopener noreferrer"><strong>${esc(x.t)}</strong><small>${esc(x.m)}, ${esc(x.o)}, ${esc(x.d.replace('/','월 '))}일</small></a>${cmUid&&/^https:/.test(x.u)?`<button type="button" class="mb" data-nt="${esc(x.t)}" data-nu="${esc(x.u)}">이 소식 공유하기</button>`:''}</li>`;
  $('mnews').innerHTML=!NEWS?'<p>뉴스를 불러오는 중입니다.</p>':`<div class="seg" role="group" aria-label="뉴스 분류" style="margin:0 0 18px"><button data-nc="" aria-pressed="${!D.nc}">전체 ${A.length}</button>${NK.map(([k,l])=>`<button data-nc="${k}" aria-pressed="${D.nc==k}">${l} ${cnt(k)}</button>`).join('')}</div>
  <div class="nk${D.nc?' one':''}">${NK.filter(([k])=>!D.nc||k==D.nc).map(([k,l])=>`<section class="nks" data-k="${k}"><h3>${l}<span>${cnt(k)}건</span></h3><ul>${A.filter(x=>x.c==k).map(li).join('')||'<li><p>최근 소식이 없습니다.</p></li>'}</ul></section>`).join('')}</div><p class="note">${esc(NEWS.at)} 기준입니다. ${NEWS.k?'KBL 뉴스는 매일 두 번':'뉴스는 매일 여덟 번'} 자동으로 갱신됩니다.</p>`}
@@ -3274,137 +3180,146 @@ const hot=window.claude?.hot;hot?.snapshot?.(()=>D);hot?.ready?hot.ready(start):
   });
 })();
 </script>
+
 <script>
-window.__pasteImg = '';
-const __fitImg = (file, maxW, q) => new Promise((res, rej) => {
-  const fr = new FileReader();
-  fr.onerror = rej;
-  fr.onload = () => {
-    const im = new Image();
-    im.onerror = rej;
-    im.onload = () => {
-      const s = Math.min(1, maxW / im.width);
-      const c = document.createElement('canvas');
-      c.width = Math.round(im.width * s);
-      c.height = Math.round(im.height * s);
-      const ctx = c.getContext('2d');
-      ctx.fillStyle = '#fff';
-      ctx.fillRect(0, 0, c.width, c.height);
-      ctx.drawImage(im, 0, 0, c.width, c.height);
-      res(c.toDataURL('image/jpeg', q));
+// ---- 감독 모드: gm-core.js(계산), gm-ui.js(화면), gm.css를 처음 열 때 받는다 ----
+let gmP = null, gmT = '', gmJs = null;
+const gmLoad = () => (gmJs ??= (async () => {
+  const js = (u) => new Promise((ok, no) => {
+    const e = document.createElement('script');
+    e.src = u;
+    e.onload = ok;
+    e.onerror = no;
+    document.head.append(e);
+  });
+  await js('gm-core.js');
+  await js('gm-ui.js');
+})().catch((e) => { gmJs = null; throw e; }));
+
+const gmRank = (f) => ({
+  rank: () => ({
+    ready: typeof cmReady !== 'undefined' ? cmReady : false,
+    err: typeof cmErr !== 'undefined' ? cmErr : '',
+    uid: typeof cmUid !== 'undefined' ? cmUid : '',
+    nick: typeof myNick === 'function' ? myNick() : '',
+    rows: (typeof CM !== 'undefined' ? [...CM] : [])
+      .filter(([, d]) => d?.[f] && typeof d[f] == 'object')
+      .map(([u, d]) => ({ u, gm: d[f] })),
+  }),
+  rankSave: (fn) =>
+    (typeof cmUid !== 'undefined' && cmUid && typeof commSave === 'function')
+      ? commSave((d) => {
+          if (!d[f] || typeof d[f] != 'object' || Array.isArray(d[f])) d[f] = {};
+          fn(d[f]);
+        })
+      : Promise.resolve(false),
+});
+
+let gkT = '', gkP = null;
+function gkView(t) {
+  if (t == gkT && gkP && window.GMuiK && $('gmk').dataset.on && $('gmk').dataset.v == t && !$('v-kz').dataset.nw) return;
+  gkT = t;
+  delete $('v-kz').dataset.nw;
+  gkP ??= (async () => {
+    const T2 = Object.fromEntries(
+      Object.values(KT).map((x) => [x.id, { id: x.id, nick: x.n, full: x.full, c: x.c, city: x.full.split(' ')[0] }])
+    );
+    window.GMhubK = {
+      esc, T: T2, badge: kb, toast, jsy, c2: (i) => c2Of(i, 1),
+      ...gmRank('gmk'),
+      async cloud() { return null; },
+      async src() {
+        const J = (u) => fetch(u).then((r) => { if (!r.ok) throw 0; return r.json(); });
+        const [b, k] = await Promise.all([
+          J('kbl.json?v=' + Date.now()),
+          J('kgm.json?v=' + Date.now()).catch(() => ({
+            at: '2026-10-01',
+            st: [],
+            sal: Object.fromEntries(Object.keys(KT).map((id) => [id, { u: 28, p: '' }])),
+            by: {},
+          })),
+        ]);
+        const games = b.games || [];
+        const st = new Map((k.st || []).map((l) => { const [i, ...v] = l.split('|'); return [i, v.map(Number)]; }));
+        for (const [gk, g] of Object.entries(b.box || {})) {
+          const d = gk.slice(0, 10);
+          if (k.at && d <= k.at) continue;
+          const n = {};
+          for (const l of (Array.isArray(g) ? g : g.rows || [])) {
+            const [tm, , p, m, pts, a, b3, c, or, dr, as, sl, bk, to, pf] = l.split('|');
+            const mn = +m.split(':')[0] + (+m.split(':')[1] || 0) / 60;
+            const q = (z) => (z || '0-0').split('-').map(Number);
+            if (!(mn > 0)) continue;
+            const i = (n[tm] ??= 0); n[tm]++;
+            const v = st.get(p + '~' + tm) || Array(17).fill(0);
+            const [A, B] = q(a), [E, F] = q(b3), [H, I] = q(c);
+            [1, i < 5 ? 1 : 0, mn, +pts, A + E, B + F, E, F, H, I, +or, +or + +dr, +as, +sl, +bk, +to, +pf]
+              .forEach((y, j) => (v[j] += y || 0));
+            st.set(p + '~' + tm, v);
+          }
+        }
+        return {
+          games,
+          roster: b.roster,
+          inj: b.inj,
+          draft: b.draft,
+          k: { ...k, st: [...st].map(([i, v]) => i + '|' + v.join('|')) },
+        };
+      },
     };
-    im.src = fr.result;
-  };
-  fr.readAsDataURL(file);
-});
-document.addEventListener('paste', async e => {
-  const ta = e.target?.closest?.('#v-m textarea[name="b"]');
-  if (!ta) return;
-  const item = [...(e.clipboardData?.items || [])].find(x => x.type.startsWith('image/'));
-  if (!item) return;
-  e.preventDefault();
-  const file = item.getAsFile();
-  if (!file) return;
-  try {
-    let url = await __fitImg(file, 900, 0.72);
-    if (url.length > 90000) url = await __fitImg(file, 640, 0.58);
-    if (url.length > 140000) { toast('이미지 용량이 너무 큽니다. 더 작은 이미지를 붙여 넣어 주세요.'); return; }
-    window.__pasteImg = url;
-    const form = ta.closest('form');
-    if (form) {
-      form.querySelector('.img-prev')?.remove();
-      const box = document.createElement('div');
-      box.className = 'img-prev';
-      box.innerHTML = '<img alt="첨부 미리보기"><button type="button">이미지 빼기</button>';
-      box.querySelector('img').src = url;
-      box.querySelector('button').onclick = () => { window.__pasteImg = ''; box.remove(); };
-      ta.closest('label')?.after(box) || ta.after(box);
-    }
-    toast('이미지가 첨부되었습니다.');
-  } catch {
-    toast('이미지를 불러오지 못했습니다.');
-  }
-});
-if (typeof addPost === 'function') {
-  const __addPostOrig = addPost;
-  addPost = async (p, nick) => {
-    if (window.__pasteImg) p = { ...p, img: window.__pasteImg };
-    const ok = await __addPostOrig(p, nick);
-    if (ok) {
-      window.__pasteImg = '';
-      document.querySelectorAll('#v-m .img-prev').forEach(el => el.remove());
-    }
-    return ok;
-  };
+    await gmLoad();
+    window.GMuiK = window.GMmake('kbl');
+  })().catch((e) => {
+    gkP = null;
+    $('gmk').innerHTML = '<p class="wrap" style="padding-block:40px">감독 모드를 불러오지 못했습니다. 페이지를 새로고침해 주세요.</p>';
+    throw e;
+  });
+  gkP.then(() => {
+    if ($('v-kz').hidden) return;
+    $('gmk').dataset.on = 1;
+    $('gmk').dataset.v = gkT;
+    window.GMuiK.show($('gmk'), gkT);
+  }).catch(() => {});
 }
-</script>
-<script>
-(function(){
-  const KTC = {'10':'MOB','06':'KT','16':'DB','30':'KOGAS','35':'SAM','50':'LG','55':'SK','60':'KCC','66':'SONO','70':'KGC'};
-  const KNM = [['현대모비스','MOB'],['모비스','MOB'],['소노','SONO'],['정관장','KGC'],['한국가스공사','KOGAS'],['가스공사','KOGAS'],['삼성','SAM'],['SK','SK'],['LG','LG'],['KCC','KCC'],['KT','KT'],['DB','DB']];
-  const mapT = (c, n) => {
-    const k = String(c ?? '').trim().padStart(2, '0');
-    if (KTC[k]) return KTC[k];
-    const s = String(n || '');
-    for (const [kw, ab] of KNM) if (s.includes(kw)) return ab;
-    return '';
-  };
-  const ymd = d => d.toISOString().slice(0, 10).replace(/-/g, '');
-  let corsBlocked = false;
-  async function pullKblJson(){
-    try{
-      const r = await fetch('kbl.json?v=' + Date.now(), {cache:'no-store'});
-      if(!r.ok) return;
-      const d = await r.json();
-      if(typeof kMerge === 'function' && Array.isArray(d.games)) kMerge(d.games);
-      if(typeof kStatic === 'function') kStatic(d);
-      if(typeof kDraw === 'function') kDraw();
-    }catch{}
-  }
-  async function pullKblLive(){
-    if(document.hidden || typeof kMerge !== 'function') return;
-    if(corsBlocked) return pullKblJson();
-    try{
-      const now = Date.now() + 324e5;
-      const fromD = ymd(new Date(now - 864e5));
-      const toD = ymd(new Date(now + 864e5));
-      const url = 'https://api.kbl.or.kr/match/list?fromDate=' + fromD + '&toDate=' + toD + '&tcodeList=06,10,16,30,35,50,55,60,66,70&seasonGrade=1';
-      const r = await fetch(url, {cache:'no-store', headers:{'Channel':'WEB','TeamCode':'XX'}});
-      if(!r.ok) throw new Error('status');
-      const raw = await r.json();
-      const arr = Array.isArray(raw) ? raw : (raw.data || raw.list || raw.games || raw.matches || []);
-      const lines = [];
-      for(const g of arr){
-        const ds = String(g.gameDate || g.gdate || g.matchDate || g.date || '').replace(/[^0-9]/g, '');
-        if(ds.length < 8) continue;
-        const d = ds.slice(0,4) + '-' + ds.slice(4,6) + '-' + ds.slice(6,8);
-        const h = mapT(g.tcodeH ?? g.homeTeamCode ?? g.homeCode, g.tnameH || g.homeTeamName || g.homeName);
-        const a = mapT(g.tcodeA ?? g.awayTeamCode ?? g.awayCode, g.tnameA || g.awayTeamName || g.awayName);
-        if(!h || !a) continue;
-        const hs = Number(g.scoreH ?? g.homeScore ?? g.hScore ?? 0) || 0;
-        const as = Number(g.scoreA ?? g.awayScore ?? g.aScore ?? 0) || 0;
-        const stRaw = String(g.gameStatus || g.status || g.endFlag || g.gameState || g.state || '').toUpperCase();
-        const st = /F|END|OVER|FINISH|종료/.test(stRaw) || stRaw === '3' || stRaw === 'Y' ? 'F'
-          : (/L|ING|PLAY|Q|진행|라이브|경기중/.test(stRaw) || stRaw === '2' ? 'L' : 'S');
-        const rawT = String(g.gameTime || g.gtime || g.gmTime || g.startTime || g.matchTime || g.playTime || g.time || '').trim();
-        const mt = rawT.match(/(\d{1,2}):(\d{2})/) || rawT.replace(/\D/g, '').match(/^(\d{2})(\d{2})(?:\d{2})?$/);
-        const oldG = typeof KG !== 'undefined' ? KG.find(x => x.k === d + h + a) : null;
-        const t = mt ? mt[1].padStart(2, '0') + ':' + mt[2] : (oldG?.t || '');
-        lines.push([d, t, h, a, hs, as, st, ''].join('|'));
-      }
-      if(lines.length){
-        kMerge(lines);
-        if(typeof kDraw === 'function') kDraw();
-      }
-    }catch{
-      corsBlocked = true;
-      pullKblJson();
-    }
-  }
-  pullKblLive();
-  setInterval(pullKblLive, 60000);
-  document.addEventListener('visibilitychange', () => { if(!document.hidden) pullKblLive(); });
-})();
+
+function gmView(t) {
+  if (t == gmT && gmP && !$('v-z').hidden && window.GMui && $('gmr').dataset.on) return;
+  gmT = t;
+  gmP ??= (async () => {
+    window.GMhub = {
+      esc, T, badge, toast, jsy, c2: c2Of,
+      ...gmRank('gm'),
+      async cloud() { return null; },
+      async src() {
+        await Promise.all([loadPF(), loadSal()]);
+        const dr = await fetch('draft.csv').then((r) => (r.ok ? r.text() : ''));
+        const i = (d) => d.toISOString(), n = (v) => String(v || 0);
+        return {
+          SP: SP?.rows || [],
+          ST: ST?.rows || [],
+          games: (G.length ? G : base).map((g) => [i(g.d), g.a, g.h, n(g.as), n(g.hs), g.f ? 'F' : 'S', g.note || ''].join('|')),
+          players: P.map((p) => [p.n, p.t, p.no, p.pos, p.ht, p.wt].join('|')),
+          sal: (SALR || []).map((x) => [x.n, x.t, x.s, x.d ? 'D' : 'A', ...x.y.slice(1).map(([v, o]) => (v ? v + o : ''))].join('|')),
+          inj: [...INJ].map(([k, x]) => [k, x.t, x.s, x.why, x.ret].join('|')),
+          prof: PF ? [...PF.values()].map((x) => x.join('|')) : [],
+          draft: DRX?.rows?.length >= 35 ? DRX.rows : dr.trim().split('\n').filter(Boolean),
+        };
+      },
+    };
+    await gmLoad();
+    window.GMui = window.GMmake('nba');
+  })().catch((e) => {
+    gmP = null;
+    $('gmr').innerHTML = '<p class="wrap" style="padding-block:40px">감독 모드를 불러오지 못했습니다. 페이지를 새로고침해 주세요.</p>';
+    throw e;
+  });
+  gmP.then(() => {
+    if ($('v-z').hidden) return;
+    $('gmr').dataset.on = 1;
+    window.GMui.show($('gmr'), gmT);
+  }).catch(() => {});
+}
+
 </script>
 </body>
 </html>
