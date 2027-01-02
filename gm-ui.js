@@ -3550,19 +3550,36 @@ window.GMmake = (LG) => {
     }
     if (e.type != 'change') return;
     if (d.mn) {
-      const m = { ...C.myPlan(g).mn };
+      const prev = C.myPlan(g),
+        m = { ...prev.mn },
+        fix = Math.max(0, Math.min(C.GM0 - 6, Math.round(+t.value || 0)));
+      if (!g.ln.st.length) g.ln.st = [...prev.st];
       g.ln.auto = false;
-      if (!g.ln.st.length) C.autoLine(g);
-      m[d.mn] = +t.value;
-      if (!+t.value) delete m[d.mn];
-      const fix = +t.value,
-        K = Object.keys(m).filter((k) => k != d.mn),
-        s = K.reduce((a, k) => a + m[k], 0) || 1;
-      for (const k of K) m[k] = Math.max(1, Math.min(C.GM0 - 6, Math.round((m[k] * (C.TM - fix)) / s)));
+      g.ln.slot = false;
+      if (fix > 0) m[d.mn] = fix;
+      else delete m[d.mn];
+      const K = Object.keys(m).filter((k) => k != d.mn),
+        cap = C.GM0 - 6,
+        target = C.TM - fix;
+      if (K.length) {
+        const s = K.reduce((a, k) => a + m[k], 0) || 1;
+        for (const k of K) m[k] = Math.max(1, Math.min(cap, Math.round((m[k] * target) / s)));
+        let diff = target - K.reduce((a, k) => a + m[k], 0),
+          guard = 0;
+        while (diff !== 0 && guard++ < 400) {
+          const pool = diff > 0 ? K.filter((k) => m[k] < cap) : K.filter((k) => m[k] > 1);
+          if (!pool.length) break;
+          pool.sort((a, b) => (diff > 0 ? m[a] - m[b] : m[b] - m[a]));
+          m[pool[0]] += diff > 0 ? 1 : -1;
+          diff += diff > 0 ? -1 : 1;
+        }
+      }
       g.ln.mn = m;
+      save();
       render();
     } else if (d.ind != null) {
       t.value ? (g.tr.ind[d.ind] = t.value) : delete g.tr.ind[d.ind];
+      save();
     } else if (d.tr) {
       const [a, i] = d.tr.split(':'),
         x = tr(),
@@ -3579,6 +3596,7 @@ window.GMmake = (LG) => {
         ...C.myMp(g, ((x) => (x.h == g.me ? x.a : x.h))(nextG())),
         [t.id == 'mpace' ? 'ace' : 'by']: t.value,
       };
+      save();
       render();
     } else if (d.t3) {
       const x = t3();
@@ -3591,12 +3609,13 @@ window.GMmake = (LG) => {
       for (const k in x.mv) if (x.mv[k] == o || k.startsWith(o + ':') || g.P[k]?.t == o) delete x.mv[k];
       render();
     } else if (t.id == 'mmby') M.side[mt.me].mp.by = t.value;
-    else if (t.id == 'gstar') g.tac.star = t.value;
+    else if (t.id == 'gstar') { g.tac.star = t.value; save(); }
     else if (t.id == 'mstar') {
       M.side[mt.me].tac.star = t.value;
       g.tac.star = t.value;
     } else if (t.id == 'gind') {
       t.value ? (g.tr.ind[V.p] = t.value) : delete g.tr.ind[V.p];
+      save();
     }
   }
 
