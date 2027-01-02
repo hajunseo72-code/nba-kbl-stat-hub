@@ -2441,17 +2441,148 @@ td.name.wrp {
   }
 }
 
+.rklw {
+  display: grid;
+  gap: 0;
+}
+.rkp3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  align-items: end;
+  padding: 16px 4px 0;
+}
+.rkp3:has(.rkp-col:only-child) {
+  grid-template-columns: minmax(140px, 240px);
+  justify-content: center;
+}
+.rkp-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  background: none;
+  padding: 0;
+  text-align: center;
+  cursor: pointer;
+}
+.rkp-col:hover .rkp-box,
+.rkp-col[aria-expanded='true'] .rkp-box {
+  filter: brightness(0.97);
+}
+.rkp-top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding-bottom: 4px;
+  min-width: 0;
+  width: 100%;
+}
+.rkp-top b {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rkp-top small {
+  color: var(--mut);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.rkp-box {
+  width: 100%;
+  border-radius: 14px 14px 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid var(--line);
+  border-bottom: 0;
+  padding: 14px 8px 12px;
+}
+.rkp-col.p1 .rkp-box {
+  min-height: 126px;
+  background: linear-gradient(180deg, light-dark(#e3cc8b, #6f5818), light-dark(#f8f2e0, #3d3316));
+  border-color: light-dark(#d8b658, #9c7c22);
+}
+.rkp-col.p2 .rkp-box {
+  min-height: 98px;
+  background: linear-gradient(180deg, light-dark(#cfd4dc, #464e5a), light-dark(#eef1f5, #2b313a));
+  border-color: light-dark(#bfc6d1, #636e7e);
+}
+.rkp-col.p3 .rkp-box {
+  min-height: 82px;
+  background: linear-gradient(180deg, light-dark(#e2c3ac, #5e3c26), light-dark(#f6ebe2, #382519));
+  border-color: light-dark(#d3a37e, #8a5b3b);
+}
+.rkp-m {
+  font-style: normal;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font: 800 22px/1 var(--num);
+  color: #fff;
+  box-shadow: inset 0 0 0 3px #ffffff55, 0 2px 6px #00000024;
+}
+.rkp-col.p1 .rkp-m {
+  width: 50px;
+  height: 50px;
+  font-size: 25px;
+  background: #a57d14;
+}
+.rkp-col.p2 .rkp-m {
+  background: #6f7782;
+}
+.rkp-col.p3 .rkp-m {
+  background: #9f6736;
+}
+.rkp-box em {
+  font-style: normal;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.rkp-col.me .rkp-box {
+  box-shadow: inset 0 0 0 2px var(--acc);
+}
+.rkp-det {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-top: 0;
+  padding: 6px 12px 2px;
+}
+.rkg {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 0 0 12px 12px;
+  overflow: hidden;
+}
 .rkg li {
   border-top: 1px solid var(--line);
 }
+.rkg li:first-child {
+  border-top: 0;
+}
 .rkg button {
   display: grid;
-  grid-template-columns: 28px 46px minmax(0, 1fr) auto 64px;
+  grid-template-columns: 30px 46px minmax(0, 1fr) 58px 18px;
   gap: 10px;
   align-items: center;
   width: 100%;
-  min-height: 56px;
-  padding: 8px 6px;
+  min-height: 60px;
+  padding: 8px 12px;
   border: 0;
   background: none;
   text-align: left;
@@ -2460,23 +2591,73 @@ td.name.wrp {
 .rkg .me {
   background: var(--soft);
 }
+.rkg .rk {
+  font: 700 16px/1 var(--num);
+  color: var(--mut);
+  text-align: center;
+}
 .rkg small {
   display: block;
   color: var(--mut);
+  font-size: 13px;
 }
-.rn b {
+.rkg .rn b {
+  display: block;
+  font-size: 15px;
   overflow-wrap: anywhere;
 }
-.rs {
-  text-align: right;
-  font-size: 15px;
-}
 .rkg strong {
-  font: 700 26px/1 var(--num);
+  font: 700 22px/1 var(--num);
   text-align: right;
+}
+.rkg .chev {
+  color: var(--mut);
+  font-size: 18px;
+  text-align: center;
 }
 .rd {
-  padding: 4px 8px 14px;
+  padding: 4px 14px 14px;
+  background: var(--soft);
+  border-top: 1px dashed var(--line);
+}
+@media (max-width: 600px) {
+  .rkp3 {
+    gap: 6px;
+    padding-top: 12px;
+  }
+  .rkp-top b {
+    font-size: 14px;
+  }
+  .rkp-top small {
+    font-size: 12px;
+  }
+  .rkp-col.p1 .rkp-box {
+    min-height: 106px;
+  }
+  .rkp-col.p2 .rkp-box {
+    min-height: 86px;
+  }
+  .rkp-col.p3 .rkp-box {
+    min-height: 74px;
+  }
+  .rkp-m {
+    width: 38px;
+    height: 38px;
+    font-size: 18px;
+  }
+  .rkp-col.p1 .rkp-m {
+    width: 44px;
+    height: 44px;
+    font-size: 21px;
+  }
+  .rkg button {
+    grid-template-columns: 24px 40px minmax(0, 1fr) 48px 14px;
+    padding: 8px 8px;
+    gap: 8px;
+  }
+  .rkg strong {
+    font-size: 19px;
+  }
 }
 .rkb li {
   display: grid;

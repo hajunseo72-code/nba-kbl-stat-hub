@@ -233,6 +233,13 @@ window.GMmake = (LG) => {
   const rkBar = (q) =>
     `<ul class="rkb">${C.RP.map((l, i) => `<li><span>${l}</span>${bar((q.v[i] / C.RM[i]) * 100, q.v[i] / C.RM[i] >= 0.66 ? 'g' : q.v[i] / C.RM[i] >= 0.33 ? 'm' : 'b')}<b>${f1(q.v[i])}<small>/${C.RM[i]}</small></b></li>`).join('')}</ul>`;
   let rkT = 0;
+  const rkDetail = (x) => {
+    const q = x.q;
+    return `<div class="rd">${rkBar(q)}<p>${q.x}</p><p class="nt">${[...x.e.h]
+      .reverse()
+      .map((h) => `${sea(h[0])} ${nick(h[1])} ${h[2]}-${h[3]}, ${C.RL[h[4]]}`)
+      .join('<br>')}</p></div>`;
+  };
   function rankList(lim) {
     const { R, L } = rankRows();
     if (!R.ready) {
@@ -244,24 +251,39 @@ window.GMmake = (LG) => {
       return '<p id="rkl">순위표를 불러오는 중입니다.</p>';
     }
     if (R.err && !L.length) return `<p id="rkl">${esc(R.err)}</p>`;
+    if (!L.length)
+      return '<p id="rkl">아직 올라온 기록이 없습니다. 은퇴한 첫 번째 감독이 되어 보세요.</p>';
     const me = L.findIndex((x) => x.u == R.uid),
       S = L.slice(0, lim);
     if (me >= lim) S.push(L[me]);
-    return L.length
-      ? `<ol class="rkg" id="rkl">${S.map((x) => {
-          const i = L.indexOf(x),
-            q = x.q,
-            o = V.ro == x.u;
-          return `<li class="${x.u == R.uid ? 'me' : ''}"><button type="button" data-g="ro:${esc(x.u)}" aria-expanded="${o}"><span class="rk">${i + 1}</span>${badge(x.t)}<span class="rn"><b>${esc(x.n)}</b><small>${q.g}</small></span><span class="rs">${q.n}시즌 ${q.w}승 ${q.l}패<small>우승 ${q.t}회</small></span><strong>${f1(q.s)}</strong></button>${
-            o
-              ? `<div class="rd">${rkBar(q)}<p>${q.x}</p><p class="nt">${[...x.e.h]
-                  .reverse()
-                  .map((h) => `${sea(h[0])} ${nick(h[1])} ${h[2]}-${h[3]}, ${C.RL[h[4]]}`)
-                  .join('<br>')}</p></div>`
-              : ''
-          }</li>`;
-        }).join('')}</ol>${L.length > lim ? `<p class="nt">모두 ${L.length}명이 참여했습니다.</p>` : ''}`
-      : '<p id="rkl">아직 올라온 기록이 없습니다. 은퇴한 첫 번째 감독이 되어 보세요.</p>';
+    const top = S.slice(0, 3),
+      rest = S.slice(3);
+    const podOrder = top.length >= 3 ? [1, 0, 2] : top.length == 2 ? [1, 0] : [0];
+    const pod = `<div class="rkp3">${podOrder
+      .map((idx) => {
+        const x = top[idx],
+          q = x.q,
+          rk = idx + 1,
+          o = V.ro == x.u,
+          cls = rk == 1 ? 'p1' : rk == 2 ? 'p2' : 'p3';
+        return `<button type="button" class="rkp-col ${cls}${x.u == R.uid ? ' me' : ''}" data-g="ro:${esc(x.u)}" aria-expanded="${o}">
+          <span class="rkp-top">${badge(x.t)}<b>${esc(x.n)}</b><small>${esc(q.g)} · ${f1(q.s)}점</small></span>
+          <span class="rkp-box"><i class="rkp-m">${rk}</i><em>${rk}위</em></span>
+        </button>`;
+      })
+      .join('')}</div>`;
+    const openTop = top.find((x) => V.ro == x.u);
+    const rows = rest.length
+      ? `<ol class="rkg">${rest
+          .map((x) => {
+            const i = L.indexOf(x),
+              q = x.q,
+              o = V.ro == x.u;
+            return `<li class="${x.u == R.uid ? 'me' : ''}"><button type="button" data-g="ro:${esc(x.u)}" aria-expanded="${o}"><span class="rk">${i + 1}</span>${badge(x.t)}<span class="rn"><b>${esc(x.n)}</b><small>${esc(q.g)} · ${q.n}시즌 ${q.w}승 ${q.l}패 · 우승 ${q.t}회</small></span><strong>${f1(q.s)}</strong><span class="chev" aria-hidden="true">${o ? '⌄' : '›'}</span></button>${o ? rkDetail(x) : ''}</li>`;
+          })
+          .join('')}</ol>`
+      : '';
+    return `<div class="rklw" id="rkl">${pod}${openTop ? `<div class="rkp-det">${rkDetail(openTop)}</div>` : ''}${rows}</div>${L.length > lim ? `<p class="nt">모두 ${L.length}명이 참여했습니다.</p>` : ''}`;
   }
   function rankV() {
     const q = C.rating(C.rankE(g).h, g.coy || 0),
@@ -269,7 +291,7 @@ window.GMmake = (LG) => {
       i = L.findIndex((x) => x.u == R.uid),
       p = q && L.length > 1 ? Math.round((L.filter((x) => x.q.s < q.s).length / L.length) * 100) : null;
     return `<div class="g2"><section class="cd"><h3>${g.ret ? `${esc(g.name)} 감독의 최종 평점` : `${esc(g.name)} 감독의 현재 평점`}</h3>${q ? `<div class="rs0"><strong>${f1(q.s)}</strong><span>/ 100점<b>${q.g}</b></span></div><p>${q.x}${p != null ? ` 최종 기록을 올린 감독 ${L.length}명 가운데 ${p}%보다 점수가 높습니다.` : ''}</p>${rkBar(q)}` : '<p>첫 시즌을 마치면 점수가 나옵니다.</p>'}
- ${!g.ret ? `<p class="nt">순위표에는 은퇴할 때 확정된 최종 기록만 오릅니다. ${C.canRet(g) ? '구단 메뉴에서 은퇴하면 올릴 수 있습니다.' : `은퇴는 다섯 번째 시즌부터 할 수 있습니다. 지금은 ${g.yr + 1}번째 시즌입니다.`}</p>` : !R.uid ? '<p class="nt">커뮤니티 연결(로그인) 상태에서만 순위표에 올릴 수 있습니다.</p>' : g.rk ? `<p class="nt">"${esc(g.rk.n)}" 이름으로 올라가 있습니다.</p><div class="bs">${btn('rkx', '순위표에서 내리기', 'gh0')}</div>` : `<label class="lb" for="rkn">순위표에 보일 이름</label><div class="bs"><input id="rkn" maxlength="20" value="${esc(V.rn ?? (R.nick || g.name))}" autocomplete="off">${btn('rkp', '최종 기록 올리기', 'go')}</div><p class="nt">이 페이지를 보는 모든 사람에게 이름과 시즌 기록이 보입니다. 나중에 내릴 수 있습니다.</p>`}</section>
+ ${!g.ret ? `<p class="nt">은퇴하면 확정된 최종 기록이 자동으로 순위표에 올라갑니다. ${C.canRet(g) ? '구단 메뉴에서 은퇴할 수 있습니다.' : `은퇴는 다섯 번째 시즌부터 할 수 있습니다. 지금은 ${g.yr + 1}번째 시즌입니다.`}</p>` : !R.uid ? '<p class="nt">커뮤니티 연결(로그인) 상태에서만 순위표에 올릴 수 있습니다.</p>' : g.rk ? `<p class="nt">"${esc(g.rk.n)}" 이름으로 올라가 있습니다.</p><div class="bs">${btn('rkx', '순위표에서 내리기', 'gh0')}</div>` : `<label class="lb" for="rkn">순위표에 보일 이름</label><div class="bs"><input id="rkn" maxlength="20" value="${esc(V.rn ?? (R.nick || g.name))}" autocomplete="off">${btn('rkp', '최종 기록 올리기', 'go')}</div><p class="nt">이 페이지를 보는 모든 사람에게 이름과 시즌 기록이 보입니다. 나중에 내릴 수 있습니다.</p>`}</section>
  <section><h3>감독 순위표 <small>은퇴한 감독의 최종 기록, 한 사람당 가장 높은 것 하나</small></h3>${rankList(50)}</section></div><section><h3>점수 계산</h3><p class="nt">승률 35점, 우승 25점, 플레이오프 성적 15점, 시즌 목표 대비 결과 15점, 지휘한 시즌 수와 올해의 감독 수상 10점입니다. 약한 팀을 맡아 기대보다 잘하면 목표 대비 점수가 오릅니다. 시즌 도중에 맡은 팀은 맡은 뒤의 승패만 셉니다. 끝난 시즌만 반영하므로 시즌 도중에 은퇴하면 그 시즌은 빠집니다.</p></section>`;
   }
 
@@ -2979,6 +3001,15 @@ window.GMmake = (LG) => {
       }
       V.rt0 = 0;
       g.ret = { d: g.date, y: g.sy };
+      const R = H.rank();
+      if (R.uid) {
+        const nm = (V.rn ?? (R.nick || g.name || '이름 없는 감독')).trim().slice(0, 20) || '이름 없는 감독';
+        g.rk = { n: nm };
+        toast('은퇴 완료! 최종 기록을 순위표에 반영하는 중입니다.');
+        rankPost();
+      } else {
+        toast('은퇴했습니다. 로그인 후 순위표에 올릴 수 있습니다.');
+      }
       save(1);
       go('home');
       scrollTo(0, 0);
