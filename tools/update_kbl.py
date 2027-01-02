@@ -110,15 +110,10 @@ def _norm_game_time(raw):
     return ''
 
 def _find_game_time(g):
-    for k in ('gameTime', 'gtime', 'gmTime', 'startTime', 'matchTime', 'playTime', 'gameStartTime', 'gmStartTime', 'startTm', 'game_time', 'g_time', 'gameHour', 'time'):
+    for k in ('gameStart', 'gameStartTime', 'startTime', 'gmStartTime', 'startTm', 'matchTime', 'gtime', 'gameHour'):
         t = _norm_game_time(g.get(k))
         if t:
             return t
-    for k, v in g.items():
-        if any(w in str(k).lower() for w in ('time', 'tm', 'hour')):
-            t = _norm_game_time(v)
-            if t:
-                return t
     return ''
 
 def sync_kbl_official_api(data, now, max_new_boxes=6):
