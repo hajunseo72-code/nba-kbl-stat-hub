@@ -365,7 +365,89 @@ def _has_old_return_month(title, now):
     mo = int(m.group(1))
     diff = (now.month - mo) % 12
     return 2 <= diff <= 10
+def detect_returns_from_box(kbl_data, now, max_days=14):
+    T_KO = {'MOB':'현대모비스','KT':'KT','DB':'DB','KOGAS':'한국가스공사','SAM':'삼성','LG':'LG','SK':'SK','KCC':'KCC','SONO':'소노','KGC':'정관장'}
+    box = kbl_data.get('box') or {}
+    if not isinstance(box, dict) or not box:
+        return 0
+    team_games = {t: [] for t in T_KO}
+    for gk in sorted(box.keys()):
+        m = re.match(r'^(\d{4}-\d{2}-\d{2})([A-Z]+)([A-Z]+)$', gk)
+        if not m:
+            continue
+        d_str, h, a = m.group(1), m.group(2), m.group(3)
+        b = box.get(gk) or {}
+        rows = b.get('rows') or []
+        played = {h: {}, a: {}}
+        for r in rows:
+            if not isinstance(r, str):
+                continue
+            p = r.split('|')
+            if len(p) < 11:
+                continue
+            tc, nm, mn = p[0], p[2].strip(), p[3]
+            if tc in played and nm and mn not in ('', '0:00', '00:00'):
+                pts = int(p[4]) if str(p[4]).isdigit() else 0
+                reb = (int(p[8]) if str(p[8]).isdigit() else 0) + (int(p[9]) if str(p[9]).isdigit() else 0)
+                ast = int(p[10]) if str(p[10]).isdigit() else 0
+                played[tc][nm] = (mn, pts, reb, ast)
+        for tc, opp in ((h, a), (a, h)):
+            if tc in team_games:
+                team_games[tc].append((d_str, opp, played[tc]))
 
+    existing_back = [x for x in (kbl_data.get('back') or []) if isinstance(x, str)]
+    existing_inj = [x for x in (kbl_data.get('inj') or []) if isinstance(x, str)]
+    back_map = {x.split('|')[0].strip(): x for x in existing_back}
+    found = []
+    today = now.date()
+
+    for tc, games in team_games.items():
+        if len(games) < 3:
+            continue
+        games.sort(key=lambda x: x[0])
+        seen = {}
+        for idx, (d_str, opp, pl) in enumerate(games):
+            for nm in pl:
+                seen.setdefault(nm, []).append(idx)
+        for nm, idxs in seen.items():
+            if len(idxs) < 2:
+                continue
+            last_i, prev_i = idxs[-1], idxs[-2]
+            missed = last_i - prev_i - 1
+            if missed < 1:
+                continue
+            d_str, opp, pl = games[last_i]
+            try:
+                age = (today - dt.date.fromisoformat(d_str)).days
+            except ValueError:
+                continue
+            if age < 0 or age > max_days:
+                continue
+            mn, pts, reb, ast = pl[nm]
+            parts = d_str.split('-')
+            mmdd = f'{int(parts[1])}/{int(parts[2])}'
+            opp_ko = T_KO.get(opp, opp)
+            stat = f'{pts}점' + (f' {reb}리바운드' if reb >= 4 else '') + (f' {ast}어시스트' if ast >= 5 else '')
+            miss_txt = f'{missed}경기 결장 뒤 ' if missed > 1 else '직전 경기 결장 뒤 '
+            desc = f'{miss_txt}{opp_ko}전에서 {mn} 뛰며 {stat}을 기록했습니다.'
+            found.append((age, nm, tc, f'{nm}|{tc}|{mmdd} 복귀|{desc}'))
+
+    added = 0
+    for age, nm, tc, row in sorted(found, key=lambda x: x[0]):
+        old = back_map.get(nm)
+        old_age = _mmdd_days_ago(old.split('|')[2], now) if old and old.count('|') >= 2 else 999
+        if old and old_age is not None and age >= old_age:
+            continue
+        existing_back = [x for x in existing_back if x.split('|')[0].strip() != nm]
+        existing_back.append(row)
+        back_map[nm] = row
+        existing_inj = [x for x in existing_inj if x.split('|')[0].strip() != nm]
+        added += 1
+
+    existing_back.sort(key=lambda x: (_mmdd_days_ago(x.split('|')[2] if x.count('|') >= 2 else '', now) or 999))
+    kbl_data['back'] = existing_back[:20]
+    kbl_data['inj'] = existing_inj[:40]
+    return added
 def update_inj_and_back(kbl_data, pool, roster_idx, now, max_days=14):
     existing_inj = []
     for x in (kbl_data.get('inj') or []):
