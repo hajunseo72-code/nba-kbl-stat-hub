@@ -1,6 +1,6 @@
 {
   "stats/players": {
-    "at": "1월 3일 03:37 KST",
+    "at": "1월 3일 05:28 KST",
     "cutoff": "2027-01-02T02:30:00Z",
     "rows": [
       "Victor Wembanyama|SAS|33|1041|371|712|70|209|226|282|86|326|94|44|122|80|75|1038|27|0",
@@ -515,7 +515,7 @@
     ]
   },
   "stats/teams": {
-    "at": "1월 3일 03:37 KST",
+    "at": "1월 3일 05:28 KST",
     "cutoff": "2027-01-02T02:30:00Z",
     "rows": [
       "ATL|33|1376|3072|461|1381|543|690|438|1059|953|316|127|466|670|3756|3697",
@@ -551,7 +551,7 @@
     ]
   },
   "stats/starters": {
-    "at": "1월 3일 03:37 KST",
+    "at": "1월 3일 05:28 KST",
     "cutoff": "2027-01-02T02:30:00Z",
     "rows": [
       "ATL|20261224-DET-ATL|Nickeil Alexander-Walker|Dyson Daniels|Luguentz Dort|Onyeka Okongwu|Kingston Flemings",
@@ -707,7 +707,7 @@
     ]
   },
   "live/injuries": {
-    "at": "1월 3일 03:37 KST (ESPN 보정)",
+    "at": "1월 3일 05:28 KST (ESPN 보정)",
     "rows": [
       "Corey Kispert|ATL|O|Personal|1/4",
       "Jock Landale|ATL|O|Left Knee|1/4",
@@ -756,6 +756,7 @@
       "Jimmy Butler III|GSW|O|Right Knee|1/15",
       "Marcus Smart|HOU|Q|Illness|1/3",
       "Julian Phillips|HOU|Q|Hamstring|1/2",
+      "Pascal Siakam|IND|O|Personal|1/4",
       "Quenton Jackson|IND|O|Left Foot|3/22",
       "Tyrese Haliburton|IND|O|Left Hamstring|1/9",
       "Ben Sheppard|IND|O|Left Knee|1/4",
@@ -786,7 +787,7 @@
       "Anthony Edwards|MIN|O|Right Knee|1/18",
       "Landry Shamet|NYK|Q|Right Shoulder|1/2",
       "Jordan Clarkson|NYK|O|Right Foot|1/4",
-      "OG Anunoby|NYK|Q|Toe|1/2",
+      "OG Anunoby|NYK|Q|Anunoby (toe) is listed as questionable for Saturday's game versus Den|",
       "Miles McBride|NYK|O|Left Groin|1/9",
       "Mohamed Diawara|NYK|O|Left Calf|1/6",
       "Tyler Nickel|NYK|Q|Left Hamstring|1/3",
@@ -811,7 +812,7 @@
       "Chris Youngblood|POR|Q|Right Ankle|1/6",
       "Vit Krejci|POR|O|Left Ankle|1/12",
       "Shaedon Sharpe|POR|O|Right Knee|3/2",
-      "De'Andre Hunter|SAC|Q|Right Hip|1/2",
+      "De'Andre Hunter|SAC|O|Right Hip|1/3",
       "Leaky Black|SAC|O|Left Foot|1/8",
       "Gabe Vincent|SAC|O|Right Knee|1/15",
       "Ben Simmons|SAC|O|Right Achilles|10/1",
@@ -826,9 +827,9 @@
       "Trayce Jackson-Davis|TOR|O|Left Ankle|1/5",
       "Kawhi Leonard|TOR|O|Left Knee|2/26",
       "Jaxson Hayes|UTA|Q|Left Knee|1/2",
-      "Ace Bailey|UTA|Q|Right Hip|1/2",
-      "Josh Green|UTA|O|Right Ankle|1/4",
-      "Jusuf Nurkic|UTA|O|Right Foot|1/2",
+      "Jusuf Nurkic|UTA|O|Right Foot|1/4",
+      "Ace Bailey|UTA|O|Right Hip|1/4",
+      "Josh Green|UTA|O|Right Ankle|1/2",
       "Chucky Hepburn|UTA|Q|Undisclosed|1/2",
       "Harrison Ingram|UTA|Q|Undisclosed|1/2",
       "Darryn Peterson|UTA|O|Right Groin|1/4",
@@ -843,7 +844,7 @@
   },
   "live/ladders": {
     "mvp": {
-      "at": "1월 3일 03:37 KST (시즌 스탯·승률 자동 집계)",
+      "at": "1월 3일 05:28 KST (시즌 스탯·승률 자동 집계)",
       "rows": [
         "Victor Wembanyama|SAS|1",
         "Luka Doncic|LAL|2",
@@ -858,7 +859,7 @@
       ]
     },
     "roy": {
-      "at": "1월 3일 03:37 KST (신인 스탯 자동 집계)",
+      "at": "1월 3일 05:28 KST (신인 스탯 자동 집계)",
       "rows": [
         "Darius Acuff Jr.|SAC|1",
         "Yaxel Lendeborg|GSW|2",
@@ -874,7 +875,7 @@
     }
   },
   "live/news": {
-    "at": "1월 3일 03:37 KST",
+    "at": "1월 3일 05:28 KST",
     "rows": [
       "12/30|이적|NBA 골든스테이트, '왕조 주역' 그린 내보내고 데이비스 영입|국내|연합뉴스|https://news.google.com/rss/articles/CBMiW0FVX3lxTE9Majl0Mzd5VjJtbC13WkNRZW1PUHhyS1lELTRTeW5XUDNiQVJZWk9SLUtObWNMZy12Nko1RXRITWJJTUVtdGN3Qi02TDhPRE1BQ2xYSzYxUjNxQVXSAWBBVV95cUxNUjhqbUlFSFNZczQtUE1wVUxYMktIeDJVTUVmRVhoUl9HdWNma1Z1UndGdndOMkJrSW43dXRuTjB2NnptUGNEYlR5cXJJbENvVjdNOWwtMi10MGU0Y0FhSTM?oc=5",
       "01/02|이적|Steph Curry, Steve Kerr not part of Warriors' decision to trade Draymond Green|해외|ESPN|https://www.espn.com/nba/story/_/id/50942653/steph-curry-steve-kerr-warriors-trade-draymond-green",
@@ -887,39 +888,39 @@
       "12/30|이적|Golden State Warriors, Draymond Green을 워싱턴 Wizards로 보내는 초대형 트레이드로 Anthony Davis 영입|국내|Hypebeast.KR|https://news.google.com/rss/articles/CBMi0gFBVV95cUxPb29yZW1fYkJqS0w4S25pRjRlYnczLW5SUU5KSy1aQ3JYd214cUo0NFpIeWltSEhXRDlveHNDX2htMFBFLThwRVo1YUhjdlFRdXZ3UUxURWdLNVdpc2FBMHVIMHhMODZ5WjlIMm5LWEk3aDRpUXE4TF9qMzlaWFpOdTVyNkYwS0ZSNkNoWDRmMTJ1TmRWclN0NzBicHl6Yjg2TXA5TjRycGR6OFNVTVF0YmZTYk40VUpqWkRPU3FEM0dsaWFBeUZ3Nlo3aGxUTFNGOFE?oc=5",
       "12/30|이적|NBA trade rumors heat up after blockbuster Anthony Davis trade|해외|USA Today|https://news.google.com/rss/articles/CBMisgFBVV95cUxOYTV2c3loT3N0SXRWVnBESzRuRE4tNFc5NlhDMEx4ZVJfLVBucG9rc3dTX3R1VkszMzZ0Q3V0N1MtZThQdG1OeHBYOC0yVFFLYWliaTlfMGpQUTJQaGhGRzFmeUZ5d29nRUUxeldtLXVRZVVNTUlGZUdjTTBPQkIzS3liSFI0YzVBLV8tb3FrY2xGOEF3N2Q4d1U3ajN2N1F0aVFKODkzQjFuOFZSaEVjbEx3?oc=5",
       "12/28|부상|NBA 슈퍼스타 커리, 또 부상 악재…무릎 다쳐 29일 경기 결장|국내|연합뉴스|https://news.google.com/rss/articles/CBMiW0FVX3lxTE80cW9mQU9GOXdOWmhuTTlVOUpkdG5ZSGdFTmdsRWpFRUEtRnFjenlFWmRqOXpaS05ldEN4bmJFeGNoTVJ6Z2c4NUdCVjdfV2VFVmR3d3dSRTZlM2_SAWBBVV95cUxONzVKNFEyNlQ1QnVfeTJMemVDZUh5d2R2TVFFcXp5VmVDSmo3eFpoV0lZLUVPaHMtY1NZYVZxTTkyRDNMd1dxWWpVNEdZbzhYRVZOVlZ6bWhFNDYtMG9pMlU?oc=5",
-      "01/02|부상|Pelicans vs. Heat: Injury Report, Game Preview 1/2/2027|해외|NBA.com|https://news.google.com/rss/articles/CBMijwFBVV95cUxPLXFObXMwLUpaaGZGQmpPLXRsZ09kSThNUkFlMGk5aTNvUm0yUUlVb3pPaHN4eFQ2TDdBNDQ2N2tDSVpiXzk0SDc0LUQwWmxHcEw1cVdQc1JybkRLSjE0ZmRjZkl0b1hFTlBVVmYyb1VQMy1HZEF2cXc5cEhCZ3gyMC11czdUS3lpLWxzZGpRbw?oc=5",
+      "01/02|부상|Cooper Flagg (right arm bruise) ruled out vs. Rockets|해외|NBA.com|https://news.google.com/rss/articles/CBMif0FVX3lxTE9haUxoUkpYMzh3RHF0bU5MWnpfdzRrWldLdzdMMy1HcnNPYTdrc0prc3ExMmpZcDYxNTdxOWZaeWEtTGlXUUpCOXZrTkh5djExYUlPaTR0SWdtZ1FBSms5T2QxY1cxRXd2MWVCb2tzNExUbTJLVFJCcXhLWkVJeW8?oc=5",
       "12/29|부상|NBA '커리 시대' 저무나… 최근에만 두 번째 부상|국내|매일일보|https://news.google.com/rss/articles/CBMiZEFVX3lxTFAyczREQ0tLV2lhNjJNZkFRSnBxTWJfWmNRNEl5UXJvR3c4ZFljT2p0RG1rcjZoWTlpTmxJNWxWRzBNZVJlVE9sN1lSU3hVOWM4TFQ3V0U2aXpjSFBlbHdWVWxXSmc?oc=5",
       "01/03|부상|Is Josh Giddey playing tonight? Bulls vs. Lakers injury report|해외|Yahoo Sports|https://news.google.com/rss/articles/CBMijwFBVV95cUxNaG1JclRUWnlwdmozWkd3d1MzVjRHYW1HY0FhSnh3ZDlfU3BmblJLci04eGx3NGtEQnA5ZnMxVkhNYnAtc3k0QnJEdGlRU0RrWXZEQ094WFBZMnVHTFRncVU2SVhnelRzMTE4WlB0NS1Za2RObl9QcGFkRTZyb21FLVRvaEowaUo0VlIzWDEtNA?oc=5",
       "12/29|부상|[NBA] 커리, 오른쪽 무릎 골타박상 진단...\"결장 기간 길지 않을 것\"|국내|뉴스핌|https://news.google.com/rss/articles/CBMiXEFVX3lxTE9jLVEtRVk3LUJjRFVzcGZsTWVkUERBbDNXc1FIbXZCdDZCU04zZ0NiZDRPZm41Uy11ODY1cEZ5M1R5VGx3SGhMQURkOHhaUTMyQk9ZdlBEOVJaV3Np?oc=5",
-      "01/03|부상|NBA injury report: Curry, Zion listed on Saturday, January 2|해외|TalkBasket.net|https://news.google.com/rss/articles/CBMilgFBVV95cUxNd3dMY3Z6VEtsa3BKVjRvX1ZRaEc1eFBjY3hnbl9RSlczd3dzczhtMWF0LV92UTFXVXptS3RfZmFBTGEzWjB4V0o2SlZZc2U3WVJfMk5SVGdVTkgtSTBCa3NscFlGS0o0R0tfNTNBY3JTLVFVUVlpZWZDSTdlVWthODZrSVN2RGY1WFl6WUdXUVZrVDdrVVE?oc=5",
+      "01/02|부상|Domantas Sabonis (mouth) off injury report Saturday|해외|FantasyPros|https://news.google.com/rss/articles/CBMingFBVV95cUxQVjEzMHpzanFaTDY4MWhZQjFxM2NQWXkyVFNibnk3UUNWUjhid3FOdTVydTIyak9hR0RPRkF4WWNyNlNCeGVCM3YtbEhBWS1QOXlGbkdqT2RRNURLZzVydjVHYTZNRDhIQW1OUUxVS013cVlVUGEtRWxJY3JpbVFIUWlWQUFLTkV3Y1pJdEZaWUVWaTdaNDZwcHQ0Ry1DZ9IBowFBVV95cUxQd0MzSGhKUThoSmhCRmViamREQktXTnFnLXZQOEp1QlhMcGFoZmszeDJvWkI0R21wMm9STlhHOGdlVGIwNjQyUW01WWhGWEtnUHZGT0JTZS0zLTNnMkNpZTEwSmFxREkyZXNtblZNbkZ2R195UnRnV0pwNUxOSHl4MmtMMW5EOXZKQU0zNU9MSWZ5ODRmbFp3TGoxVUdtcmhlZTNn?oc=5",
       "12/29|부상|NBA 슈퍼스타 커리, 큰 부상 피했다…무릎 타박상 진단|국내|뉴시스|https://news.google.com/rss/articles/CBMiYEFVX3lxTFB3b3F4N0NHMnAyalhlZjBTZlhRZFRIc1RYc2RCMUUyTzJUNk04X2tOckFUd19vZDN0ZmlINWJtZmoyb29KTTI4TlZsbENidV9pVkxvQ2hlREZJOTJQeDRWdNIBeEFVX3lxTFB4dnJ0Tm93dERndl9xRUd0aUJCUHpHUDBSNWs1LTY0eWJ6Q2l3YU1Cek5BTmw4SUM0eUdVdzc4SzZxZWF3QjdsVDhEcGswLXF4VXBvWmRLY2xDR2k1Tmd0LUZvLUY0VnlqdGtuNU1ZR2c3cjdMczJidw?oc=5",
-      "01/02|부상|Trevon Brazile (thumb) off injury report Saturday|해외|FantasyPros|https://news.google.com/rss/articles/CBMimwFBVV95cUxNM1o5SU9IMVE5SmZ5eEVWSnBfQlRYOHNRaFYyVlpLY2pQQTE1RlRqeXNLQkJjbmR6dE9zd1hRVmNSNWktb0xIWXNVMHVDWUdMQ1pVVjNnWG94a2Q0eUtsMTV6S0FIaFJRTmROVmY4WjdyNzYtZHlYckhSWXRYWU44dVMtRG81Y1JXUFZoWTlwTjBVVGRPQXB4Rm5rTdIBoAFBVV95cUxPdUFwRVVsTTFkekNBYmkzODBCeE1hdHliM2FST3Z2UW04ZndVUXV1Tjh0VUY3VFZGMDVaSmI0azVVMDBtNjFjWExuX0MxNkRQR1MzU01tY256Z09iU0xiXzI2SlZjaUdfNzFicnd2YjFRUlE0ZXBpX3M2ZEppV0Fla0ZtVWNiY0hDSXNKZ0gzTGVnTkFBUmljMWo3c2phRVRX?oc=5",
-      "01/02|부상|이제 와서 무슨 의미가 있나... 상대 부상 유발한 최악의 더티 파울→NBA 뒤늦게 오심 인정 \"플래그런트 2로 정정\"|국내|루키|https://news.google.com/rss/articles/CBMia0FVX3lxTFBPTVlxNmE3RHdvVm9PMWs2bVYtcVktV1BhZlN3YVRXZllLUm42Tjd4NUIyY0k3QmpPMjJnNHoxNE0xY0pCZTlXckNkd2tuempNaHZWS2laVlV5N19fUzdrZ2JDZVRkLWxxcUln?oc=5",
+      "01/03|부상|NBA injury report: Curry, Zion listed on Saturday, January 2|해외|TalkBasket.net|https://news.google.com/rss/articles/CBMilgFBVV95cUxNd3dMY3Z6VEtsa3BKVjRvX1ZRaEc1eFBjY3hnbl9RSlczd3dzczhtMWF0LV92UTFXVXptS3RfZmFBTGEzWjB4V0o2SlZZc2U3WVJfMk5SVGdVTkgtSTBCa3NscFlGS0o0R0tfNTNBY3JTLVFVUVlpZWZDSTdlVWthODZrSVN2RGY1WFl6WUdXUVZrVDdrVVE?oc=5",
+      "12/29|부상|'휴~' NBA 커리, 장기 부상 피했다…무릎 타박상 진단|국내|뉴스1|https://news.google.com/rss/articles/CBMiWkFVX3lxTE9IQzVWa3dtc1BETFgzRWpFUENPc2s2bU1PZFk3cW5pQXA2azdtdXYxbnJYNVM3ZzVRMUo4LXpvREhwRVNfQzJUN0l4LWRNSjVEUmUxSmxncFZmdw?oc=5",
       "01/03|부상|Craig Porter Injury: Late addition to injury report|해외|RotoWire|https://news.google.com/rss/articles/CBMipgFBVV95cUxPWEdyUnp4OHVZVTMwTXlpVWU1bGV6MUlSRTNyLWFtSjM1b3pjU1Q0U0wyMUhCUGwtcXpQMGUyb0o1d2UweER5ZVVoT3EwdWtTdl9ILWNJWU9mTmRka2lBdDloX3JRVkdMdjMtdC1WckI5RGctdm94M0lIMFN6dGRnTzRLUHYxbU1yTUxrejdtRjdtWkg3aVpma0taMUxrdGVrbXVqdXRn?oc=5",
       "01/02|계약|'NBA 콜업 가능할까?' 이현중, 5일부터 NBA 30개 구단과 협상 가능...10일 계약 따낼까|국내|조선일보|https://news.google.com/rss/articles/CBMihgFBVV95cUxQd2d6TTlRaXdDbnpNZUpmZVBhdTkxZWJNTkhuUXBnd3pqZm5aNjh1T3ZWM2JNWmhXOW1fbl9mV3VUaHFYZ0p6d1YzdHI5QWMxX29yWml3OFFENWNpcktMOHVTbnlPeDBNQUZLV082cV9KM0EwN1pGRlNISzZxal9fVVJ2UEo2dw?oc=5",
       "01/03|계약|Fantasy basketball adds, NBA bets: How to bet Anthony Davis' debut with Warriors|해외|ESPN|https://www.espn.com/fantasy/basketball/story/_/id/50945271/fantasy-basketball-tips-nba-betting-picks-today",
-      "01/02|계약|\"슈팅 그 이상의 능력을 갖췄다\" 美 매체도 주목한 이현중, NBA 입성 기회 찾아올까|국내|일간스포츠|https://news.google.com/rss/articles/CBMiW0FVX3lxTE5RZHIzRDU4R1ROd2JMS0pVMjI0NEQ0ZGM5TU0xODNzSjBTR0xPeTZQSlBrVzZwSDBYaFJZSk1yalJOVU81dnQ2YjZaeXN5Rng5NjVxMHBKeExFV0k?oc=5",
-      "01/02|계약|Rockets have fallen 'way below' standard, Durant says, as skid reaches four|해외|ESPN|https://www.espn.com/nba/story/_/id/50943205/durant-stresses-urgency-next-game-rockets-skid-hits-4",
       "12/30|계약|윈터 쇼케이스서 아쉬움 남긴 이현중, 남은 NBA 진출 방법은|국내|쿠키뉴스|https://news.google.com/rss/articles/CBMiY0FVX3lxTE1rZm9TS1VYNlBpQ0NSRU9nVml5WnhvZTV3bEE5SVRsWkdEaV9kdDl2bTNCRHROVm94OEpwT1EyUGRHd1U1RWJEdy1vNGZYZUJZTmE1TXZkUlZPZjlBRkVqbFkydw?oc=5",
-      "01/02|계약|Nuggets' Kris Dunn suspended 1 game for 'forcibly' hitting Rudy Gobert in face|해외|ESPN|https://www.espn.com/nba/story/_/id/50942409/nuggets-kris-dunn-suspended-1-game-nba",
+      "01/02|계약|Rockets have fallen 'way below' standard, Durant says, as skid reaches four|해외|ESPN|https://www.espn.com/nba/story/_/id/50943205/durant-stresses-urgency-next-game-rockets-skid-hits-4",
       "12/27|계약|NBA 문 두드리는 이현중…‘투웨이 계약’이냐, ‘10일 계약’이냐|국내|시사저널|https://news.google.com/rss/articles/CBMib0FVX3lxTFBnX3ZyT2ExM3h3NkZ0Mzk5ZkloVHI0WVZaa215OENwM2tXRmUycVNlaGxTbGJMRFJzUlpRd3VMdElGc2tmNVRfY2lNVVJMV1ZtNTRfZzkyZDF1UU9pYUdIdEdqOFBRQjFpYnJ5UEFYONIBc0FVX3lxTFBRaVktWktPWWlZek1VOWZ0THRDZTRTbmw5ZlVaVUY5ZnhVUmFmeXVucng2VXJxQ0pqMzN4d1V1WVlyYVQ3RkVSbDlyM0ZJN05MZmluTHRsR2RWWW1XWGtwSy1DMmozQzZSVDFlWHY5ZWhWZjQ?oc=5",
+      "01/02|계약|Nuggets' Kris Dunn suspended 1 game for 'forcibly' hitting Rudy Gobert in face|해외|ESPN|https://www.espn.com/nba/story/_/id/50942409/nuggets-kris-dunn-suspended-1-game-nba",
+      "01/02|계약|\"슈팅 그 이상의 능력을 갖췄다\" 美 매체도 주목한 이현중, NBA 입성 기회 찾아올까|국내|일간스포츠|https://news.google.com/rss/articles/CBMiW0FVX3lxTE5RZHIzRDU4R1ROd2JMS0pVMjI0NEQ0ZGM5TU0xODNzSjBTR0xPeTZQSlBrVzZwSDBYaFJZSk1yalJOVU81dnQ2YjZaeXN5Rng5NjVxMHBKeExFV0k?oc=5",
       "12/27|계약|Knicks sign Karl-Anthony Towns to 4-year contract extension|해외|NBA.com|https://news.google.com/rss/articles/CBMiaEFVX3lxTFBMWjhydTlrX01ZbGdYTDl4eG9RSldiM1pLdzhTSEdUdTZSYkNwMXU0T3RzcC1fSWVYSEtkUm5IZTRsQ2kyV1VDWU0tNzc3RzNqdWpHWUt0d0JJN0tyaEE2N2hmX05LbzFo?oc=5",
       "12/24|계약|NBA 듀랜트, 후원 계약 해지된 나이키 농구화 신고 펄펄|국내|연합뉴스|https://news.google.com/rss/articles/CBMiW0FVX3lxTFBTQ1RfeDU3TXZiNUJMY1dodU5pWThkNTI5cmZuSkpjYllFR3dfV0hnT0gzeWVrNldnTzNlSXRTZm5hb1Z6OHNKXzY3ajhtbXVZVnRISUpTRXVFWjDSAWBBVV95cUxOMm1vYnh5VldLRER5azhMR0Q0dE5UN2MyWWZpZF9XaHQ4czc2VEVZQTZ2Z3M2LW83ckY2d0oyQTFRZzdaUW43MGo3aGx3RUdpVDFlbERySjZSdVZHR09yVEc?oc=5",
       "01/01|계약|Anthony Davis, Mike Dunleavy both hoping for ‘long-term' Warriors partnership|해외|NBC Sports Bay Area & California|https://news.google.com/rss/articles/CBMitAFBVV95cUxPdGlXLWVkQnhHUGw3aW5uR0N0NUNzQ1Rwa0R3SHJNZkJDQVNaWm5nNTVWdnd2NmlZWkdMS2YtU3NrRGNkZnEyOWl4MGlPMlBGaWduc3BjWGJQTHg0SUxNVkZ2Q0FGQVd1SzlNWllZUXpsNW9udjVOU3BMMGRiMHBNdzdaRGFqNFMzSWJtZU9VYVBZNWtCV1dkNjJnS1cxcEtUS0xEQXpCVTk5X0tmdGNHR1EtUzfSAbwBQVVfeXFMTl9mQ1hkZ2l1Qk9SYkl5U0MwM2lacnh1bzZnaTlldHh0ZExfVWhqaERoeWNNOVRkNkoxUGZjNHdMbHV0Y0NCNWV5LWdnRzVrN2tEX1NzaWRTZGdIUFhfUVk1QjVGZGxJTmZ3QzlsS1Nmd0pMTHU1cDZBWTFCUWdsY3F0V013LTFZNWZtQjJIM1JWZkNJT1FfSDhtN19RNjlPeVp0WlctazlheDJJeFZGRHFjWkNNaWRkSnVneUg?oc=5",
       "01/02|이슈|이현중의 뭉클한 새해 인사 \"관심과 응원 덕분에 먼 타지에서도 외롭지 않았다\"... NBA 도전은 계속된다|국내|머니투데이|https://news.google.com/rss/articles/CBMiakFVX3lxTE9KNzlTdFhVdnJQSUFwazlCeFdxNUlheGZxV3FiOVpWR09iREhYSzN0U2Y2RlBINFFnTTFmZERkdUhsZFQyZldlUzNWMUZkSWVyTlhHUlVseUlzbjFnc2ROMWtSeGwxM2xlNlHSAW9BVV95cUxPTlpGUG9oMk9FMk80S1FRMTF1QURxT1RZVW1nQmJMbWRmbkZCejdTTUdVenZ0c01NZ05LVXpkVE9ZU05DWkRUWUxnZTdycVdPQW9IU0E0dVpnbDJmTHBvaS1BdHBOamxLekN5Nk1LYXM?oc=5",
       "01/02|이슈|KD sounds off on Rockets after 4-game losing streak|해외|ESPN|https://www.espn.com/video/clip/_/id/50944636/kd-sounds-rockets-4-game-losing-streak",
-      "12/31|이슈|NBA 동부 선두 보스턴 13연승 질주…테이텀 3쿼터 18점|국내|뉴시스|https://news.google.com/rss/articles/CBMiYEFVX3lxTFB2Zm9uckpzRWoybUk3Z0dqU29fTWQ3ZjlfcEhMeFhOel95aVcxYUp5OWFXMGE3cUNvS3IxT000dFZHLXd0eXBKVS1ieC1DQzRmV01mNzBfZ3QwY2RHQTlMT9IBeEFVX3lxTE95cGxjMzJjY2ZqMl9ObkRqS3JIaDVvVWZtSXJMZjg2WWZuTFlTckl6Z09POXFwcnFKQUk2cEh4eGdiR0RuVnFaZ3hOMEZ6VmV3MnhGY0RDUGdjMXExSnJ5aURvOTBsNlNRVlhDWHMxa2J5S011WmV1aA?oc=5",
-      "01/02|이슈|Without Jayson Tatum, Paul George keeps Celtics surging in 14th straight victory|해외|ESPN|https://www.espn.com/nba/story/_/id/50943121/george-scores-33-points-boston-celtics-win-14th-straight",
-      "12/31|이슈|‘12월 전승’ NBA 보스턴 셀틱스, 시카고 115-100 제압하고 파죽의 13연승… 프리처드 27점 맹폭|국내|데일리스포츠한국|https://news.google.com/rss/articles/CBMie0FVX3lxTE8zOTY0MUd4dkFoeXhsY3lERmxCUmhfcm0xZ3dBLWluRThwMDhQUlJXM2FicW5Scno5UWdBbkZtc1hJQThhYjZaaWMxcnI4UlA4eU9YTGdYUEtRME9mOFVHSk83b0pVUXJrcHNtaUw2d0lxZ0U3RFBGRUg2Z9IBf0FVX3lxTE1tWDNtZURkX29heHpFX1VoVG9yNzNJVXo5MmIwQU1xUjBnb3F1SFhRdElfM1M3NjdvRmZFM0VkbURMQ1JyUG8tY3Yza082TnhpTFBiZHhueU5kMVlDblBnLWdNRUVBalN3R3pNRTZ1WUlkaXhJZlo4cmMxYXdIVVU?oc=5",
-      "01/02|이슈|Steph on the Warriors trading Draymond: 'It was obviously a shock'|해외|ESPN|https://www.espn.com/video/clip/_/id/50943013/was-obviously-shock",
       "01/02|이슈|42세에도 건재한 르브론, 또 NBA 최고령 트리플더블|국내|뉴시스|https://news.google.com/rss/articles/CBMiYEFVX3lxTE14d2drOHVvZy1vYjNMMDBqNXE0bnAtM01wNzdlNTQya1JVUDVnWHROeERUNlYtQW1qaHlMMWdZckhUUWYzWDBsazA1cnhrb1RRSC1CMFhoaUg5Z1Y2X29URdIBeEFVX3lxTE9QWVM3WndUM3hYVV84TmhGYno2QUlWYVFJSnp0UWRzZGxmWVJwZ3YySWZSM0JRLUI2czVOVkJPY3l3c0RLYkRFRVVkcEU4SUpxWUhFcXBrdzAzWmV3YzlQd3lVcEhLOFlaTTM3VVNiT3lFeVRYdGluQQ?oc=5",
-      "01/02|이슈|Boston Celtics vs. Utah Jazz: Game Highlights|해외|ESPN|https://www.espn.com/video/clip/_/id/50942945/game-highlights",
+      "01/02|이슈|Without Jayson Tatum, Paul George keeps Celtics surging in 14th straight victory|해외|ESPN|https://www.espn.com/nba/story/_/id/50943121/george-scores-33-points-boston-celtics-win-14th-straight",
       "01/02|이슈|NBA 승부조작 의혹 터졌다! 5초간 패스 안하기→패배 직후 주먹 쥐며 '회심의 웃음' 들통|국내|머니투데이|https://news.google.com/rss/articles/CBMiakFVX3lxTE5kVzFFTUhqQnVhZjZ2WWktZ2h0SkpiSGpzZm1vTm94V0dISmo5cWFnMDBUMG93c1JwZ2tZMVBJQUxseU1zRmxDTDJzMjVMWmpIRzZFV1paYjF3UWl4WXJsSFVmbnlwZUtZb3fSAW9BVV95cUxOVFV2R1B6TjMxcTFoUnh0ZVV2Ty04M05xZWlDUmlkTDctRWdIVTNXZ0dhRDZfQkJyRlJLVnN1eWtIbUk1T2FJWC0zaEszeEFlYnNNX2JHRm1zM1YtRlEyYTFGWl81Ym94U2E1ZlpuZ3M?oc=5",
+      "01/02|이슈|Steph on the Warriors trading Draymond: 'It was obviously a shock'|해외|ESPN|https://www.espn.com/video/clip/_/id/50943013/was-obviously-shock",
+      "01/01|이슈|'웸반야마 31점 폭발' NBA 샌안토니오, 7연승 신바람…시즌 30승 선착|국내|뉴시스|https://news.google.com/rss/articles/CBMiYEFVX3lxTE4yZHpsc01KUTNRMHZGWUM5WmZmNTF4QmVHX3IwM2ZwWjRJQ2Y1VVB0ZEpYQVFiYVI2SkROcTRSWEFjVkgyNWJUcEE2SjEzUGZZWi1pVnFpRTdYZERoZUdibdIBeEFVX3lxTE9landhYUNxMnJJeWNhYkVoRzNLQmJtT1ZPbk00QlQ1MXo3cDJFeHRUTTBYTHZlT2ZnRlRocmFmTHFIc0x5bHQ0cGxzSTJxd09ONDFDdDY4WE93QmdNQXNjNEhqLU9xTkRTZ3h3YU1ESG05Y3djVm9CTA?oc=5",
+      "01/02|이슈|Boston Celtics vs. Utah Jazz: Game Highlights|해외|ESPN|https://www.espn.com/video/clip/_/id/50942945/game-highlights",
+      "01/02|이슈|MVP 예약! 웸반야마, 24득점 10리바운드 더블더블…샌안토니오, 워싱턴 꺾고 8연승 질주|국내|마이데일리|https://news.google.com/rss/articles/CBMiYEFVX3lxTE03ZDdEUjhjRTc4WmFub1loNzlHeTRaXzBad0FPTUFVS1gyOVlXaVMtY21OUzVPXzBWS081eHQ3dloydVMwWUpXQ1BiZmFpNVJueG5uM1lzaTdvTFVxZ1Y2bA?oc=5",
       "01/02|이슈|76ers' LeBron James, two days after turning 42, bags second triple-double in row|해외|ESPN|https://www.espn.com/nba/story/_/id/50942817/76ers-lebron-james-breaks-own-mark-oldest-triple-double"
     ]
   },
   "live/standings": {
-    "at": "1월 3일 03:37 KST",
+    "at": "1월 3일 05:28 KST",
     "rows": [
       "BOS|26|8|21-3|5-0|14-2|12-6|0-0|0-0|10-0|W14",
       "PHI|23|12|17-8|4-1|11-6|12-6|0-0|0-0|5-5|W1",
@@ -954,8 +955,8 @@
     ]
   },
   "live/allstar": {
-    "at": "1월 3일 03:37 KST",
-    "date": "1월 3일 03:37 KST (스탯 기반 자동 집계)",
+    "at": "1월 3일 05:28 KST",
+    "date": "1월 3일 05:28 KST (스탯 기반 자동 집계)",
     "url": "",
     "east": [
       [
@@ -1063,7 +1064,7 @@
     ]
   },
   "live/draft": {
-    "at": "1월 3일 03:37 KST",
+    "at": "1월 3일 05:28 KST",
     "rows": [
       "Quentin Coleman|SG/PG|Illinois|6-4|180|1|18.9|24.9|8.5|5.5|0.0|3.4",
       "Tyran Stokes|SF|Kansas|6-8|230|1|19.7|21.5|11.1|3.1|0.8|1.6",
@@ -1123,7 +1124,7 @@
     "rows": []
   },
   "live/games": {
-    "at": "1월 3일 03:37 KST",
+    "at": "1월 3일 05:28 KST",
     "rows": [
       "2026-12-30T00:00:00Z|CHI|ATL|111|112|F|",
       "2026-12-30T00:00:00Z|ORL|CHA|79|102|F|",
@@ -1155,11 +1156,11 @@
       "2027-01-02T01:00:00Z|PHI|MIL|113|101|F|",
       "2027-01-02T01:30:00Z|DAL|HOU|114|104|F|",
       "2027-01-02T02:30:00Z|BOS|UTA|121|107|F|",
-      "2027-01-02T18:00:00Z|CLE|CHA|33|29|L|9:48 - 2nd"
+      "2027-01-02T18:00:00Z|CLE|CHA|117|112|L|3.1 - 4th"
     ]
   },
   "rosters/ATL": {
-    "at": "1월 3일 03:37 KST",
+    "at": "1월 3일 05:28 KST",
     "players": [
       "Nickeil Alexander-Walker|ATL|7|G|6-5|205|Virginia Tech|Canada",
       "Rafael Castro|ATL|30|F|6-9|224|George Washington|USA",
@@ -1182,7 +1183,7 @@
     ]
   },
   "rosters/BKN": {
-    "at": "1월 3일 03:37 KST",
+    "at": "1월 3일 05:28 KST",
     "players": [
       "Tyler Bilodeau|BKN|34|F|6-8|228|UCLA|USA",
       "Mikel Brown Jr.|BKN|0|G|6-5|180|Louisville|USA",
@@ -1205,7 +1206,7 @@
     ]
   },
   "rosters/BOS": {
-    "at": "1월 3일 03:37 KST",
+    "at": "1월 3일 05:28 KST",
     "players": [
       "Devin Carter|BOS|99|G|6-2|188|Providence|USA",
       "Chris Cenac Jr.|BOS|12|F|6-11|240|Houston|USA",
@@ -1227,7 +1228,7 @@
     ]
   },
   "rosters/CHA": {
-    "at": "1월 3일 03:37 KST",
+    "at": "1월 3일 05:28 KST",
     "players": [
       "Michael Ajayi|CHA|10|F|6-7|228|Butler|USA",
       "Grayson Allen|CHA|8|G|6-3|198|Duke|USA",
@@ -1250,7 +1251,7 @@
     ]
   },
   "rosters/CHI": {
-    "at": "1월 3일 03:37 KST",
+    "at": "1월 3일 05:28 KST",
     "players": [
       "Tobe Awaka|CHI|19|F|6-8|255|Arizona|USA",
       "Matas Buzelis|CHI|14|F|6-8|209||",
@@ -1272,7 +1273,7 @@
     ]
   },
   "rosters/CLE": {
-    "at": "1월 3일 03:37 KST",
+    "at": "1월 3일 05:28 KST",
     "players": [
       "Jarrett Allen|CLE|31|C|6-9|243|Texas|USA",
       "Zack Austin|CLE|55|G|6-5|216|Pittsburgh|USA",
@@ -1294,7 +1295,7 @@
     ]
   },
   "rosters/DAL": {
-    "at": "1월 3일 03:37 KST",
+    "at": "1월 3일 05:28 KST",
     "players": [
       "Santi Aldama|DAL|34|F|7-0|215|Loyola Maryland|Spain",
       "Tarik Biberovic|DAL|13|F|6-7|218||Bosnia & Herzegovina",
@@ -1317,7 +1318,7 @@
     ]
   },
   "rosters/DEN": {
-    "at": "1월 3일 03:37 KST",
+    "at": "1월 3일 05:28 KST",
     "players": [
       "Marvin Bagley III|DEN|3|F|6-10|235|Duke|USA",
       "Christian Braun|DEN|0|G|6-6|220|Kansas|USA",
@@ -1339,7 +1340,7 @@
     ]
   },
   "rosters/DET": {
-    "at": "1월 3일 03:37 KST",
+    "at": "1월 3일 05:28 KST",
     "players": [
       "John Collins|DET|20|F|6-9|226|Wake Forest|USA",
       "Cade Cunningham|DET|2|G|6-6|220|Oklahoma State|USA",
@@ -1362,7 +1363,7 @@
     ]
   },
   "rosters/GSW": {
-    "at": "1월 3일 03:37 KST",
+    "at": "1월 3일 05:28 KST",
     "players": [
       "Charles Bassey|GSW|28|C|6-10|230|Western Kentucky|Nigeria",
       "Jimmy Butler III|GSW|10|F|6-6|230|Marquette|USA",
@@ -1383,7 +1384,7 @@
     ]
   },
   "rosters/HOU": {
-    "at": "1월 3일 03:37 KST",
+    "at": "1월 3일 05:28 KST",
     "players": [
       "Steven Adams|HOU|12|C|6-11|265|Pittsburgh|New Zealand",
       "Bogdan Bogdanovic|HOU|31|G|6-5|225||Serbia",
@@ -1405,7 +1406,7 @@
     ]
   },
   "rosters/IND": {
-    "at": "1월 3일 03:37 KST",
+    "at": "1월 3일 05:28 KST",
     "players": [
       "Kobe Brown|IND|24|G|6-7|250|Missouri|USA",
       "Johnny Furphy|IND|12|G|6-8|200|Kansas|Australia",
@@ -1428,7 +1429,7 @@
     ]
   },
   "rosters/LAC": {
-    "at": "1월 3일 03:37 KST",
+    "at": "1월 3일 05:28 KST",
     "players": [
       "Bradley Beal|LAC|3|G|6-4|207|Florida|USA",
       "Cam Christie|LAC|24|G|6-5|190|Minnesota|USA",
@@ -1450,7 +1451,7 @@
     ]
   },
   "rosters/LAL": {
-    "at": "1월 3일 03:37 KST",
+    "at": "1월 3일 05:28 KST",
     "players": [
       "Cameron Carr|LAL|43|G|6-5|184|Baylor|USA",
       "Carson Cooper|LAL|20|C|6-11|245|Michigan State|USA",
@@ -1474,7 +1475,7 @@
     ]
   },
   "rosters/MEM": {
-    "at": "1월 3일 03:37 KST",
+    "at": "1월 3일 05:28 KST",
     "players": [
       "Cameron Boozer|MEM|27|F|6-8|253|Duke|USA",
       "Cedric Coward|MEM|23|F|6-5|206|Washington State|USA",
@@ -1498,7 +1499,7 @@
     ]
   },
   "rosters/MIA": {
-    "at": "1월 3일 03:37 KST",
+    "at": "1월 3일 05:28 KST",
     "players": [
       "Bam Adebayo|MIA|13|C|6-9|260|Kentucky|USA",
       "Giannis Antetokounmpo|MIA|7|F|6-11|243||Greece",
@@ -1520,7 +1521,7 @@
     ]
   },
   "rosters/MIL": {
-    "at": "1월 3일 03:37 KST",
+    "at": "1월 3일 05:28 KST",
     "players": [
       "Nate Ament|MIL|15|F|6-10|211|Tennessee|USA",
       "Brayden Burries|MIL|0|G|6-4|215|Arizona|USA",
@@ -1542,7 +1543,7 @@
     ]
   },
   "rosters/MIN": {
-    "at": "1월 3일 03:37 KST",
+    "at": "1월 3일 05:28 KST",
     "players": [
       "LaMelo Ball|MIN|1|G|6-7|180||USA",
       "Joan Beringer|MIN|19|F|6-11|230||France",
@@ -1564,7 +1565,7 @@
     ]
   },
   "rosters/NOP": {
-    "at": "1월 3일 03:37 KST",
+    "at": "1월 3일 05:28 KST",
     "players": [
       "Saddiq Bey|NOP|41|F|6-8|215|Villanova|USA",
       "Malik Dia|NOP|8|F|6-9|250|Ole Miss|USA",
@@ -1587,7 +1588,7 @@
     ]
   },
   "rosters/NYK": {
-    "at": "1월 3일 03:37 KST",
+    "at": "1월 3일 05:28 KST",
     "players": [
       "Jaden Akins|NYK|14|G|6-4|195|Michigan State|USA",
       "Jose Alvarado|NYK|5|G|6-0|179|Georgia Tech|USA",
@@ -1609,7 +1610,7 @@
     ]
   },
   "rosters/OKC": {
-    "at": "1월 3일 03:37 KST",
+    "at": "1월 3일 05:28 KST",
     "players": [
       "Brooks Barnhizer|OKC|23|F|6-6|226|Northwestern|USA",
       "Alex Caruso|OKC|9|G|6-5|186|Texas A&M|USA",
@@ -1632,7 +1633,7 @@
     ]
   },
   "rosters/ORL": {
-    "at": "1월 3일 03:37 KST",
+    "at": "1월 3일 05:28 KST",
     "players": [
       "Paolo Banchero|ORL|5|F|6-10|250|Duke|USA",
       "Desmond Bane|ORL|3|G|6-6|215|TCU|USA",
@@ -1655,7 +1656,7 @@
     ]
   },
   "rosters/PHI": {
-    "at": "1월 3일 03:37 KST",
+    "at": "1월 3일 05:28 KST",
     "players": [
       "Dominick Barlow|PHI|25|F|6-9|238||",
       "Adem Bona|PHI|30|C|6-10|239|UCLA|Nigeria",
@@ -1677,7 +1678,7 @@
     ]
   },
   "rosters/PHX": {
-    "at": "1월 3일 03:37 KST",
+    "at": "1월 3일 05:28 KST",
     "players": [
       "Devin Booker|PHX|15|G|6-5|206|Kentucky|USA",
       "Jamaree Bouyea|PHX|17|G|6-2|180|San Francisco|USA",
@@ -1699,7 +1700,7 @@
     ]
   },
   "rosters/POR": {
-    "at": "1월 3일 03:37 KST",
+    "at": "1월 3일 05:28 KST",
     "players": [
       "Deni Avdija|POR|8|F|6-8|228||Israel",
       "Toumani Camara|POR|33|F|6-7|230|Dayton|Belgium",
@@ -1722,7 +1723,7 @@
     ]
   },
   "rosters/SAC": {
-    "at": "1월 3일 03:37 KST",
+    "at": "1월 3일 05:28 KST",
     "players": [
       "Precious Achiuwa|SAC|9|F|6-8|243|Memphis|Nigeria",
       "Darius Acuff Jr.|SAC|5|G|6-2|186|Arkansas|USA",
@@ -1744,7 +1745,7 @@
     ]
   },
   "rosters/SAS": {
-    "at": "1월 3일 03:37 KST",
+    "at": "1월 3일 05:28 KST",
     "players": [
       "Harrison Barnes|SAS|40|F|6-8|225|North Carolina|USA",
       "Maliq Brown|SAS|15|F|6-9|235|Duke|USA",
@@ -1766,7 +1767,7 @@
     ]
   },
   "rosters/TOR": {
-    "at": "1월 3일 03:37 KST",
+    "at": "1월 3일 05:28 KST",
     "players": [
       "Kyle Anderson|TOR|12|F|6-8|230|UCLA|USA",
       "Scottie Barnes|TOR|4|F|6-8|237|Florida State|USA",
@@ -1789,7 +1790,7 @@
     ]
   },
   "rosters/UTA": {
-    "at": "1월 3일 03:37 KST",
+    "at": "1월 3일 05:28 KST",
     "players": [
       "Jonas Aidoo|UTA|13|C|6-11|240|Arkansas|USA",
       "Ace Bailey|UTA|19|G|6-9|200|Rutgers|USA",
@@ -1812,7 +1813,7 @@
     ]
   },
   "rosters/WAS": {
-    "at": "1월 3일 03:37 KST",
+    "at": "1월 3일 05:28 KST",
     "players": [
       "Deandre Ayton|WAS|8|C|7-0|252|Arizona|Bahamas",
       "Bub Carrington|WAS|7|G|6-4|190|Pittsburgh|USA",
@@ -1835,7 +1836,7 @@
     ]
   },
   "live/salary": {
-    "at": "1월 3일 03:37 KST (액티브 435건 · 데드캡 36건)",
+    "at": "1월 3일 05:28 KST (액티브 435건 · 데드캡 36건)",
     "rows": [
       "Jalen Johnson|ATL|30000000|A|30000000|30000000|30000000",
       "Dyson Daniels|ATL|25000000|A|25000000|25000000|25000000",
