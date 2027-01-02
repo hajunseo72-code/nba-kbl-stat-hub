@@ -2856,7 +2856,7 @@
           f.t = g.me;
           f.sal = [capFor(g.yr).min * 0.5];
           f.opt = [''];
-          f.tw = !K;
+          f.tw = !KBL;
           mail(
             g,
             'deal',
