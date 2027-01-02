@@ -98,6 +98,17 @@ def _norm_game_date(raw):
     return ''
 
 def _norm_game_time(raw):
+    s = str(raw or '').strip()
+    m = re.search(r'(\d{1,2}):(\d{2})', s)
+    if m:
+        return f'{int(m.group(1)):02d}:{m.group(2)}'
+    d = re.sub(r'\D', '', s)
+    if len(d) in (4, 6):
+        return f'{int(d[:2]):02d}:{d[2:4]}'
+    if len(d) == 3:
+        return f'{int(d[0]):02d}:{d[1:3]}'
+    return ''
+
 def _find_game_time(g):
     for k in ('gameTime', 'gtime', 'gmTime', 'startTime', 'matchTime', 'playTime', 'gameStartTime', 'gmStartTime', 'startTm', 'game_time', 'g_time', 'gameHour', 'time'):
         t = _norm_game_time(g.get(k))
@@ -108,16 +119,6 @@ def _find_game_time(g):
             t = _norm_game_time(v)
             if t:
                 return t
-    return ''
-    s = str(raw or '').strip()
-    m = re.search(r'(\d{1,2}):(\d{2})', s)
-    if m:
-        return f'{int(m.group(1)):02d}:{m.group(2)}'
-    d = re.sub(r'\D', '', s)
-    if len(d) in (4, 6):
-        return f'{int(d[:2]):02d}:{d[2:4]}'
-    if len(d) == 3:
-        return f'{int(d[0]):02d}:{d[1:3]}'
     return ''
 
 def sync_kbl_official_api(data, now, max_new_boxes=6):
