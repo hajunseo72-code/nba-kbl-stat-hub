@@ -98,6 +98,17 @@ def _norm_game_date(raw):
     return ''
 
 def _norm_game_time(raw):
+def _find_game_time(g):
+    for k in ('gameTime', 'gtime', 'gmTime', 'startTime', 'matchTime', 'playTime', 'gameStartTime', 'gmStartTime', 'startTm', 'game_time', 'g_time', 'gameHour', 'time'):
+        t = _norm_game_time(g.get(k))
+        if t:
+            return t
+    for k, v in g.items():
+        if any(w in str(k).lower() for w in ('time', 'tm', 'hour')):
+            t = _norm_game_time(v)
+            if t:
+                return t
+    return ''
     s = str(raw or '').strip()
     m = re.search(r'(\d{1,2}):(\d{2})', s)
     if m:
@@ -165,7 +176,7 @@ def sync_kbl_official_api(data, now, max_new_boxes=6):
         if not isinstance(g, dict):
             continue
         d_str = _norm_game_date(_pick(g, 'gameDate', 'gdate', 'matchDate', 'date', 'playDate'))
-        t_str = _norm_game_time(_pick(g, 'gameTime', 'gtime', 'gmTime', 'startTime', 'matchTime', 'playTime', 'gameHour', 'time'))
+        t_str = _find_game_time(g)
         h_ab = map_kbl_team(_pick(g, 'tcodeH', 'homeTeamCode', 'homeCode'), _pick(g, 'tnameH', 'homeTeamName', 'homeName'))
         a_ab = map_kbl_team(_pick(g, 'tcodeA', 'awayTeamCode', 'awayCode'), _pick(g, 'tnameA', 'awayTeamName', 'awayName'))
         if not d_str or not h_ab or not a_ab:
