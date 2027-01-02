@@ -1,6 +1,6 @@
 {
   "stats/players": {
-    "at": "1월 2일 16:41 KST",
+    "at": "1월 2일 17:16 KST",
     "cutoff": "2027-01-02T02:30:00Z",
     "rows": [
       "Victor Wembanyama|SAS|33|1041|371|712|70|209|226|282|86|326|94|44|122|80|75|1038|27|0",
@@ -515,7 +515,7 @@
     ]
   },
   "stats/teams": {
-    "at": "1월 2일 16:41 KST",
+    "at": "1월 2일 17:16 KST",
     "cutoff": "2027-01-02T02:30:00Z",
     "rows": [
       "ATL|33|1376|3072|461|1381|543|690|438|1059|953|316|127|466|670|3756|3697",
@@ -551,7 +551,7 @@
     ]
   },
   "stats/starters": {
-    "at": "1월 2일 16:41 KST",
+    "at": "1월 2일 17:16 KST",
     "cutoff": "2027-01-02T02:30:00Z",
     "rows": [
       "ATL|20261224-DET-ATL|Nickeil Alexander-Walker|Dyson Daniels|Luguentz Dort|Onyeka Okongwu|Kingston Flemings",
@@ -845,7 +845,7 @@
   },
   "live/ladders": {
     "mvp": {
-      "at": "1월 2일 16:41 KST (시즌 스탯·승률 자동 집계)",
+      "at": "1월 2일 17:16 KST (시즌 스탯·승률 자동 집계)",
       "rows": [
         "Victor Wembanyama|SAS|1",
         "Luka Doncic|LAL|2",
@@ -860,7 +860,7 @@
       ]
     },
     "roy": {
-      "at": "1월 2일 16:41 KST (신인 스탯 자동 집계)",
+      "at": "1월 2일 17:16 KST (신인 스탯 자동 집계)",
       "rows": [
         "Darius Acuff Jr.|SAC|1",
         "Yaxel Lendeborg|GSW|2",
@@ -876,7 +876,7 @@
     }
   },
   "live/news": {
-    "at": "1월 2일 16:41 KST",
+    "at": "1월 2일 17:16 KST",
     "rows": [
       "12/30|이적|NBA 골든스테이트, '왕조 주역' 그린 내보내고 데이비스 영입|국내|연합뉴스|https://news.google.com/rss/articles/CBMiW0FVX3lxTE9Majl0Mzd5VjJtbC13WkNRZW1PUHhyS1lELTRTeW5XUDNiQVJZWk9SLUtObWNMZy12Nko1RXRITWJJTUVtdGN3Qi02TDhPRE1BQ2xYSzYxUjNxQVXSAWBBVV95cUxNUjhqbUlFSFNZczQtUE1wVUxYMktIeDJVTUVmRVhoUl9HdWNma1Z1UndGdndOMkJrSW43dXRuTjB2NnptUGNEYlR5cXJJbENvVjdNOWwtMi10MGU0Y0FhSTM?oc=5",
       "01/02|이적|Steph Curry, Steve Kerr not part of Warriors' decision to trade Draymond Green|해외|ESPN|https://www.espn.com/nba/story/_/id/50942653/steph-curry-steve-kerr-warriors-trade-draymond-green",
@@ -892,9 +892,9 @@
       "01/01|부상|76ers at Bucks: New Year's Day Game Preview and Injury Report|해외|NBA.com|https://news.google.com/rss/articles/CBMilwFBVV95cUxPUm1BZWVFc0lHNnBHX3daUHY3ckZLb2Z2T3NrSFRiR3ZQVjZod0hTZU1tOFhLZlpsa1pJM3UwUGVraUNDVkJTTU1taFVUN2VkRnJoNlB0SWlpdl90ZnlRSXk4LWF1X3lNclBjUHVuNWRnQ3hONHN1N3EyNTFZZXJqTlJ3cEJfeGdOelFzT1ZxY3hWRi1LVi1B?oc=5",
       "12/29|부상|NBA '커리 시대' 저무나… 최근에만 두 번째 부상|국내|매일일보|https://news.google.com/rss/articles/CBMiZEFVX3lxTFAyczREQ0tLV2lhNjJNZkFRSnBxTWJfWmNRNEl5UXJvR3c4ZFljT2p0RG1rcjZoWTlpTmxJNWxWRzBNZVJlVE9sN1lSU3hVOWM4TFQ3V0U2aXpjSFBlbHdWVWxXSmc?oc=5",
       "01/02|부상|NBA injury report: Flagg, Tatum listed on Friday, January 1|해외|TalkBasket.net|https://news.google.com/rss/articles/CBMilAFBVV95cUxNNVVuaUV0blVCeFVsZ2Q3YVNNSkEyUHlCZjMxVDFRa0stMVpYRHgyc293VzBDaENZVTdYVmZ3ZmpFN3g5a21GZHdJQjloWUZjWXlUbGgxQ2I4T1ZnSXp1dEViZm1CYjk1clVNSGh0Sk5lc19NcEM2U0NVRFhzS3lLT0pwZVljU2E0eVpPWlpwYTJnRkt1?oc=5",
-      "01/02|부상|이제 와서 무슨 의미가 있나... 상대 부상 유발한 최악의 더티 파울→NBA 뒤늦게 오심 인정 \"플래그런트 2로 정정\"|국내|루키|https://news.google.com/rss/articles/CBMia0FVX3lxTFBPTVlxNmE3RHdvVm9PMWs2bVYtcVktV1BhZlN3YVRXZllLUm42Tjd4NUIyY0k3QmpPMjJnNHoxNE0xY0pCZTlXckNkd2tuempNaHZWS2laVlV5N19fUzdrZ2JDZVRkLWxxcUln?oc=5",
-      "01/02|부상|Is Cooper Flagg playing tonight? Mavericks vs. Rockets injury report|해외|Yahoo Sports|https://news.google.com/rss/articles/CBMilgFBVV95cUxQZklQWWRra3Q5U21tNndjWDlrMlZVZnItVXo1ZFF5SWIyekpwSUdob0hTcW85a3paM1VlZzJiVWllRlNsYllBX0xhNmphTzdTM2d3czRYZlRYV3dMUUJyVDZtVnRWZDlEaHBobnliYUxoZUx6aWRQSkJ5c1V5YkdSbWZiRnV5dTVUY2U5enN4OUJvWkh1dVE?oc=5",
       "12/29|부상|[NBA] 커리, 오른쪽 무릎 골타박상 진단...\"결장 기간 길지 않을 것\"|국내|뉴스핌|https://news.google.com/rss/articles/CBMiXEFVX3lxTE9jLVEtRVk3LUJjRFVzcGZsTWVkUERBbDNXc1FIbXZCdDZCU04zZ0NiZDRPZm41Uy11ODY1cEZ5M1R5VGx3SGhMQURkOHhaUTMyQk9ZdlBEOVJaV3Np?oc=5",
+      "01/02|부상|Is Cooper Flagg playing tonight? Mavericks vs. Rockets injury report|해외|Yahoo Sports|https://news.google.com/rss/articles/CBMilgFBVV95cUxQZklQWWRra3Q5U21tNndjWDlrMlZVZnItVXo1ZFF5SWIyekpwSUdob0hTcW85a3paM1VlZzJiVWllRlNsYllBX0xhNmphTzdTM2d3czRYZlRYV3dMUUJyVDZtVnRWZDlEaHBobnliYUxoZUx6aWRQSkJ5c1V5YkdSbWZiRnV5dTVUY2U5enN4OUJvWkh1dVE?oc=5",
+      "01/02|부상|이제 와서 무슨 의미가 있나... 상대 부상 유발한 최악의 더티 파울→NBA 뒤늦게 오심 인정 \"플래그런트 2로 정정\"|국내|루키|https://news.google.com/rss/articles/CBMia0FVX3lxTFBPTVlxNmE3RHdvVm9PMWs2bVYtcVktV1BhZlN3YVRXZllLUm42Tjd4NUIyY0k3QmpPMjJnNHoxNE0xY0pCZTlXckNkd2tuempNaHZWS2laVlV5N19fUzdrZ2JDZVRkLWxxcUln?oc=5",
       "01/02|부상|Cooper Flagg (right arm bruise) ruled out vs. Rockets|해외|NBA.com|https://news.google.com/rss/articles/CBMif0FVX3lxTE9haUxoUkpYMzh3RHF0bU5MWnpfdzRrWldLdzdMMy1HcnNPYTdrc0prc3ExMmpZcDYxNTdxOWZaeWEtTGlXUUpCOXZrTkh5djExYUlPaTR0SWdtZ1FBSms5T2QxY1cxRXd2MWVCb2tzNExUbTJLVFJCcXhLWkVJeW8?oc=5",
       "12/29|부상|'휴~' NBA 커리, 장기 부상 피했다…무릎 타박상 진단|국내|뉴스1|https://news.google.com/rss/articles/CBMiWkFVX3lxTE9IQzVWa3dtc1BETFgzRWpFUENPc2s2bU1PZFk3cW5pQXA2azdtdXYxbnJYNVM3ZzVRMUo4LXpvREhwRVNfQzJUN0l4LWRNSjVEUmUxSmxncFZmdw?oc=5",
       "12/31|부상|NBA Week 11 Injury Report: Cooper Flagg exits early with arm injury|해외|NBC Sports|https://news.google.com/rss/articles/CBMitwFBVV95cUxNNXlDU3FjajFfMmpxOVJnaU13eEs1ck0yUHp2ZEVuNGZ6a1JHU0ladGZEd2tucXZ1TzJHMWtjRlRuZmRQLXZnMm1lYVpCVHVBTi1ZZkZTSU9LV3ViWlBHWHg0Nmp4bkNCd2x3OUNkQndSU0oya295eWR1YjR3N1FUbzd3akE1ZDgzaWZ1SE9BUWJhUDdUQ0cwV0NtajRJZkxIdTNaRjNfS011bC1mTFpNMjFmZlJXS3c?oc=5",
@@ -908,20 +908,20 @@
       "01/02|계약|Anthony Davis, Mike Dunleavy both hoping for ‘long-term' Warriors partnership|해외|NBC Sports Bay Area & California|https://news.google.com/rss/articles/CBMitAFBVV95cUxPdGlXLWVkQnhHUGw3aW5uR0N0NUNzQ1Rwa0R3SHJNZkJDQVNaWm5nNTVWdnd2NmlZWkdMS2YtU3NrRGNkZnEyOWl4MGlPMlBGaWduc3BjWGJQTHg0SUxNVkZ2Q0FGQVd1SzlNWllZUXpsNW9udjVOU3BMMGRiMHBNdzdaRGFqNFMzSWJtZU9VYVBZNWtCV1dkNjJnS1cxcEtUS0xEQXpCVTk5X0tmdGNHR1EtUzfSAbwBQVVfeXFMTl9mQ1hkZ2l1Qk9SYkl5U0MwM2lacnh1bzZnaTlldHh0ZExfVWhqaERoeWNNOVRkNkoxUGZjNHdMbHV0Y0NCNWV5LWdnRzVrN2tEX1NzaWRTZGdIUFhfUVk1QjVGZGxJTmZ3QzlsS1Nmd0pMTHU1cDZBWTFCUWdsY3F0V013LTFZNWZtQjJIM1JWZkNJT1FfSDhtN19RNjlPeVp0WlctazlheDJJeFZGRHFjWkNNaWRkSnVneUg?oc=5",
       "12/30|계약|윈터 쇼케이스서 아쉬움 남긴 이현중, 남은 NBA 진출 방법은|국내|쿠키뉴스|https://news.google.com/rss/articles/CBMiY0FVX3lxTE1rZm9TS1VYNlBpQ0NSRU9nVml5WnhvZTV3bEE5SVRsWkdEaV9kdDl2bTNCRHROVm94OEpwT1EyUGRHd1U1RWJEdy1vNGZYZUJZTmE1TXZkUlZPZjlBRkVqbFkydw?oc=5",
       "01/02|계약|New York Rangers, Joseph Veleno agree to a 2-year contract extension|해외|The New York Times|https://news.google.com/rss/articles/CBMimAFBVV95cUxQZlREYUVHOHJQa09kaFhuWXpPa1JaaG9DSjZoSXZrd3Y0U0tnM2ZNeGV3dTdxQ1ExMkRJTFdkTS1CaEdnT0M1ZGpnN3FZY1ZTb1ljcVgxVlluMUtRaTFTMUhTelFIWTd6NTdEdmFVeE9oaXBWeXVrck1jSXhISmdJM0ttZXNpMUFZUkVIQ3c5bWR5ZHNEelNuLQ?oc=5",
-      "01/02|이슈|이현중의 뭉클한 새해 인사 \"관심과 응원 덕분에 먼 타지에서도 외롭지 않았다\"... NBA 도전은 계속된다|국내|머니투데이|https://news.google.com/rss/articles/CBMiakFVX3lxTE9KNzlTdFhVdnJQSUFwazlCeFdxNUlheGZxV3FiOVpWR09iREhYSzN0U2Y2RlBINFFnTTFmZERkdUhsZFQyZldlUzNWMUZkSWVyTlhHUlVseUlzbjFnc2ROMWtSeGwxM2xlNlHSAW9BVV95cUxPTlpGUG9oMk9FMk80S1FRMTF1QURxT1RZVW1nQmJMbWRmbkZCejdTTUdVenZ0c01NZ05LVXpkVE9ZU05DWkRUWUxnZTdycVdPQW9IU0E0dVpnbDJmTHBvaS1BdHBOamxLekN5Nk1LYXM?oc=5",
       "01/02|이슈|Without Jayson Tatum, Paul George keeps Celtics surging in 14th straight victory|해외|ESPN|https://www.espn.com/nba/story/_/id/50943121/george-scores-33-points-boston-celtics-win-14th-straight",
-      "01/02|이슈|42세에도 건재한 르브론, 또 NBA 최고령 트리플더블|국내|뉴시스|https://news.google.com/rss/articles/CBMiYEFVX3lxTE14d2drOHVvZy1vYjNMMDBqNXE0bnAtM01wNzdlNTQya1JVUDVnWHROeERUNlYtQW1qaHlMMWdZckhUUWYzWDBsazA1cnhrb1RRSC1CMFhoaUg5Z1Y2X29URQ?oc=5",
       "01/02|이슈|Steph on the Warriors trading Draymond: 'It was obviously a shock'|해외|ESPN|https://www.espn.com/video/clip/_/id/50943013/was-obviously-shock",
-      "01/02|이슈|NBA 승부조작 의혹 터졌다! 5초간 패스 안하기→패배 직후 주먹 쥐며 '회심의 웃음' 들통|국내|머니투데이|https://news.google.com/rss/articles/CBMiakFVX3lxTE5kVzFFTUhqQnVhZjZ2WWktZ2h0SkpiSGpzZm1vTm94V0dISmo5cWFnMDBUMG93c1JwZ2tZMVBJQUxseU1zRmxDTDJzMjVMWmpIRzZFV1paYjF3UWl4WXJsSFVmbnlwZUtZb3fSAW9BVV95cUxOVFV2R1B6TjMxcTFoUnh0ZVV2Ty04M05xZWlDUmlkTDctRWdIVTNXZ0dhRDZfQkJyRlJLVnN1eWtIbUk1T2FJWC0zaEszeEFlYnNNX2JHRm1zM1YtRlEyYTFGWl81Ym94U2E1ZlpuZ3M?oc=5",
       "01/02|이슈|Boston Celtics vs. Utah Jazz: Game Highlights|해외|ESPN|https://www.espn.com/video/clip/_/id/50942945/game-highlights",
-      "01/01|이슈|NBA 샌안토니오, 7연승으로 30승 선착…웸반야마 31점 활약|국내|연합뉴스|https://news.google.com/rss/articles/CBMijAFBVV95cUxPMmFpSHY5alJqT050ME1yZnNtcXh6YWp2akxKOGtGS1ZRb0dpZ3I1WkFYcXNwRmMwakRqajctazFZNzk5SE50SE01djdUNzJOcTRLUS1aTzFMaDJYbkJMWHdhNVlQYm1hTTdoNmN2OWRQb2MzZjI4R2pmMnFXUndGTXpsdzNKM05PN2RSTQ?oc=5",
       "01/02|이슈|76ers' LeBron James, two days after turning 42, bags second triple-double in row|해외|ESPN|https://www.espn.com/nba/story/_/id/50942817/76ers-lebron-james-breaks-own-mark-oldest-triple-double",
-      "01/01|이슈|'웸반야마 31점 폭발' NBA 샌안토니오, 7연승 신바람…시즌 30승 선착|국내|뉴시스|https://news.google.com/rss/articles/CBMiYEFVX3lxTE4yZHpsc01KUTNRMHZGWUM5WmZmNTF4QmVHX3IwM2ZwWjRJQ2Y1VVB0ZEpYQVFiYVI2SkROcTRSWEFjVkgyNWJUcEE2SjEzUGZZWi1pVnFpRTdYZERoZUdibdIBeEFVX3lxTE9landhYUNxMnJJeWNhYkVoRzNLQmJtT1ZPbk00QlQ1MXo3cDJFeHRUTTBYTHZlT2ZnRlRocmFmTHFIc0x5bHQ0cGxzSTJxd09ONDFDdDY4WE93QmdNQXNjNEhqLU9xTkRTZ3h3YU1ESG05Y3djVm9CTA?oc=5",
-      "01/02|이슈|Dallas Mavericks vs. Houston Rockets: Game Highlights|해외|ESPN|https://www.espn.com/video/clip/_/id/50942802/game-highlights"
+      "01/02|이슈|Dallas Mavericks vs. Houston Rockets: Game Highlights|해외|ESPN|https://www.espn.com/video/clip/_/id/50942802/game-highlights",
+      "01/02|이슈|Which NBA players have the most triple-doubles of all time?|해외|ESPN|https://www.espn.com/nba/story/_/id/47987750/which-nba-players-most-triple-doubles-all",
+      "01/02|이슈|Philadelphia 76ers vs. Milwaukee Bucks: Game Highlights|해외|ESPN|https://www.espn.com/video/clip/_/id/50942691/game-highlights",
+      "01/02|이슈|LeBron breaks own mark for oldest player with triple-double|해외|ESPN|https://www.espn.com/video/clip/_/id/50942683/lebron-breaks-own-mark-oldest-player-triple-double",
+      "01/02|이슈|Orlando Magic vs. Detroit Pistons: Game Highlights|해외|ESPN|https://www.espn.com/video/clip/_/id/50942586/game-highlights",
+      "01/02|이슈|LA Clippers vs. Toronto Raptors: Game Highlights|해외|ESPN|https://www.espn.com/video/clip/_/id/50942581/game-highlights"
     ]
   },
   "live/standings": {
-    "at": "1월 2일 16:41 KST",
+    "at": "1월 2일 17:16 KST",
     "rows": [
       "BOS|26|8|21-3|5-0|14-2|12-6|0-0|0-0|10-0|W14",
       "PHI|23|12|17-8|4-1|11-6|12-6|0-0|0-0|5-5|W1",
@@ -956,8 +956,8 @@
     ]
   },
   "live/allstar": {
-    "at": "1월 2일 16:41 KST",
-    "date": "1월 2일 16:41 KST (스탯 기반 자동 집계)",
+    "at": "1월 2일 17:16 KST",
+    "date": "1월 2일 17:16 KST (스탯 기반 자동 집계)",
     "url": "",
     "east": [
       [
@@ -1065,7 +1065,7 @@
     ]
   },
   "live/draft": {
-    "at": "1월 2일 16:41 KST",
+    "at": "1월 2일 17:16 KST",
     "rows": [
       "Quentin Coleman|SG/PG|Illinois|6-4|180|1|18.9|24.9|8.5|5.5|0.0|3.4",
       "Tyran Stokes|SF|Kansas|6-8|230|1|19.7|21.5|11.1|3.1|0.8|1.6",
@@ -1125,7 +1125,7 @@
     "rows": []
   },
   "live/games": {
-    "at": "1월 2일 16:41 KST",
+    "at": "1월 2일 17:16 KST",
     "rows": [
       "2026-12-30T00:00:00Z|CHI|ATL|111|112|F|",
       "2026-12-30T00:00:00Z|ORL|CHA|79|102|F|",
