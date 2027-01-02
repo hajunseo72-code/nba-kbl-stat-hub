@@ -3390,7 +3390,6 @@ if (typeof addPost === 'function') {
         const oldG = typeof KG !== 'undefined' ? KG.find(x => x.k === d + h + a) : null;
         const t = mt ? mt[1].padStart(2, '0') + ':' + mt[2] : (oldG?.t || '');
         lines.push([d, t, h, a, hs, as, st, ''].join('|'));
-        lines.push([d, t, h, a, hs, as, st, ''].join('|'));
       }
       if(lines.length){
         kMerge(lines);
