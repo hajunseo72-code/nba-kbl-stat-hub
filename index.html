@@ -3385,7 +3385,11 @@ if (typeof addPost === 'function') {
         const stRaw = String(g.gameStatus || g.status || g.endFlag || g.gameState || g.state || '').toUpperCase();
         const st = /F|END|OVER|FINISH|종료/.test(stRaw) || stRaw === '3' || stRaw === 'Y' ? 'F'
           : (/L|ING|PLAY|Q|진행|라이브|경기중/.test(stRaw) || stRaw === '2' ? 'L' : 'S');
-        const t = String(g.gameTime || g.gtime || g.matchTime || '').slice(0, 5);
+        const rawT = String(g.gameTime || g.gtime || g.gmTime || g.startTime || g.matchTime || g.playTime || g.time || '').trim();
+        const mt = rawT.match(/(\d{1,2}):(\d{2})/) || rawT.replace(/\D/g, '').match(/^(\d{2})(\d{2})(?:\d{2})?$/);
+        const oldG = typeof KG !== 'undefined' ? KG.find(x => x.k === d + h + a) : null;
+        const t = mt ? mt[1].padStart(2, '0') + ':' + mt[2] : (oldG?.t || '');
+        lines.push([d, t, h, a, hs, as, st, ''].join('|'));
         lines.push([d, t, h, a, hs, as, st, ''].join('|'));
       }
       if(lines.length){
