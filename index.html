@@ -2971,6 +2971,149 @@ document.addEventListener('click',function(e){
 },true);
 live().catch(()=>{});
 fetch('games.csv').then(r=>{if(!r.ok)throw 0;return r.text()}).then(x=>{if(!base.length)base=readG(x.trim().split('\n').slice(1))}).catch(()=>{gErr='일정을 불러오지 못했습니다. 페이지를 새로고침해 주세요.'}).finally(()=>{merge();livebar();if(!$('v-h').hidden)home();if(!$('v-u').hidden)focusV();if(!$('v-f').hidden)profile();if(!$('v-w').hidden)myplayers();if(!$('v-g').hidden)games();if(!$('v-b').hidden)boxView()});setInterval(()=>{livebar();if(!$('v-h').hidden&&document.visibilityState=='visible'&&!document.activeElement?.closest?.('#favb,#lgn,#foc'))home()},6e4);
+// ---- 감독 모드: gm-core.js(계산), gm-ui.js(화면), gm.css를 처음 열 때 받는다 ----
+let gmP = null, gmT = '', gmJs = null;
+const gmLoad = () => (gmJs ??= (async () => {
+  const js = (u) => new Promise((ok, no) => {
+    const e = document.createElement('script');
+    e.src = u;
+    e.onload = ok;
+    e.onerror = no;
+    document.head.append(e);
+  });
+  await js('gm-core.js');
+  await js('gm-ui.js');
+})().catch((e) => { gmJs = null; throw e; }));
+
+const gmRank = (f) => ({
+  rank: () => ({
+    ready: typeof cmReady !== 'undefined' ? cmReady : false,
+    err: typeof cmErr !== 'undefined' ? cmErr : '',
+    uid: typeof cmUid !== 'undefined' ? cmUid : '',
+    nick: typeof myNick === 'function' ? myNick() : '',
+    rows: (typeof CM !== 'undefined' ? [...CM] : [])
+      .filter(([, d]) => d?.[f] && typeof d[f] == 'object')
+      .map(([u, d]) => ({ u, gm: d[f] })),
+  }),
+  rankSave: (fn) =>
+    (typeof cmUid !== 'undefined' && cmUid && typeof commSave === 'function')
+      ? commSave((d) => {
+          if (!d[f] || typeof d[f] != 'object' || Array.isArray(d[f])) d[f] = {};
+          fn(d[f]);
+        })
+      : Promise.resolve(false),
+});
+
+let gkT = '', gkP = null;
+function gkView(t) {
+  if (t == gkT && gkP && window.GMuiK && $('gmk').dataset.on && $('gmk').dataset.v == t && !$('v-kz').dataset.nw) return;
+  gkT = t;
+  delete $('v-kz').dataset.nw;
+  gkP ??= (async () => {
+    const T2 = Object.fromEntries(
+      Object.values(KT).map((x) => [x.id, { id: x.id, nick: x.n, full: x.full, c: x.c, city: x.full.split(' ')[0] }])
+    );
+    window.GMhubK = {
+      esc, T: T2, badge: kb, toast, jsy, c2: (i) => c2Of(i, 1),
+      ...gmRank('gmk'),
+      async cloud() { return null; },
+      async src() {
+        const J = (u) => fetch(u).then((r) => { if (!r.ok) throw 0; return r.json(); });
+        const [b, k] = await Promise.all([
+          J('kbl.json?v=' + Date.now()),
+          J('kgm.json?v=' + Date.now()).catch(() => ({
+            at: '2026-10-01',
+            st: [],
+            sal: Object.fromEntries(Object.keys(KT).map((id) => [id, { u: 28, p: '' }])),
+            by: {},
+          })),
+        ]);
+        const games = b.games || [];
+        const st = new Map((k.st || []).map((l) => { const [i, ...v] = l.split('|'); return [i, v.map(Number)]; }));
+        for (const [gk, g] of Object.entries(b.box || {})) {
+          const d = gk.slice(0, 10);
+          if (k.at && d <= k.at) continue;
+          const n = {};
+          for (const l of (Array.isArray(g) ? g : g.rows || [])) {
+            const [tm, , p, m, pts, a, b3, c, or, dr, as, sl, bk, to, pf] = l.split('|');
+            const mn = +m.split(':')[0] + (+m.split(':')[1] || 0) / 60;
+            const q = (z) => (z || '0-0').split('-').map(Number);
+            if (!(mn > 0)) continue;
+            const i = (n[tm] ??= 0); n[tm]++;
+            const v = st.get(p + '~' + tm) || Array(17).fill(0);
+            const [A, B] = q(a), [E, F] = q(b3), [H, I] = q(c);
+            [1, i < 5 ? 1 : 0, mn, +pts, A + E, B + F, E, F, H, I, +or, +or + +dr, +as, +sl, +bk, +to, +pf]
+              .forEach((y, j) => (v[j] += y || 0));
+            st.set(p + '~' + tm, v);
+          }
+        }
+        return {
+          games,
+          roster: b.roster,
+          inj: b.inj,
+          draft: b.draft,
+          k: { ...k, st: [...st].map(([i, v]) => i + '|' + v.join('|')) },
+        };
+      },
+    };
+    await gmLoad();
+    window.GMuiK = window.GMmake('kbl');
+  })().catch((e) => {
+    gkP = null;
+    $('gmk').innerHTML = '<p class="wrap" style="padding-block:40px">감독 모드를 불러오지 못했습니다. 페이지를 새로고침해 주세요.</p>';
+    throw e;
+  });
+  gkP.then(() => {
+    if ($('v-kz').hidden) return;
+    $('gmk').dataset.on = 1;
+    $('gmk').dataset.v = gkT;
+    window.GMuiK.show($('gmk'), gkT);
+  }).catch((e) => {
+    console.error('KBL 감독 모드 오류:', e);
+    if (!$('gmk').shadowRoot) $('gmk').innerHTML = '<p class="wrap" style="padding-block:40px">감독 모드를 불러오지 못했습니다. 페이지를 새로고침해 주세요.</p>';
+  });
+}
+
+function gmView(t) {
+  if (t == gmT && gmP && !$('v-z').hidden && window.GMui && $('gmr').dataset.on) return;
+  gmT = t;
+  gmP ??= (async () => {
+    window.GMhub = {
+      esc, T, badge, toast, jsy, c2: c2Of,
+      ...gmRank('gm'),
+      async cloud() { return null; },
+      async src() {
+        await Promise.all([loadPF(), loadSal()]);
+        const dr = await fetch('draft.csv').then((r) => (r.ok ? r.text() : ''));
+        const i = (d) => d.toISOString(), n = (v) => String(v || 0);
+        return {
+          SP: SP?.rows || [],
+          ST: ST?.rows || [],
+          games: (G.length ? G : base).map((g) => [i(g.d), g.a, g.h, n(g.as), n(g.hs), g.f ? 'F' : 'S', g.note || ''].join('|')),
+          players: P.map((p) => [p.n, p.t, p.no, p.pos, p.ht, p.wt].join('|')),
+          sal: (SALR || []).map((x) => [x.n, x.t, x.s, x.d ? 'D' : 'A', ...x.y.slice(1).map(([v, o]) => (v ? v + o : ''))].join('|')),
+          inj: [...INJ].map(([k, x]) => [k, x.t, x.s, x.why, x.ret].join('|')),
+          prof: PF ? [...PF.values()].map((x) => x.join('|')) : [],
+          draft: DRX?.rows?.length >= 35 ? DRX.rows : dr.trim().split('\n').filter(Boolean),
+        };
+      },
+    };
+    await gmLoad();
+    window.GMui = window.GMmake('nba');
+  })().catch((e) => {
+    gmP = null;
+    $('gmr').innerHTML = '<p class="wrap" style="padding-block:40px">감독 모드를 불러오지 못했습니다. 페이지를 새로고침해 주세요.</p>';
+    throw e;
+  });
+  gmP.then(() => {
+    if ($('v-z').hidden) return;
+    $('gmr').dataset.on = 1;
+    window.GMui.show($('gmr'), gmT);
+  }).catch((e) => {
+    console.error('NBA 감독 모드 오류:', e);
+    if (!$('gmr').shadowRoot) $('gmr').innerHTML = '<p class="wrap" style="padding-block:40px">감독 모드를 불러오지 못했습니다. 페이지를 새로고침해 주세요.</p>';
+  });
+}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>D);hot?.ready?hot.ready(start):start(hot?.data??{});
 }
 </script>
@@ -3181,145 +3324,5 @@ const hot=window.claude?.hot;hot?.snapshot?.(()=>D);hot?.ready?hot.ready(start):
 })();
 </script>
 
-<script>
-// ---- 감독 모드: gm-core.js(계산), gm-ui.js(화면), gm.css를 처음 열 때 받는다 ----
-let gmP = null, gmT = '', gmJs = null;
-const gmLoad = () => (gmJs ??= (async () => {
-  const js = (u) => new Promise((ok, no) => {
-    const e = document.createElement('script');
-    e.src = u;
-    e.onload = ok;
-    e.onerror = no;
-    document.head.append(e);
-  });
-  await js('gm-core.js');
-  await js('gm-ui.js');
-})().catch((e) => { gmJs = null; throw e; }));
-
-const gmRank = (f) => ({
-  rank: () => ({
-    ready: typeof cmReady !== 'undefined' ? cmReady : false,
-    err: typeof cmErr !== 'undefined' ? cmErr : '',
-    uid: typeof cmUid !== 'undefined' ? cmUid : '',
-    nick: typeof myNick === 'function' ? myNick() : '',
-    rows: (typeof CM !== 'undefined' ? [...CM] : [])
-      .filter(([, d]) => d?.[f] && typeof d[f] == 'object')
-      .map(([u, d]) => ({ u, gm: d[f] })),
-  }),
-  rankSave: (fn) =>
-    (typeof cmUid !== 'undefined' && cmUid && typeof commSave === 'function')
-      ? commSave((d) => {
-          if (!d[f] || typeof d[f] != 'object' || Array.isArray(d[f])) d[f] = {};
-          fn(d[f]);
-        })
-      : Promise.resolve(false),
-});
-
-let gkT = '', gkP = null;
-function gkView(t) {
-  if (t == gkT && gkP && window.GMuiK && $('gmk').dataset.on && $('gmk').dataset.v == t && !$('v-kz').dataset.nw) return;
-  gkT = t;
-  delete $('v-kz').dataset.nw;
-  gkP ??= (async () => {
-    const T2 = Object.fromEntries(
-      Object.values(KT).map((x) => [x.id, { id: x.id, nick: x.n, full: x.full, c: x.c, city: x.full.split(' ')[0] }])
-    );
-    window.GMhubK = {
-      esc, T: T2, badge: kb, toast, jsy, c2: (i) => c2Of(i, 1),
-      ...gmRank('gmk'),
-      async cloud() { return null; },
-      async src() {
-        const J = (u) => fetch(u).then((r) => { if (!r.ok) throw 0; return r.json(); });
-        const [b, k] = await Promise.all([
-          J('kbl.json?v=' + Date.now()),
-          J('kgm.json?v=' + Date.now()).catch(() => ({
-            at: '2026-10-01',
-            st: [],
-            sal: Object.fromEntries(Object.keys(KT).map((id) => [id, { u: 28, p: '' }])),
-            by: {},
-          })),
-        ]);
-        const games = b.games || [];
-        const st = new Map((k.st || []).map((l) => { const [i, ...v] = l.split('|'); return [i, v.map(Number)]; }));
-        for (const [gk, g] of Object.entries(b.box || {})) {
-          const d = gk.slice(0, 10);
-          if (k.at && d <= k.at) continue;
-          const n = {};
-          for (const l of (Array.isArray(g) ? g : g.rows || [])) {
-            const [tm, , p, m, pts, a, b3, c, or, dr, as, sl, bk, to, pf] = l.split('|');
-            const mn = +m.split(':')[0] + (+m.split(':')[1] || 0) / 60;
-            const q = (z) => (z || '0-0').split('-').map(Number);
-            if (!(mn > 0)) continue;
-            const i = (n[tm] ??= 0); n[tm]++;
-            const v = st.get(p + '~' + tm) || Array(17).fill(0);
-            const [A, B] = q(a), [E, F] = q(b3), [H, I] = q(c);
-            [1, i < 5 ? 1 : 0, mn, +pts, A + E, B + F, E, F, H, I, +or, +or + +dr, +as, +sl, +bk, +to, +pf]
-              .forEach((y, j) => (v[j] += y || 0));
-            st.set(p + '~' + tm, v);
-          }
-        }
-        return {
-          games,
-          roster: b.roster,
-          inj: b.inj,
-          draft: b.draft,
-          k: { ...k, st: [...st].map(([i, v]) => i + '|' + v.join('|')) },
-        };
-      },
-    };
-    await gmLoad();
-    window.GMuiK = window.GMmake('kbl');
-  })().catch((e) => {
-    gkP = null;
-    $('gmk').innerHTML = '<p class="wrap" style="padding-block:40px">감독 모드를 불러오지 못했습니다. 페이지를 새로고침해 주세요.</p>';
-    throw e;
-  });
-  gkP.then(() => {
-    if ($('v-kz').hidden) return;
-    $('gmk').dataset.on = 1;
-    $('gmk').dataset.v = gkT;
-    window.GMuiK.show($('gmk'), gkT);
-  }).catch(() => {});
-}
-
-function gmView(t) {
-  if (t == gmT && gmP && !$('v-z').hidden && window.GMui && $('gmr').dataset.on) return;
-  gmT = t;
-  gmP ??= (async () => {
-    window.GMhub = {
-      esc, T, badge, toast, jsy, c2: c2Of,
-      ...gmRank('gm'),
-      async cloud() { return null; },
-      async src() {
-        await Promise.all([loadPF(), loadSal()]);
-        const dr = await fetch('draft.csv').then((r) => (r.ok ? r.text() : ''));
-        const i = (d) => d.toISOString(), n = (v) => String(v || 0);
-        return {
-          SP: SP?.rows || [],
-          ST: ST?.rows || [],
-          games: (G.length ? G : base).map((g) => [i(g.d), g.a, g.h, n(g.as), n(g.hs), g.f ? 'F' : 'S', g.note || ''].join('|')),
-          players: P.map((p) => [p.n, p.t, p.no, p.pos, p.ht, p.wt].join('|')),
-          sal: (SALR || []).map((x) => [x.n, x.t, x.s, x.d ? 'D' : 'A', ...x.y.slice(1).map(([v, o]) => (v ? v + o : ''))].join('|')),
-          inj: [...INJ].map(([k, x]) => [k, x.t, x.s, x.why, x.ret].join('|')),
-          prof: PF ? [...PF.values()].map((x) => x.join('|')) : [],
-          draft: DRX?.rows?.length >= 35 ? DRX.rows : dr.trim().split('\n').filter(Boolean),
-        };
-      },
-    };
-    await gmLoad();
-    window.GMui = window.GMmake('nba');
-  })().catch((e) => {
-    gmP = null;
-    $('gmr').innerHTML = '<p class="wrap" style="padding-block:40px">감독 모드를 불러오지 못했습니다. 페이지를 새로고침해 주세요.</p>';
-    throw e;
-  });
-  gmP.then(() => {
-    if ($('v-z').hidden) return;
-    $('gmr').dataset.on = 1;
-    window.GMui.show($('gmr'), gmT);
-  }).catch(() => {});
-}
-
-</script>
 </body>
 </html>
